@@ -1,0 +1,9 @@
+'MMFieldReview.brent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldReview.R_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldReview.limit_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldReview.joint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldReview.infinite_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldReview.finite_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldReview.gap_at_degree_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldReview.numerical_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ReleaseCheck

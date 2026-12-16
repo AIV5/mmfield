@@ -1,0 +1,682 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice. Self-contained source, no Bibliography tool required.
+% Fonts: Noto Serif, Noto Sans, DejaVu Sans Mono, Latin Modern Math.
+% Each reference is relative to MMField/.  For a published repository, define
+% \RepoBase before compilation to be a URL ending in /blob/<commit>/MMField/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=24mm,outer=23mm,top=23mm,bottom=24mm,headheight=23pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,booktabs,xcolor,fancyhdr}
+\setmainfont{Noto Serif}[Scale=.94]
+\setsansfont{Noto Sans}[Scale=.95]
+\setmonofont{DejaVu Sans Mono}[Scale=.83]
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{accent}{HTML}{006D69}
+\definecolor{muted}{HTML}{435B71}
+\definecolor{linecol}{HTML}{B0CBCA}
+\definecolor{warm}{HTML}{904321}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={How matrix multiplication rank distinguishes fields},pdfauthor={AI. Prompts by Andrey Ivanov},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}{}
+\fancyhead[L]{\sffamily\small\bfseries\color{accent}MMField\enspace{\normalfont\sffamily\small\color{muted} / \enspace Lecture notes}}
+\fancyhead[R]{\sffamily\small\color{muted}\running}
+\fancyfoot[L]{\sffamily\small\hyperlink{contents}{Contents}}
+\fancyfoot[R]{\sffamily\bfseries\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linecol}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcounter{partno}
+\newcounter{result}[partno]
+\newcommand{\chapterpage}[2]{\clearpage\stepcounter{partno}%
+\ifnum\value{partno}=12\linespread{1.00}\selectfont\else
+\ifnum\value{partno}=1\linespread{1.03}\selectfont\else
+\linespread{1.085}\selectfont\fi\fi
+\pdfbookmark[1]{\arabic{partno}. #2}{#1}\hypertarget{p-#1}{}%
+\renewcommand{\running}{\S\,\arabic{partno}\enspace #2}%
+{\sffamily\bfseries\fontsize{18.1}{21.2}\selectfont\raggedright
+\textcolor{accent}{\ifnum\value{partno}<10 0\fi\arabic{partno}}\enspace #2\par}\vspace{3pt}}
+\newcommand{\jump}[2]{\hyperlink{p-#1}{#2}}
+\newcommand{\heading}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\say}[1]{\textbf{\sffamily\color{ink}#1}\enspace}
+\newcommand{\statement}[2]{\par\addvspace{7pt}\stepcounter{result}%
+{\sffamily\bfseries\fontsize{11.7}{14.5}\selectfont\color{accent}#1~\arabic{partno}.\arabic{result}%
+\quad\color{ink}#2\par}\nobreak}
+\newcommand{\thm}[1]{\statement{Theorem}{#1}}
+\newcommand{\lem}[1]{\statement{Lemma}{#1}}
+\newcommand{\cor}[1]{\statement{Corollary}{#1}}
+\newcommand{\argue}{\par\say{Proof.}}
+\newcommand{\sketch}{\par\say{Proof sketch.}}
+\newcommand{\code}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\src}[3]{\ifdefined\RepoBase
+\href{\RepoBase#1.lean\#L#2}{\code{#1.lean:#2}}\else\code{#1.lean:#2}\fi\enspace\textcolor{ink}{\code{#3}}}
+\newcommand{\wherelean}[1]{\par\nobreak\vspace{-2pt}%
+{\color{muted}\fontsize{9.3}{11.4}\selectfont\raggedright{\sffamily\bfseries\color{accent}Lean}\enspace#1\par}\nobreak}
+\newcommand{\beyond}{\textcolor{warm}{\sffamily\bfseries Not formalized.}\enspace}
+\newcommand{\citeref}[1]{\hyperlink{ref-#1}{[#1]}}
+\newcommand{\bitem}[2]{\par\raggedright\addvspace{3pt}\hangindent=9mm\hangafter=1
+\makebox[9mm][l]{\hypertarget{ref-#1}{\sffamily\bfseries\textcolor{accent}{[#1]}}}#2\par}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ch}{\operatorname{char}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{R_K(p,q,m)}
+\newcommand{\lam}{\lambda_K(p,q)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\lede}[1]{\par\noindent{\color{muted}#1\par}\vspace{2pt}}
+\newcommand{\entry}[3]{\par\noindent\hyperlink{p-#1}{\makebox[15mm][l]{\bfseries #2}#3}\par}
+\newcommand{\thinrule}{\par\noindent\textcolor{linecol}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\smallgap}{\par\addvspace{4pt}}
+\begin{document}
+\color{ink}\thispagestyle{empty}\hypertarget{contents}{}\pdfbookmark[0]{Contents}{home}
+{\sffamily\bfseries\color{accent}MMField\enspace / \enspace Lecture notes\hfill Lean 4\par}
+\vspace{11pt}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont How matrix multiplication rank\\distinguishes fields\par}
+\vspace{6pt}
+Suppose the matrix sizes stay fixed while the field changes from two elements to 64. Does the minimum number of products of linear forms change? For $m=\binom{60}{11}$ the following inequalities separate the answers.
+\[
+ \frac{R_{\F_{64}}(6,2,m)}m
+ \le \frac{211}{25}<6+\sqrt6\le\frac{R_{\F_2}(6,2,m)}m .
+\]
+Two short arguments explain this example. We then show how one format can distinguish a given finite field from all other fields and how a common growth law emerges over infinite fields.
+For $p\ge q\ge2$ and $p+q\ge6$ two quantities control the remainder. With $1/|K|=0$ for infinite fields, we obtain
+\[
+ \R=(p+q)m+\Theta_{p,q}\!\left(m^{1-1/(pq-1)}+\frac{m}{|K|}\right).
+\]
+\thinrule
+{\sffamily\small
+\entry{rank}{01–03}{Rank, interpolation and an example in characteristic two}
+\entry{layers}{04–05}{How to recover the order of a finite field}
+\entry{core}{06–08}{The linear term and change of field}
+\entry{block}{09–10}{Estimates over finite fields}
+\entry{sharp}{11–12}{The remainder and the growth of first derivatives}
+\entry{many}{13–14}{Three or more inner coordinates}
+\entry{pencil}{15–17}{Two coordinates and the case $(4,2)$}
+\entry{finish}{18–19}{Optimal exponent, open questions and references}
+\entry{prior}{20}{Comparison with prior work}
+}
+\thinrule
+\say{Reading guide.} The first five sections give a self-contained proof of field separation. Sections 11–17 present the key calculations and outline the longer arguments for the remainder. Each \textsf{Lean} line gives a file in \code{MMField/}, a line number and a name in the \code{MMField} namespace. The source map in \code{notes/README.md} links to these declarations. To display a theorem statement, try the following two lines.
+\par\vspace{2pt}
+{\small\ttfamily\color{accent}\hspace*{1em}import MMField\par
+\hspace*{1em}\#check MMField.separates\par}
+\vfill
+{\sffamily\small\color{muted}
+\textbf{Prompts by Andrey Ivanov.} The text and proofs, including this project's Lean code, were generated by AI and have not been reviewed by a human. The Lean kernel checked the formal proofs. The exposition and the footnote in Section 2 require separate review.
+\par}
+
+
+\chapterpage{rank}{What the rank counts}
+Let $A$ be $p\times q$ and $B$ be $q\times m$, with all three dimensions positive. The width $m$ counts the columns of the output. The usual algorithm takes $pqm$ products. What can we save by forming arbitrary linear combinations of the entries of each input first?
+\heading{An exact bilinear algorithm}
+\wherelean{\src{Basic}{14}{HasFormula}\quad \src{Basic}{67}{hasFormula_iff}}
+The rank $\R$ is the least $r$ for which there are $K$-linear forms $\alpha_\nu,\beta_\nu$ and fixed output matrices $C_\nu$ such that
+\[
+ AB=\sum_{\nu=1}^r\alpha_\nu(A)\beta_\nu(B)C_\nu
+ \qquad \text{for all }A,B .
+\]
+Only products of two forms count. Stack the second forms in a vector $\beta(B)$, put the first on the diagonal of $D(A)$, and set $Wz=\sum z_\nu C_\nu$. Then $WD(A)\beta(B)=AB$. This explains the appearance of commuting operators in the lower bounds.
+\lem{Dimensions and symmetry}
+\wherelean{\src{Diagonal}{84}{rank_lower}\quad \src{Coefficients}{121}{rank_swap_first}}
+\[
+ \max(pq,pm,qm)\le\R\le pqm .
+\]
+\argue If $\beta(B)=0$, then $AB=0$ for every $A$, hence $B=0$. The first system of forms is injective as well. The map $W$ is onto because every matrix unit is a product. The usual algorithm gives the upper bound. Pairing the output with a third matrix gives $\tr(ABC)$. Cyclic rotation and transposition yield all permutations of the dimensions. We take $p\ge q$ below.
+\thm{Limiting rank per column}
+\wherelean{\src{Blocks}{50}{rank_subadditive}\quad \src{Slope}{22}{slope_eq_sInf}}
+\[
+ \lam=\lim_{m\to\infty}\frac{\R}{m}
+      =\inf_{m\ge1}\frac{\R}{m}.
+\]
+\argue Split $B$ into two blocks of columns and run two algorithms independently. This gives subadditivity in $m$, so Fekete's lemma applies. Directly, write $m=tw+u$ with $0\le u<w$. Then $\R\le tR_K(p,q,w)+pqu$. Divide by $m$ and take the upper limit to get the bound $R_K(p,q,w)/w$ for every $w\ge1$. The reverse inequality follows from the definition of the infimum.
+\say{Example.} For $q=1$ the bounds agree. Hence $R_K(p,1,m)=pm$ and $\lambda_K(p,1)=p$ over every field.
+\wherelean{\src{Diagonal}{93}{rank_outer}\quad \src{Slope}{76}{slope_outer}}
+\lem{Deleting inner coordinates}
+\wherelean{\src{Deletion}{79}{rank_delete}\quad \src{FiniteRemainder}{39}{excess_mono}}
+We have $R_K(p,q+k,m)\ge \R+km$. The restrictions of the second forms to the last $k$ rows span their dual space. Choose $km$ that form a basis. Setting the corresponding forms to zero expresses the last rows in terms of the others. Set the last $k$ columns of $A$ to zero. The surviving products compute the smaller format.
+\chapterpage{interpolate}{Columns as monomials}
+Take a variable $x_{ij}$ for each entry of $A$. Let $h=pq-1\ge1$ and let $M_D=\binom{D+h}{h}$ count degree-$D$ monomials in these variables. Encode $u\le M_D$ columns by distinct monomials $v_1,\ldots,v_u$ of degree $D$.
+\[
+ L=\sum_{i,j} A_{ij}x_{ij},\qquad P_j=\sum_{s=1}^u B_{js}v_s,
+ \qquad \partial_{ij}=\partial/\partial x_{ij}.
+\]
+\lem{Computing by the product rule}
+\wherelean{\src{Leibniz}{56}{interpolation_algorithm}\quad \src{Layers}{103}{rank_partial_layer}}
+Set $U=\Span\{v_s\}$ and $U^+=\sum_{ij}x_{ij}U$. If $K$ is infinite or $D+1\le |K|$, then $R_K(p,q,u)\le pu+q\dim U^+$.
+\argue Differentiate with respect to the variable for the desired input entry. This gives
+\[
+ \sum_s(AB)_{is}v_s=\sum_j\partial_{ij}(LP_j)-L\sum_j\partial_{ij}P_j .
+\]
+\par
+Recover the $q$ products $LP_j$ using a basis of evaluations on $U^+$. This costs $q\dim U^+$ products. We only need the right side at $u$ points separating $U$. At each point the first term is known, and the second costs one product per row $i$. The second term itself need not belong to $U$.
+\par
+These points exist. For $Q=|K|<\infty$, values on $K^{pq}$ determine polynomials of individual degrees below $Q$. In homogeneous degree $Q$, replace $x_{ij}^Q$ by $x_{ij}$. The linear monomials cannot cancel the remaining degree-$Q$ terms. Over an infinite field there is no degree restriction.
+\cor{A partial final block}
+\wherelean{\src{Upper}{31}{rank_interpolation}\quad \src{Upper}{42}{layer_ratio}}
+Under the same conditions on $D$, every width $m$ satisfies
+\[
+ \R\le(p+q)m+q\ceil{m/M_D}\binom{D+h}{h-1}.
+\]
+\argue Order monomials by increasing exponent of the last variable $x$ and take the first $u$. If $v$ is omitted, $xv$ cannot belong to $U^+$. Dividing it by any other variable would give an even larger exponent of $x$. Thus $\dim U^+-u\le M_{D+1}-M_D$. Sum over blocks.\footnote{\beyond For an infinite field take the least $D$ with $M_D\ge m$. Then $D=(h!m)^{1/h}+O_h(1)$. Expanding the binomial coefficient gives $\R\le(p+q)m+\frac{qh}{(h!)^{1/h}}m^{1-1/h}+O_{p,q}(m^{1-2/h})$.}
+At $m=M_D$ the extra cost per column is at most $qh/(D+1)$. Hence $\lam\le p+q$ over an infinite field.
+\chapterpage{frobenius}{What Frobenius detects}
+Now let $q=2$ and $K=\F_Q$. Keep every coefficient of a length-$r$ formula in $K$, but evaluate it on vectors over the algebraic closure. Set $M=\overline K^m$ and choose $t$ with $t^Q\ne t$.
+\lem{Minimal subspace growth}
+\wherelean{\src{OperatorGrowth}{118}{Operators.petridis}\quad \src{Growth}{119}{Growth.petridis}}
+Let $\A$ be a finite family of commuting operators on a finite-dimensional space and write $\A U$ for the span of their images of $U$. For $U\ne0$, among nonzero subspaces of $U$, choose $V$ minimizing $\eta=\dim\A V/\dim V$. Then $\dim\A^jV\le\eta^j\dim V$ for $j\ge1$.
+\argue Add the operators $T$ in $\A^{j-1}$ one at a time. If $\mathcal D$ is the family already chosen, put $H=\{v\in V:Tv\in\mathcal D V\}$. Adding $TV$ contributes $\dim V-\dim H$. Adding $T\A V$ contributes at most
+\[
+ \dim\A V-\dim\A H\le\eta(\dim V-\dim H),
+ \qquad T\A H\subseteq\mathcal D\A V.
+\]
+Sum and apply induction. This is a linear version of Petridis's argument \citeref{2}. For a related dimension estimate see \citeref{13}.
+\thm{A finite-field lower bound}
+\wherelean{\src{Frobenius}{109}{rank_power_lower}\quad \src{Statements}{28}{rank_uniform_lower}}
+\[
+ R_K(p,2,m)=pm+a\quad\Longrightarrow\quad p\,m^Q\le a^Q .
+\]
+\argue Set $U=\{\beta((-tz,z)^{\mathsf T}):z\in M\}$, writing the input as a column of two rows. Use the diagonals $D_i=D(e_i(1,t))$. We have $\dim U=m$ and $\A U\subseteq\ker W$, so $\eta\le a/m$. The output vanishes at the first step, but at step $Q$ we get
+\[
+ WD_i^Q\beta((-tz,z)^{\mathsf T})=(t^Q-t)e_i z .
+\]
+Frobenius fixes the coefficients of the first forms and changes $t$ to $t^Q$ only in the diagonal. Thus the $p$ images of $V$ under $D_i^Q$ are independent even after applying $W$. Hence $p\dim V\le\eta^Q\dim V$.
+\heading{The opening example}
+\wherelean{\src{Example}{23}{gap_two}\quad \src{Example}{42}{same_characteristic_example}}
+For $(p,q)=(6,2)$ take $D=49$, $h=11$ and $m=M_D$. For a second field of order $|L|\ge50$, Section 2 gives $8+22/50$ per column. For $\F_2$ we just obtained at least $6+\sqrt6$. Strictness amounts to $61^2<6\cdot25^2$. The fields $\F_2$ and $\F_{64}$ have the same characteristic.\footnote{\textbf{Supplementary Lean check.} With $D=48$ and $m=\binom{59}{11}=279\,871\,768\,995$ the upper bound is $8+22/49$. It is smaller than $6+\sqrt6$ since $120^2=14400<14406=6\cdot49^2$. This substitution only requires $|L|\ge49$. See \code{MMFieldReview.gap_at_degree_48} in \code{ReleaseCheck.lean}. In the same file \code{numerical_gap} gives $R_{\F_2}-R_{\F_{64}}\ge142\,776\,848$ at this width.}
+
+\chapterpage{layers}{Why two degrees suffice}
+To separate finite fields we let $p$ grow while $q=2$. For a small field order $Q$ the restriction $D<Q$ from Section 2 rules out large degrees. We will cap each individual exponent instead.
+\lem{Interpolation in two degrees}
+\wherelean{\src{TwoLayers}{116}{Cut.rank_two_layers}}
+Work in $T=K[x_{ij}]/(x_{ij}^{Q})_{i,j}$. Let $a_d=\dim T_d$ count degree-$d$ monomials with exponents below $Q$, with $a_d=0$ for $d<0$. Then
+\[
+ R_K(p,q,a_d)\le p(a_d+a_{d+1-Q})+q(a_{d+1}+a_{d+2-Q}) .
+\]
+\argue Derivatives descend to $T$ because $\partial_x(x^Q)=0$. Evaluate the unique representative with individual exponents below $Q$. This operation is linear but need not preserve products. For instance, $x^Q=0$ in $T$ while the ordinary power is one at $x=1$.
+When a linear form multiplies a representative of degree $d-1$, at most one variable in each monomial can reach exponent $Q$. Replacing $x^Q$ by $x$ preserves values and lowers that monomial's degree to $d+1-Q$. Interpolate both degrees together and retain the degree-$d$ component, exactly the product in $T$. Apply this at degrees $d$ and $d+1$ in the identity from Section 2.
+\thm{An upper bound as $p$ grows}
+\wherelean{\src{LayerGrowth}{66}{Cut.first_small}\quad \src{Uniform}{70}{block_finite}}
+\wherelean{\src{Uniform}{99}{fill_width}\quad \src{Statements}{46}{rank_uniform_upper}}
+Set $x=p^{1/|K|}$, so $x=1$ over an infinite field. For $p\ge2$ and $m\ge16^p$,
+\[
+ R_K(p,2,m)/m\le p+3x+7 .
+\]
+\argue For a finite field take the first $d$ with $a_{d+1}\le(x+2)a_d$. It is at most $p$. Each monomial of degree $p+1$ sends each predecessor the exponent of the variable removed. A degree-$p$ monomial receives at most $p+2p$, so $(p+1)a_{p+1}\le3p a_p$.
+Minimality gives $x^j a_{d-j}\le a_d$. Since $x^Q=p$, the two extra terms cost at most $(x+2)a_d$. The cost per column of the block is at most $p+3x+6$. Over an infinite field use the ordinary layer of degree $p$ in Section 2. Either block has width at most $\binom{3p-1}{p}\le8^p$. Computing the tail directly adds at most $2p\,8^p/m\le1$ per column of the entire product.
+\chapterpage{separation}{One format against all other fields}
+Fix a finite field $K$ of order $Q$. We have two bounds for each comparison with another field. Can we choose the dimensions before learning which field we will be comparing with?
+\thm{Simultaneous separation}
+\wherelean{\src{Separation}{61}{rank_gap}\quad \src{Separation}{77}{separates}}
+If $p\ge4^{Q(Q+1)}$ and $m\ge16^p$, then simultaneously for all $L\not\cong K$,
+\[
+ \big| R_K(p,2,m)-R_L(p,2,m)\big|\ge9m.
+\]
+The smaller field has the larger rank. In particular, given any $C\in\mathbb N$ one can fix $p,m$ in advance so the absolute difference exceeds $C$.
+\argue Finite fields of the same order are isomorphic. Write $F$ for the smaller field and $G$ for the larger, and let $s=|F|\le Q$, $y=p^{1/(s+1)}$. Then
+\[
+ p^{1/|G|}\le y,\qquad
+ \frac{p^{1/s}}{y}=p^{1/(s(s+1))}\ge4,\qquad y\ge4^Q\ge16.
+\]
+Apply Section 3 to $F$ and Section 4 to $G$. This gives
+\[
+ \frac{R_F(p,2,m)-R_G(p,2,m)}m
+ \ge 4y-(3y+7)=y-7\ge9 .
+\]
+For the last claim take $m=16^p+C+1$. No embedding $F\hookrightarrow G$ is needed.
+\cor{Recovering the order of the field}
+\wherelean{\src{Recovery}{84}{recover_from_slope}\quad \src{Recovery}{90}{recover_from_rank}}
+\wherelean{\src{Classification}{34}{classification_eventually}}
+\[
+ \lim_{p\to\infty}\frac{\log(\lambda_K(p,2)-p)}{\log p}
+ =\lim_{p\to\infty}
+ \frac{\log(R_K(p,2,16^p)/16^p-p)}{\log p}
+ =\frac{1}{|K|}.
+\]
+\argue Both logarithm arguments lie between $x$ and $3x+7\le10x$, where $x=p^{1/|K|}$. For an infinite field, deleting one coordinate gives the lower bound $1$. After division the error is at most $\log(10)/\log p$.
+Thus eventual equality of the sequences $\lambda_K(p,2)$ forces the fields to be isomorphic or both infinite. The converse for infinite fields follows from \jump{base}{Section 7}. The dimensions in the theorem are sufficient. Finding the smallest separating dimensions is a further question.
+\chapterpage{core}{Inside the decoder kernel}
+Return to lower bounds at fixed $p,q\ge2$. Extend an optimal length-$r$ formula to $\overline K$ while preserving its length. From here on $M=\overline K^m$. Start the row and inner indices at zero.
+\lem{Normalization}
+\wherelean{\src{Normalize}{69}{Normalize.normalizer}\quad \src{Quotient}{82}{Scheme.normalize}}
+We can choose coordinates in which the encoding maps $X_j:M\to\overline K^r$ and diagonals $D_{ab}$ satisfy
+\[
+ D_{00}=I,\qquad W D_{ab}X_j=\delta_{bj}\iota_a ,
+\]
+where $\iota_a$ inserts a vector into row $a$. In particular $Y=X_0$ satisfies $WY=\iota_0$, while $WX_j=0$ for $j>0$.
+\argue A nonzero first form cannot vanish on every rank-one matrix. Thus $\prod_\nu\alpha_\nu(uv)$ is a nonzero polynomial in a column $u$ and a row $v$. Over an infinite field choose a point at which it is nonzero. Use $uv$ as the first matrix unit. Absorb the invertible factor $D(uv)$ into $\beta$ and test the other matrix units. An optimal formula has no zero terms.
+\heading{A quotient space}
+Write $k=q-1$ and $Xx=\sum_{j=1}^kX_jx_j$ for $x\in M^k$. The encoding is injective, so for $\Delta=r-(p+q)m$ we obtain
+\[
+ J=\ker W/\im X,\qquad \dim J=r-pm-km=m+\Delta .
+\]
+Select $d$ rows with positive indices and let $\pi$ project onto them. Set $D_i=D_{i0}$, $E_j=D_{0j}$ for positive indices. Define
+\[
+\begin{aligned}
+ F_i x&=[D_iXx],& G_jx&=[Yx_j-E_jXx] &&\in J,\\
+ B_i[z]&=\pi WD_i z,& A_j[z]&=\pi WE_j z &&\in M^d.
+\end{aligned}
+\]
+These maps are well defined. Indeed $WD_iX=0$, and $WE_jX$ can have a nonzero entry only in row zero. Brackets mean the class modulo $\im X$.
+\lem{Two identities}
+\wherelean{\src{Quotient}{129}{Normal.core}\quad \src{Core}{102}{Core.covered}}
+\[
+ B_i F_l=B_l F_i,\qquad A_jF_i x+B_i G_jx=\pi\iota_i x_j .
+\]
+\argue The first identity follows from $D_iD_l=D_lD_i$. In the second the terms with $E_jD_i$ and $D_i E_j$ cancel, leaving $\pi WD_iYx_j$. For the diagonal method with two inner coordinates see \citeref{3} and \citeref{4}.
+
+\chapterpage{base}{The linear term and the exceptional pair}
+\thm{The limit over an infinite field}
+\wherelean{\src{Baseline}{41}{rank_baseline}\quad \src{Baseline}{59}{slope_infinite}}
+\wherelean{\src{Baseline}{89}{rank_two}\quad \src{Baseline}{98}{slope_two}}
+For infinite $K$, $p\ge q$ and $(p,q)\ne(3,2)$ we have
+\[
+ \lam=\begin{cases}
+ p & q=1,\\
+ 7/2 & p=q=2,\\
+ p+q & q\ge2,\ p+q\ge6 .
+ \end{cases}
+\]
+\argue Section 2 gives the upper bound in the last line. We show that for these sizes $\dim J\ge m$ in the normalization of Section 6, starting over any field. For the $d$ selected rows write
+\[
+ \B:J^d\to M^d,\quad \B(z)=\sum_i B_i z_i,\qquad
+ I_i=\im F_i,\quad \ell=\dim\sum_i I_i .
+\]
+The second identity in Section 6 gives $\im\B+A_1(\sum I_i)=M^d$, hence $\dim\ker\B\le\ell+d\Delta$. The first supplies relations with $F_lx,-F_ix$ in positions $i,l$.
+\heading{Three rows or two}
+\wherelean{\src{Core}{122}{Core.three}\quad \src{Core}{133}{Core.two}\quad \src{Core}{167}{Core.one}}
+\say{When $p\ge4$,} choose three rows and order them so $\dim I_1\le\dim I_2$. Projecting the relations onto the first position covers $I_2+I_3$. In the kernel, pairs on positions 2 and 3 supply at least $\dim I_2$ further dimensions. Thus $\dim\ker\B\ge\ell$, giving $\Delta\ge0$.
+\par
+\say{At $(3,3)$} put $N=\ker F_1\cap\ker F_2\subseteq M^2$. The pairs $(F_2x,-F_1x)$ contribute $2m-\dim N$ dimensions to the kernel. By the second identity, either coordinate of $x\in N$ can be inserted in either row of $\im\B$. Hence $N\subseteq\im\B$ and $2\dim J\ge2m$.
+\par
+\say{At $(2,2)$} the identity on $M$ is the sum of two maps through $J$. Thus $m\le2\dim J=2(r-3m)$. Strassen's seven products \citeref{1} for each pair of columns and four for a leftover column give the exact value $R_K(2,2,m)=\ceil{7m/2}$ \citeref{3}.
+\heading{Why $(3,2)$ is different}
+For bounds at this pair see \citeref{4} and \citeref{5}. Now $N\subseteq M$, so the pairs give only $m-\dim N$ dimensions. Moreover, the external theorem \code{MatMulRank.rank_16} \citeref{6} gives $R_K(3,2,16)=79<80$. Hence $\lambda_K(3,2)\le79/16<5$. The lower bound $5m$ fails. See also \jump{prior}{Section 20}.
+\chapterpage{descent}{Descent to a smaller field}
+\thm{Extending an infinite field}
+\wherelean{\src{Descent}{44}{slope_infinite_extension}\quad \src{Descent}{89}{slope_same_char}}
+\wherelean{\src{Specialization}{63}{rank_closed}\quad \src{Descent}{70}{rank_closed_same_char}}
+If $L/K$ is an extension and $K$ is infinite, then $\lambda_L(p,q)=\lam$. This holds for any two infinite fields of the same characteristic, even at $(3,2)$. For algebraically closed fields of the same characteristic, the exact ranks agree at every width.
+Extending scalars gives $\lambda_L\le\lambda_K$. In the other direction, replacing each product in the extension by several products over $K$ would leave a constant factor. We encode many columns at once.
+\lem{Descent at increased width}
+\wherelean{\src{Specialization}{27}{HasFormula.specialize}\quad \src{DescentBlock}{61}{HasFormula.descend_block}}
+Suppose a length-$r$, width-$m$ algorithm is defined over a finite extension $E/K$ of degree $e$. Write $w=(p+q)^2$. If $K$ has more than $w(n+q+1)$ elements, then
+\[
+ R_K\bigl(p,q,m e(n+1)^w\bigr)\le r e(n+q+2)^w .
+\]
+\sketch A finite extension suffices. Comparing coefficients gives a finite polynomial system over $K$ with a solution in $L$. Passage to a maximal ideal and Zariski's lemma yield a solution over some finite $E$. When $K$ is algebraically closed, $E=K$ already.
+\wherelean{\src{Generic}{38}{Descent.transform}\quad \src{Resampling}{40}{Descent.resample}}
+For the coefficient matrices of one product, use variable square matrices $P,S$ of sizes $p,q$ and make the substitution
+\[
+ (U,V,C)\longmapsto
+ (PUS,\ \adj(S)V,\ \adj(P)^{\mathsf T}C).
+\]
+The output acquires the nonzero factor $\det P\det S$, removable by a linear map. Padding gives $w$ variables. Monomials with each exponent from 0 to $n$ provide $e(n+1)^w$ slots for columns. Each exponent in a product is at most $n+q+1$.
+For each $U$ separately, write $U=M J_s N$ with $J_s$ the rank normal form and use $PM$ and $NS$ as new variables. On a grid over $K$ the first form then takes values in $K$. The grid separates the polynomials since the transformed total degree is at most $w(n+q+1)$. Choose a basis of evaluations followed by $K$-linear functionals on $E$. Each sample costs one product over $K$, giving the bound.
+Divide by the width and let $n$ tend to infinity. The factor $e$ cancels and $((n+q+2)/(n+1))^w\to1$. Take the infimum over $r/m$. Compare fields of the same characteristic by comparing their closures to an algebraic closure of the prime field.
+
+\chapterpage{block}{Bounds over a finite field}
+Let $|K|=Q$ and $p\ge q\ge2$. When $p/q$ is large, the argument of Section 3 benefits from replacing a single pair of rows by two blocks of $k$ rows.
+\thm{A free choice of block size}
+\wherelean{\src{BlockPower}{122}{rank_block_power}\quad \src{BlockEstimates}{33}{rank_block_lower}}
+\wherelean{\src{BlockEstimates}{168}{slope_block_upper}\quad \src{BlockEstimates}{179}{rank_block_upper}}
+For every integer $k$ between $1$ and $\floor{q/2}$ and $x=(p/q)^{1/Q}$ we have
+\[
+ p+q-2k+k(p/k)^{1/Q}\le\lam\le p+q(2x+1).
+\]
+The same lower bound holds for $\R/m$. For a finite width, adding $pqQ^{pq}/m$ to the upper bound suffices.
+\say{Lower bound.} Start with $q=2k$ and take $B$ with consecutive blocks $-tZ,Z$, where $Z$ has $k$ rows. Use first matrices $E_{ij}(I_k\;\;tI_k)$, with $p\times k$ matrix units $E_{ij}$. The Frobenius step gives $(t^Q-t)E_{ij}Z$.
+\par
+Let $V$ minimize growth and let $S$ be spanned by all rows of the corresponding matrices $Z$. Then $\dim V\le k\dim S$, and the decoded image at step $Q$ contains $S^p$. With $a=R_K(p,2k,m)-pm$, Lemma 3.1 gives
+\[
+ \frac pk\le\eta^Q\le\left(\frac{a}{km}\right)^Q .
+\]
+Account for the remaining $q-2k$ coordinates using deletion in Section 1.
+\par
+\say{Upper bound.} Take the first $d$ with $a_{d+1}\le x a_d$ in Section 4. It exists since $a_0=1$ and the sequence has finite support. Then $a_d>0$ and $x^j a_{d-j}\le a_d$. Using $p=qx^Q$, Lemma 4.1 gives
+\[
+ \frac{R_K(p,q,a_d)}{a_d}\le p+qx+px^{1-Q}+qx^{2-Q}
+ \le p+2qx+q.
+\]
+Apply the infimum formula. At a prescribed width $m$, fewer than $a_d\le Q^{pq}$ columns remain, and the usual algorithm handles them.
+\heading{When the characteristic is fixed}
+\wherelean{\src{FieldLimit}{54}{slope_finite_comparison}\quad \src{FieldLimit}{87}{tendsto_slope_galois}}
+For infinite $L$ of the same characteristic, $w=(p+q)^2$ and $Q\ge4w^2(q+1)$, take $n=\floor{Q/(2w)}$ in Section 8. This yields
+\[
+ \lambda_L(p,q)\le\lam\le\lambda_L(p,q)\left(1+\frac{4w^2(q+1)}Q\right).
+\]
+This gives convergence even at $(3,2)$, where this project leaves the value of the limit undetermined.
+\chapterpage{return}{When an orbit returns}
+\thm{A correction proportional to the width}
+\wherelean{\src{FiniteRemainder}{48}{rank_finite_two}\quad \src{FiniteRemainder}{53}{rank_finite_many}}
+\wherelean{\src{LongSide}{70}{rank_finite_long}\quad \src{FixedGap}{94}{slope_finite_excess}}
+Suppose $|K|=Q$, $p\ge q\ge2$ and $p+q\ge6$. Then for $\Delta=\R-(p+q)m$,
+\[
+ \Delta\ge\begin{cases}
+ 2m/(27Q-8)&(p,q)=(4,2),\\
+ 3m/(16Q-7)&3\le q\le p\le4,\\
+ (p-3)m/((p-1)Q)&p\ge5 .
+ \end{cases}
+ \qquad
+ \frac{2}{27Q}\le\lam-p-q\le\frac{q(pq-1)}Q .
+\]
+\sketch In Section 6 take $u_0=v_0=1$ and $v_1^Q\ne v_1$. Write $Xx=D(uv)\beta(B_v(x))$, with first row $-\sum_{j>0}v_jx_j$ in $B_v(x)$ followed by the rows $x_j$. For $D=D(e_1v)/D(uv)$ we have
+\[
+ D^QXx\in\im X\quad\Longrightarrow\quad\sum_{j>0}(v_j^Q-v_j)x_j=0 .
+\]
+Indeed, clear denominators in $D^QXx=Xy$ and apply $W$ to get $e_1v^{[Q]}B_v(x)=u^{[Q]}v^{[Q]}B_v(y)$. Powers are entrywise and the columns $e_1,u^{[Q]}$ are independent. In particular a vector supported in the first inner coordinate can return only if zero.
+\wherelean{\src{FrobeniusReturn}{105}{HasFormula.detects}\quad \src{SingleDirection}{101}{Core.single_direction}}
+\say{For $d=p-1\ge4$,} two projections of the pair relations in Section 7 give $(d-2)\rk F_1\le d\Delta$. To force a return, require the current parameter to lie in $\ker F_1$ and lift through $X$ at each of $Q$ steps. This costs at most $Q\rk F_1$ dimensions. Hence $m\le Q\rk F_1$.
+\heading{The two small formats}
+\wherelean{\src{Defect}{74}{Core.movement}\quad \src{Orbit}{82}{Normal.finite_four}\quad \src{Orbit}{108}{Normal.finite_three}}
+Set $N=\bigcap_i\ker F_i$, $a=\dim N$. Define $XQ_i x=D_iXx$ on $N$. Let $e$ be the rank of $Q_1$ modulo $N$. With $\Sigma(z)=\sum F_i z_i$, commutation gives $F_iQ_1=F_1Q_i$, so $(d-1)e\le\dim\ker\Sigma-da$. Indeed, modulo $N^d$, insert $Q_1x$ independently in each position $i>1$, compensating in position one.
+\par
+A subspace $H\subseteq N$ of codimension at most $(Q-1)e$ returns. At $(4,2)$, $H=0$, $e\le9\Delta$ and $2m\le3a+19\Delta$. At $(3,3)$ projection of $H$ to the second coordinate is injective, so $2\dim H\le\rk\B\le a+2\Delta$. Here $e\le4\Delta$, $3m\le2a+5\Delta$. Substitution gives the stated fractions. See \jump{count}{Section 14} for the dimension counts. Apply deletion and Section 2 with $D=Q-1$. See \jump{prior}{Section 20}.
+
+\chapterpage{sharp}{Where the exponent comes from}
+Let $p\ge q\ge2$ and $p+q\ge6$. We now fix $p,q$ and write
+\[
+ s=pq,\quad h=s-1,\quad \gamma=1-1/h,\quad
+ \Delta=\R-(p+q)m,\quad H=m^\gamma+m/|K|.
+\]
+\thm{Order of the remainder over every field}
+\wherelean{\src{SharpPower}{74}{rank_sharp_bounds}\quad \src{SharpPower}{90}{rank_sharp_infinite}}
+\[
+ \boxed{\quad \frac{H}{(40s)^6}\le\Delta\le qhH .\quad}
+\]
+Both bounds hold for each $m\ge1$. Over an infinite field, $\Delta=\Theta_{p,q}(m^\gamma)$. This determines the growth exponent. Convergence of $\Delta/m^\gamma$ remains a separate question.
+\heading{Upper bound}
+\wherelean{\src{RemainderUpper}{134}{rank_remainder_upper}}
+In Section 2 there are $h+1$ variables, so a layer grows like $D^h$. A degree of order $m^{1/h}$ thus gives relative overhead of order $m^{-1/h}$. To check the constant put $x=m^{1/h}$. If $x<3$ use the usual algorithm and $3(s-p-q)\le qh$. Otherwise with $D_*=\ceil{2x}-1$ we have
+\[
+ M_{D_*}/m\le\prod_{j=1}^h\frac{2+j/3}{j}
+   =3^{-h}\binom{h+6}{h}\le1
+ \qquad(h\ge7).
+\]
+Take $D=D_*$, capped at $|K|-1$ in the finite case. Since $M_D/(D+1)$ is nondecreasing, Corollary 2.2 gives
+\[
+ \frac{\Delta}{qh}\le\frac{m+M_D}{D+1}\le
+ \frac{m}{2x}+\frac{m}{|K|}+\frac{m}{2x}=H .
+\]
+\lem{The integer lower bound}
+\wherelean{\src{SharpPower}{47}{power_bound_all}\quad \src{PowerLimit}{18}{PowerBound.extract}}
+For $r=\R$ and an integer $n\ge0$,
+\[
+ r<(n+1)^h\quad\Longrightarrow\quad
+ m\le 2\cdot10^9 s^6 n\Delta .
+\]
+\say{Deduction of the theorem.} Take $n=\floor{2x}$. Then $r\le sm\le2^h m<(n+1)^h$, so $m^\gamma\le 4\cdot10^9s^6\Delta$. Add $m/|K|\le14\Delta$ from Section 10 and use $4\cdot10^9+14\le40^6$.
+\par
+It remains to prove the lemma. Section 12 isolates the growth argument. We will then extract $h$ directions from an arbitrary algorithm, one per entry of $A$ except the normalizing entry. This explains why the same $pq-1$ occurs in both bounds.
+\chapterpage{growth}{Values and first derivatives}
+Take $r$ points in $\overline K^h$, allowing repetitions. Diagonals $D_i$ hold the $i$-th coordinates, and $d_i$ repeat or select entries by the same rule for all $i$. On a vector of values, a second vector and a family $z=(z_j)$ define
+\[
+ M_i(x,y,z)=(D_i x,\ d_i y-z_i,\ (d_i z_j)_j).
+\]
+The operators commute. On monomials one checks that the middle component of $P(M)$ is $P(d)y-\sum_i(\partial_iP)(d)z_i$.
+\lem{A bound by the sum of error ranks}
+\wherelean{\src{JetGrowth}{97}{Jets.growth_of_maps}\quad \src{JetExpansion}{72}{Jets.expansion}}
+Let $F=(X,Y,(Z_i)_i)$ have a domain of dimension $a$. Assume $X$ and the map $(v_i)\mapsto\sum Z_i v_i$ are injective. For arbitrary endomorphisms $T_i$ of the domain,
+\[
+ r<(n+1)^h\quad\Longrightarrow\quad
+ a\le(h+2)hn\sum_{i=1}^h\rk(M_iF-FT_i).
+\]
+\sketch Restrict to a $k$-dimensional subspace of the image of $F$. Choose parameters so that $k$ selected coordinates of $X$ form the identity, and let $S_i$ be the corresponding diagonals. Let $V$ be the span after applying all polynomials of degree $\le t=hn$. Its part $E$ vanishing on those coordinates has dimension $\dim V-k$.
+\wherelean{\src{Vanishing}{113}{Jets.box_relation}\quad \src{RationalJet}{52}{Jets.detector}}
+There is a nonzero polynomial of degree $\le t$ vanishing at all points, since the monomials with exponents from 0 to $n$ outnumber them. Choose one of least degree. Its gradient is nonzero at some point. Otherwise minimality makes all partial derivatives identically zero. This forces a constant in characteristic zero and an $\ell$-th power over $\overline K$ in characteristic $\ell>0$.
+\par
+Remove points with nonzero gradient and repeat. Add the successive polynomials with weights $u,u^3,u^7,\ldots$ to form $A$. Let $B=\partial_v A$ for a generic direction $v$. At a point whose first gradient term is $cu^e$, the value of $A$ has order greater than $2e$. At $u=0$ the function $g=A/B$ and its gradient specialize to $0$ and $c/(v\cdot c)$.
+\par
+Put $f_i=\partial_i g$. The map $L=g(d)Y-Yg(S)-\sum Z_i f_i(S)$ is injective at specialization by the hypothesis on the $Z_i$. A nonzero minor preserves injectivity for a suitable $u\ne0$. Specialization here means substitution after cancellation of powers of $u$.
+\wherelean{\src{JetTest}{94}{Jets.test_mem}\quad \src{JetExpansion}{45}{Jets.test_dimension}}
+The space $E$ contains the images of $U=A(M)F-B(M)F g(S)$ and of the $h$ maps
+\[
+ U_i=(\partial_i A)(M)F-(\partial_i B)(M)F g(S)-B(M)F f_i(S).
+\]
+Check the selected coordinates by the quotient rule. The middle component of $U$ plus the sum of the $i$-th corrections of $U_i$ equals $B(d)L$. Thus $k\le(h+1)\dim E$. Write $b$ for the sum of the error ranks. Including the identity, the first step has dimension at most $a+b$. Lemma 3.1 and this expansion bound give, for $a>0$,
+\[
+ (h+2)a^t\le(h+1)(a+b)^t,\qquad
+ (a+b)^t-a^t\le tb(a+b)^{t-1}.
+\]
+Consequently $a\le(h+2)tb$, as claimed.
+\chapterpage{many}{Recovering all directions}
+In Sections 13–14 take $p\ge q\ge3$. Return to Section 6 and write $W_l$ for decoder row $l$. Now $\widehat X$ encodes all $q$ rows and $X$ still encodes only the rows $j>0$. Use every diagonal except $D_{00}=I$.
+\lem{Recovering the action on the inputs}
+\wherelean{\src{PositiveSlots}{102}{Chart.positive}\quad \src{AllSlots}{55}{Chart.P_action}}
+Put $L_a=D_{a1}X_1$ and $O_{abj}=D_{ab}X_j-\delta_{bj}L_a$. Then $WO_{abj}=0$. Require that $x\in M$ satisfy $O_{abj}x\in\im X$ for all $a,b$ and $j>0$. For $c\ne0,a$ set $T_{ab}=W_cD_{ab}L_c$ and $P_a=L_a-X_1T_{a1}$. For $j>0$ we obtain
+\[
+ D_{ab}X_jx=X_jT_{ab}x+\delta_{bj}P_a x .
+\]
+\argue The maps $W_cD_{cl}$ read off the coordinates $l>0$ on $\im X$. Interchange $D_{cl}$ and $D_{ab}$ in $W_cD_{cl}D_{ab}X_jx$. The term containing $O_{clj}x$ vanishes since $c\ne a$. What remains is $\delta_{lj}T_{ab}x$. Read $L_ax$ the same way to get the formula.
+\par
+Impose the same conditions on all $T_{ab}x$. Choose $j\ne0,b$. Commuting $D_{ab}$ and $D_{cj}$ on $X_jx$ gives
+\[
+ D_{ab}P_c x=P_cT_{ab}x+X_j[T_{cj},T_{ab}]x .
+\]
+Here $[S,T]=ST-TS$. To kill the commutator, read two diagonals acting on $P_lx$ through a row $l$ distinct from both diagonal row indices. Terms containing $X_j$ disappear there. Both orders give the same result, so $D_{ab}P_c x=P_cT_{ab}x$.
+\heading{Coordinate zero}
+\wherelean{\src{AllSlots}{85}{Chart.R_symm}\quad \src{ChartJets}{53}{Chart.jets_joint}}
+It remains to kill the errors $R_{ab}=D_{ab}X_0-(X_0-P_0)T_{ab}-\delta_{b0}P_a$. They land in $\ker W$ and satisfy $W_lD_{cf}R_{ab}x=W_lD_{ab}R_{cf}x$. Once they vanish, the three blocks of Lemma 12.1 are
+\[
+ X'=P_0,\qquad Y'=(X_j)_{j=0}^{q-1},\qquad
+ (Z_{ab})_j=\delta_{bj}P_a-\delta_{j0}P_0T_{ab}.
+\]
+Since $W_lP_a=\delta_{la}I$, the first map is injective. In a sum of corrections, applying $W_a$ to component $b$ recovers the parameter of $(a,b)\ne(0,0)$. This gives joint injectivity. To kill the error of Lemma 12.1 for direction $(a,b)$, impose the same positive-coordinate conditions on $T_{ab}x$ as well. Section 14 counts the loss.
+\chapterpage{count}{Counting the constraints}
+The cost of a condition is a bound on the codimension of a subspace where it holds. Costs add under intersection and do not increase under inverse images. Keep $N,a,\Sigma$ from Section 10 and $\ell,\B$ from Section 7. Write $k=q-1$, $t_0=km-a$.
+\lem{Losses in the relation space}
+\wherelean{\src{DefectBounds}{99}{Core.three_bounds}\quad \src{DefectBounds}{121}{Core.two_bounds}}
+\[
+\begin{array}{ll}
+ d=3,\ k\ge1:& 3t_0-\ell\le18\Delta,\qquad 3t_0\le m+19\Delta,\\
+ d=k=2:& 2t_0-\ell\le4\Delta,\qquad 3m\le2a+5\Delta .
+\end{array}
+\]
+\sketch For three rows put $b_{ij}=\dim(I_i+I_j)$ and let $c_{ij}$ be the rank of the stacked maps $(F_i,F_j)$. Project the relations onto the third position to obtain $b_{ij}+c_{ij}\le\ell+3\Delta$. The dimension formula gives $b_{ij}+b_{il}\ge\ell+\dim I_i$ and $c_{ij}+c_{il}\ge t_0+\dim I_i$. Sum over $i$, using $\sum\dim I_i\ge\ell$ and $\ell\le m+\Delta$.
+\par
+For two rows the pairs from Section 7 give $\rk\B\le a+2\Delta$. If $(x_1,x_2)\in\ker\Sigma$, both rows of its transpose lie in $\im\B$ by Section 6. Thus $3m-\Delta\le4m-\ell\le2\rk\B\le2a+4\Delta$.
+\thm{All inner dimensions $q\ge3$}
+\wherelean{\src{Power}{22}{rank_power_bound}\quad \src{PowerBudget}{73}{HasFormula.power_budget}}
+\wherelean{\src{SquareBudget}{59}{HasFormula.square_budget}\quad \src{SquareFull}{54}{Chart.square_complete}}
+\[
+ r<(n+1)^{pq-1}\quad\Longrightarrow\quad m\le65(pq)^6n\Delta .
+\]
+\sketch For $p\ge4$ choose three rows. Each coordinate of $N$ can be inserted in each row of $\im\B$, so $3a\le k\rk\B$. Hence $\ell\le3\Delta+3t_0/k$ and, for $k\ge2$, $\ell\le24\Delta$, $t_0\le14\Delta$. Impose membership in $N$ on single-coordinate inputs. The map $y\mapsto\widehat X y-L_0 y_0$ then fills $\ker W$ up to $(1+14q)\Delta$ dimensions. Reading through a different row places $O_{abj}x$ in $\im X$. Repeat with $P_0$ and the symmetry of $R_{ab}$. Each direction costs at most $65s^3\Delta$. Apply Lemma 12.1.
+\par
+At $(3,3)$ let $S\subseteq M$ consist of vectors that can be inserted separately into either row of $\im\B$. Then $N\subseteq S^2\subseteq\im\B$, $2\dim S-a\le2\Delta$ and $4\dim S\ge3m-5\Delta$. Project the actions back onto $S$. Lean checks losses of $5400\Delta$ to preserve the conditions and $5476\Delta$ to kill the errors. Lemma 12.1 gives $\dim S\le10\cdot8^2n\cdot10876\Delta$, which suffices. Section 5 of \code{ExplicitBounds.md} gives the detailed count.
+
+\chapterpage{pencil}{When there are only two inner coordinates}
+For $q=2$ and $b=1$ we cannot choose $j\ne0,b$ as in Section 13. Instead vary coordinate zero itself and compare the resulting identities. Here $p\ge4$, $X=X_1$, $Y=X_0$, $D_i=D_{i0}$, $E=D_{01}$ and $E_i=D_{i1}$ for $i>0$. Set
+\[
+ G=Y-EX,\qquad F=EY,\qquad C_i=E_i-ED_i,\qquad L_z=I+zE .
+\]
+\lem{Changing the normalization}
+\wherelean{\src{PencilShift}{41}{Pencil.shift}\quad \src{PencilShift}{82}{Pencil.shift_minor}}
+For all but finitely many $z\in\overline K$, the diagonal $L_z$ is invertible. The formulas
+\[
+ \begin{aligned}
+ X_z&=L_z(X-zY)=X-zG-z^2F,&Y_z&=L_zY,\\
+ D_i(z)&=(D_i+zE_i)/L_z,&
+ E(z)&=E/L_z,\qquad E_i(z)=E_i/L_z
+ \end{aligned}
+\]
+preserve the identities of Section 6 with the same $W$. Substitution gives $C_i(z)=C_i/L_z^2$ and
+\[
+ D_i(z)-D_i(w)=(z-w)C_i/(L_zL_w).
+\]
+Thus each coordinate of $D_i(z)$ is either constant or separates all regular $z$. Both cases will matter in Section 17.
+\lem{Comparing coefficients}
+\wherelean{\src{RankPencil}{49}{OnLarge.specialize}\quad \src{PencilPeel}{35}{Pencil.peel}}
+\wherelean{\src{PencilCoefficients}{64}{Pencil.chain}\quad \src{PencilCoefficients}{16}{Pencil.fill}}
+Suppose for each regular $z$ the map $D_i(z)X_z$ takes values in $\im X_z$ after discarding at most $b\ge\Delta$ dimensions of the domain. Write $A\simeq_c B$ if $\rk(A-B)\le cb$. For each $i$ we obtain operators on $M$ satisfying
+\[
+ \begin{aligned}
+ D_iX&\simeq_1 XT_i,&
+ -D_iY+E_iX+GT_i&\simeq_2 XU_i,\\
+ E_iY&\simeq_4 FT_i+GU_i+XL_i,&
+ FU_i-GL_i&\simeq_8 XR_i,\\
+ -FL_i+GR_i&\simeq_{16} XS_i .&&
+ \end{aligned}
+\]
+\argue Start with $A(z)=(D_i+zE_i)(X-zY)$. If $[X_z,A(z)]$ has rank at most $m+cb$ off a finite set, the same bound holds at zero by minors. Injectivity of $X$ gives $A(0)\simeq_c XT$. Now replace $A(z)$ by
+\[
+ \big(A(z)-X_z T-A(0)+XT\big)/z .
+\]
+This is still a polynomial. Intersecting the two subspaces costs at most $2cb$. Five applications give the displayed comparisons. Also $W_iD_i(Gx+Xy)=x$ if $D_iXx\in\im X$. Hence $GM+XM$ has codimension at most $b+\Delta$ in $\ker W$, so $F\simeq_2 GV+XA$ for some $V,A$.
+\chapterpage{cancel}{Recovering the missing actions}
+Continuing with the notation of Section 15, put
+\[
+ P_i=D_iY-YT_i,\quad P_0=EX-XV,\quad H'=Y+XV,\quad Z=H'+P_0 .
+\]
+Then $WP_0=\iota_0$ and $W_jP_i=\delta_{ij}I$ for $i,j>0$. In Lean $P_0$ is called \code{Q}. The key step is to cancel $U_i$ on the right.
+\lem{Cancellation with bounded loss}
+\wherelean{\src{PencilCommute}{97}{Pencil.Frame.TU}\quad \src{PencilCancel}{42}{Pencil.Frame.cancelU}}
+If $SU_i\simeq_c TU_i$, then $S\simeq_{c+231}T$.
+\sketch Comparing the $G,X$ components in the last two relations in Section 15 gives $L_i\simeq_{12}VU_i$, $R_i\simeq_{12}AU_i$ and $AU_i\simeq_{32}V^2U_i$. The first three give $C_iX\simeq_3 P_i+XU_i$ and $C_iZ\simeq_{19}H'U_i$. Put $B_i'=[T_i,V]$, $B_i''=[T_i,A]+[V,U_i]$. Then
+\[
+ D_jP_0\simeq_2 P_0T_j-XB_j',\qquad
+ C_iP_0\simeq_{12}P_0U_i+GB_i'+XB_i'' .
+\]
+Read $D_j C_iP_0=C_i D_jP_0$ in row $j\ne0,i$. The left side yields $B_i'$ and the right side zero. Row zero of the same identity then gives $[T_j,U_i]\simeq_{156}0$ for every $j>0$. Commuting the diagonals on $Z$ now gives $C_iP_j\simeq_{228}P_jU_i$.
+\par
+On a subspace of codimension at most $(3+228)b$, the equality $U_i x=0$ implies $P_ix=C_iXx$ and $C_iP_ix=0$. The image and kernel of a diagonal meet only at zero. Thus $P_ix=0$ and $x=W_iP_ix=0$. Take the image of the intersection under $U_i$ to prove the lemma.
+\thm{All $2p-1$ directions}
+\wherelean{\src{PencilTable}{92}{Pencil.Frame.joint}\quad \src{PencilGrowth}{74}{Pencil.budget}}
+Under the assumptions of Section 15, $r<(n+1)^{2p-1}$ implies $m\le50000(2p)^4nb$.
+\sketch Cancellation gives $A\simeq_{263}V^2$. Commuting $E,C_i$ on $P_i$ and then on $H'$ gives $[V,U_i]\simeq_{1712}0$ and $EP_0\simeq_{7203}P_0V$. In Lemma 12.1 use $P_0$ as the first map, $(X,H')$ as the middle map, and these corrections.
+\[
+ \begin{array}{c|c|cc}
+ \text{diagonal}&\text{operator}&X&H'\\ \hline
+ D_i&T_i&0&P_i\\ C_i&U_i&P_i&-P_0U_i\\ E&V&P_0&0
+ \end{array}
+\]
+Read the first component through the $W_j$ to recover the $C_i,E$ parameters, then the second to recover the $D_i$ parameters. Each direction has error rank at most $50000(2p)b$. For $p\ge5$, Section 10 gives $b=2\Delta$ at every shift, proving Lemma 11.2 in this case.
+
+\chapterpage{four}{Four rows and twelve shifts}
+\thm{A large common kernel at $(4,2)$}
+\wherelean{\src{MinorBound}{54}{Pencil.common_bound}\quad \src{MinorBound}{78}{rank_full_four}}
+In every normalization of Section 15, $m-\dim N\le2\,401\,989\Delta$ for $N=\bigcap_{i=1}^3\ker F_i$. Thus Theorem 16.2 applies with $b=2\,401\,989\Delta$.
+\sketch Fix one row $i>0$ and put $V=(YM+XM)\cap\ker C_i$, $\rho=\dim V$. On the support of vectors in $V$, the diagonal $D_i(z)$ is independent of $z$. We first relate the loss to the size of this part.
+\wherelean{\src{FullDecoder}{59}{Pencil.full_bound}\quad \src{MinorSupport}{106}{Pencil.initial_bound}}
+Keep row zero in $\widetilde U=\sum_{j>0}WD_j(\ker W)$. The pair relations in Section 7 and Lemma 14.1 give $\dim\widetilde U\le3(m+\Delta)-\ell\le3\dim N+21\Delta$. The map $\ker W\to M^4/\widetilde U$, $v\mapsto WEv\bmod\widetilde U$, is onto by $WEX=\iota_0$ and $WED_jX+WD_jG=\iota_j$.
+\par
+For $v=Yx+Xy$ require $Ev-Yy\in XM$ at cost $\dim J=m+\Delta$. Then $WC_iv=0$ and $WEC_iv=WC_iEv\in\widetilde U$, since $WC_i(Yx+Xy)=WD_i(Gy-Fx)$. Thus $C_iv$ lies in the kernel of that map. Counting dimensions gives
+\[
+ m-\Delta-\rho\le3\dim N-2m+22\Delta,\qquad
+ 3(m-\dim N)\le\rho+23\Delta .
+\]
+\heading{Three sums for twelve vectors}
+\wherelean{\src{MinorTrack}{82}{Pencil.track_bound}\quad \src{MinorChange}{101}{Pencil.lifted}}
+\wherelean{\src{MinorObservations}{62}{Pencil.obs_independent}\quad \src{DoubleRoots}{19}{double_roots}}
+For each regular $z$ there is $V_z\subseteq V$ with $3\dim V_z\ge\rho-1\,801\,486\Delta$. On this subspace for $0\le j<24$,
+\[
+ O_j(z,v)=(X-zY)W_iD_i^{j+1}L_zv=(j+1)D_i(z)^j O_0(z,v).
+\]
+Here $C_i O_0(z,v)=0$ implies $v=0$. Here is the dimension count, detailed in Sections 7.2–7.3 of \code{ExplicitBounds.md}.
+On $N$, correct $Y$ by a map into $XM$ to get $Y'$ with $D_iY'=Y'T+P$, $W_iP=I$ on $N$. The conditions $D_iX|_N=X|_N T$, $D_iP=PT$ cost $12510\Delta$. Tracking 24 steps on both inputs loses $600480\Delta$. The shifted bound $3(m-\dim N)\le\rho+23\Delta$ gives $3\cdot600480+2\cdot23=1\,801\,486$. Here $L_z V$ is the kernel of the shifted minor on the input space, since $Y_z x+X_z y=L_z(Y(x-zy)+Xy)$. Intersecting with the subspace of tracked vectors cuts out $L_z V_z$ inside $L_z V$.
+\par Take 12 distinct $z$ and vectors $v_z\in V_z$. If $\sum v_z,\sum z v_z,\sum z^2 v_z$ vanish, then $\sum O_j(z,v_z)=0$ since the first expression is quadratic in $z$.
+\par
+At a coordinate with $C_i\ne0$, the values $t_z=D_i(z)$ are distinct. Denote the coordinate of $O_0(z,v_z)$ by $a_z$. The equations $\sum_z(j+1)t_z^j a_z=0$ for $0\le j<24$ force $a_z=0$. Applying the forward shift in $j$ minus $t_z$ twice removes a term $(a+jb)t_z^j$. Eliminate all other terms this way to recover the first coefficient, even in characteristic two or at $t_z=0$.
+\par
+Thus $C_iO_0(z,v_z)=0$ and every $v_z=0$. The injection $\bigoplus V_z\hookrightarrow V^3$ gives $12(\rho-1\,801\,486\Delta)\le9\rho$, hence $\rho\le7\,205\,944\Delta$. This finishes the proof.
+\chapterpage{finish}{What sharpness means}
+To finish Lemma 11.2, collect the bounds on the factor multiplying $n\Delta$ when $r<(n+1)^{pq-1}$.
+\[
+ \begin{array}{c|c|c}
+ \text{dimensions}&\text{factor}& \text{source}\\ \hline
+ p\ge q\ge3 &65(pq)^6 & \S\,14\\
+ q=2,\ p\ge5 &100000(2p)^4 &\S\,16\\
+ (4,2)&120099450000\cdot8^4 &\S\,17
+ \end{array}
+\]
+All three are at most $2\cdot10^9(pq)^6$. This proves Theorem 11.1 as well. For fixed dimensions we can retain the individual constants.
+\wherelean{\src{Power}{30}{rank_remainder_lower}\quad \src{SharpPower}{23}{rank_two_sharp}}
+\thm{Best uniform exponent}
+\wherelean{\src{BestExponent}{24}{rank_uniform_sharp}\quad \src{BestExponent}{61}{uniform_exponent_iff}}
+For $p,q\ge2$, $p+q\ge6$, any $K$ and $m\ge1$,
+\[
+ \Delta\ge \frac{m^{6/7}}{10^{15}}.
+\]
+This is the largest exponent admitting a positive constant uniform over all these fields and dimensions, even if the bound is only required for sufficiently large widths.
+\argue Apply the last line of the table and Section 11 at $(4,2)$. Deletion transfers the bound to all pairs except $(3,3)$ up to symmetry. There we have the stronger $m^{7/8}/(144\cdot9^6)$. Conversely, Theorem 11.1 over $\mathbb Q$ gives $R_{\mathbb Q}(4,2,m)-6m\le14m^{6/7}$. This rules out every larger exponent with a positive constant.
+\cor{A varying field}
+\wherelean{\src{ChangingFields}{59}{log_excess_finite}\quad \src{ChangingFields}{35}{log_excess_uniform}}
+Fix $p,q$ in the same range and let $K_m$ be finite fields with $\log |K_m|/\log m\to a$. Then
+\[
+ \lim_{m\to\infty}
+ \frac{\log\big(R_{K_m}(p,q,m)-(p+q)m\big)}{\log m}
+ =\max\!\left(1-\frac1{pq-1},1-a\right).
+\]
+\argue In Section 11 replace the sum of two positive quantities by their maximum at a cost of at most a factor of two. After taking logs and dividing by $\log m$ all constant factors disappear. The characteristic may vary with the width.
+\par
+\say{Example.} At $(4,2)$ the two terms are comparable when $|K_m|$ has order $m^{1/7}$. The linear correction dominates for a fixed finite field. Over an infinite field the exponent is $6/7$.
+
+\chapterpage{refs}{Scope and references}
+\heading{Questions for further work}
+\say{What happens at $(3,2)$?} The theorem \code{MatMulRank.limit_bounds} in the external repository \citeref{6} gives
+\[
+ \frac{165}{34}\le\lambda_K(3,2)\le\frac{79}{16},\qquad
+ |K|>2\ \Longrightarrow\ \lambda_K(3,2)\le\frac{54}{11}.
+\]
+In characteristic other than two the same source gives the lower bound $1626/335$. This project does not import these external results. Section 8 leaves open the possibility of distinct limits over infinite fields of different characteristics.
+\par
+\say{At what width is the difference visible?} Section 5 gives sufficient dimensions in terms of the field order. With $p,q\ge2$, $p+q\ge6$ fixed, a field of order $Q$ can be compared simultaneously with every infinite field and all sufficiently large finite fields. By Sections 10–11, if $m\ge(54Qq(pq-1))^{pq-1}$ and $|L|\ge54Qq(pq-1)$, then
+\[
+ R_K(p,q,m)-R_L(p,q,m)\ge m/(27Q).
+\]
+\wherelean{\src{FixedGap}{68}{rank_fixed_gap}\quad \src{FixedGap}{80}{fixed_pair_uniform}}
+This does not imply monotonicity in the field order at arbitrary fixed dimensions. Further questions include the exact value of $\lam$ over finite fields and the limit of $\Delta/m^\gamma$ over infinite fields.
+\heading{Papers and repositories}
+{\small
+\bitem{1}{V. Strassen. \href{https://doi.org/10.1007/BF02165411}{Gaussian elimination is not optimal}. \emph{Numerische Mathematik} 13 (1969), 354–356.}
+\bitem{2}{G. Petridis. \href{https://arxiv.org/abs/1101.3507}{New proofs of Plünnecke-type estimates for product sets in groups}. \code{arXiv:1101.3507}.}
+\bitem{3}{Y. Shitov. \href{https://doi.org/10.13140/RG.2.2.29432.61441}{Determining the tensor rank of $(2,2,m)$ matrix multiplication with GPT-5.6 Sol}. 2026.}
+\bitem{4}{J. Yang. \href{https://arxiv.org/abs/2609.14393}{New lower bounds on tensor rank of $(n,2,m)$ matrix multiplication with GPT-6}. \code{arXiv:2609.14393}.}
+\bitem{5}{A. Tsyganov, U. Parkina, S. Samsonov, M. Rakhuba. \href{https://arxiv.org/abs/2609.22054}{A lower bound for $\langle3,2,m\rangle$ matrix multiplication}. \code{arXiv:2609.22054}.}
+\bitem{6}{J. Jeserigk. \href{https://github.com/Justus42/matmul-rank-n2m/blob/3ec4ac620603c2f5143c1fea20c5d726b20598fb/lean/MatMulRank/SolutionPappus.lean}{\code{Justus42/matmul-rank-n2m}, \code{SolutionPappus.lean}}, revision \code{3ec4ac6}. \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000056\&version=1}{\texttt{PALOMAR-2026-12-16-000056}}.}
+\bitem{7}{Related formalizations for the square case $(3,3,3)$, \href{https://github.com/AIV5/mmrank21}{\code{AIV5/mmrank21}} and \href{https://github.com/AIV5/mmrank22}{\code{AIV5/mmrank22}}.}
+}
+\thinrule
+{\small\sffamily\color{muted}To check this project, run \code{sh cache.sh} followed by \code{sh check.sh} at the repository root. See \code{Audit.lean} for the axiom audit and the statements it checks. The file index is in \code{PROOFS.md}. This edition uses Lean 4.35.0-rc2 and \href{https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55}{mathlib \code{0653561}}.\par}
+\chapterpage{prior}{Comparison with prior work}
+\lede{Here $R_K$ denotes the exact rank of multiplying two unrestricted matrices. Comparisons refer to the specific versions cited below.}
+\heading{The linear term}
+Shitov \citeref{3} gave the exact formula at $(2,2)$. Yang \citeref{4} proved $R_K(p,2,m)\ge(p+2)m+p-3$ for $m\ge p\ge4$. For $(3,3)$ Stapleton \citeref{8} reported the lower bound $6m+1$. Thus lower bounds with the linear term in Section 7 already occur in earlier work. For $(4,2)$ the algorithms of \citeref{9} are approximate. Interpolation in Section 2 yields an exact identity at each width and an upper bound on the remainder.
+\heading{How field size enters the estimates}
+Nazarov \citeref{10} studied lower bounds over finite fields. The exploratory drafts \citeref{11} and \citeref{12} are particularly close to Section 10. The table compares lower bounds on $R_K(p,q,m)/m-p-q$ for $Q=|K|$. The first two comparisons take $m\ge p$. The bounds in Section 10 hold for every $m\ge1$.
+\[
+ \begin{array}{c|c|c}
+ (p,q)&\text{Drafts [11, 12]}&\text{Section 10}\\ \hline
+ (4,2)& 2/(18(Q^2+Q)-5)&2/(27Q-8)\\
+ (p,2),\ p\ge5 & (p-3)/((p-1)(Q^2+Q))&(p-3)/((p-1)Q)\\
+ (3,3),\ Q=2 &3/349&3/25
+ \end{array}
+\]
+At $(4,2)$ over $\F_2$, equation (E) in \citeref{11} gives $2/103$. The \href{https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/LOG.md\#L7422}{project log} also records an unchecked proposal of $4/161$. Section 10 gives $1/23$.
+\par
+In the first two rows the correction improves from order $Q^{-2}$ to order $Q^{-1}$. The latter matches the upper bound for the limiting correction. The proofs in this project do not use the external drafts.
+\heading{Comparing the ranks themselves}
+To separate two fields we need an upper bound over one field below a lower bound over the other. Sections 2–3 give such an example. In Section 5 the same format works against all competing fields at once. Section 11 gives the sharp order of the remainder for fixed $p,q$ with constants uniform over all fields.
+\heading{Additional sources}
+{\small
+\bitem{8}{M. Drake Stapleton. \href{https://doi.org/10.5281/zenodo.24732045}{Universal arbitrary-field matrix multiplication tensor rank lower bounds}. Zenodo, 2026.}
+\bitem{9}{A. A. Nazarov, A. V. Smirnov. \href{https://vestnikcmc.ru/en/articles/article/20944/}{Complexity of approximate multiplication of $2\times n$ and $n\times4$ matrices}. Moscow University Journal, Series 15, 2023, no. 2.}
+\bitem{10}{A. A. Nazarov. \href{https://vestnikcmc.ru/en/articles/article/20967/}{Lower bound for bilinear complexity of matrix multiplication over a finite field}. Moscow University Journal, Series 15, 2023, no. 4.}
+\bitem{11}{J. Jeserigk, \code{Justus42/matmul-rank-n2m}, commit \code{b8176e0}. \href{https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/n2n/chatgpt-produktvariante.md}{Product bound for $(p,2)$}, equation (E). See also the \href{https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/LANDKARTE.md}{overview, Section 8}.}
+\bitem{12}{Same repository. \href{https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/chatgpt-dimension-drei-gesamtbericht.md}{The $(3,3)$ case}, Satz F. See also \href{https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/format-npm/chatgpt-stapleton-plus-eins.md}{general dimensions}, Section 9.}
+\bitem{13}{C. Lecouvey. \href{https://arxiv.org/abs/1109.0134}{Plünnecke and Kneser type theorems for dimension estimates}. \code{arXiv:1109.0134}.}
+}
+
+\end{document}

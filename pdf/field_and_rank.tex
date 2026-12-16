@@ -1,0 +1,711 @@
+% Compile twice with pdflatex or xelatex. No bibliography processor is needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,xcolor,fancyhdr,iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\else
+\usepackage{fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\fi
+\definecolor{blue}{HTML}{183958}
+\definecolor{teal}{HTML}{07685D}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=blue,citecolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The base field and the exact rank of rectangular matrix multiplication}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape The base field and rectangular matrix multiplication}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\K}{\mathbb K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}[1]{R_{#1}(p,q,m)}
+\newcommand{\lc}[1]{\lambda_{#1}(p,q)}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathsf T}
+\newcommand{\llc}{\ll_{p,q}}
+\newcommand{\ggc}{\gg_{p,q}}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries\color{blue}The base field and the exact rank\\[4pt]
+of rectangular matrix multiplication\par}
+\vspace{8pt}
+{\small Prompts by Andrey Ivanov. AI generated the text and proofs.\\
+They have not been reviewed by a human.\par}\vspace{4pt}
+{\small Draft for discussion \quad 16 December 2026}
+\end{center}
+\begin{abstract}
+Let $R_K(p,q,m)$ denote the exact tensor rank of multiplying a $p\times q$ matrix by a $q\times m$ matrix over a field $K$. For fixed $p,q\ge2$ with $p+q\ge6$, we obtain
+\[
+ R_K(p,q,m)=(p+q)m+
+ \Theta_{p,q}\!\left(m^{1-1/(pq-1)}+\frac{m}{|K|}\right),
+\]
+where $1/|K|$ means zero for infinite fields. The limiting rank per column is the same over all infinite fields except possibly at $\{p,q\}=\{2,3\}$. In that case it still depends at most on the characteristic. In a different range, with $p$ growing and $q=2$, the ranks recover the size of every finite field. For each finite $K$ and each prescribed gap, a single format separates $K$ from every field nonisomorphic to it by more than that gap.
+\end{abstract}
+
+\section{The two questions}
+
+For $A\in K^{p\times q}$ and $B\in K^{q\times m}$, let $\R K$ be the least $r$ for which
+\begin{equation}\label{eq:rank}
+ AB=\sum_{\nu=1}^r\alpha_\nu(A)\beta_\nu(B)C_\nu
+\end{equation}
+holds with $K$-linear forms and constant matrices $C_\nu$. All dimensions are positive. Pairing the output with a third matrix gives the trilinear form $\tr(ABC)$. Cyclic symmetry and transposition allow all permutations of the three dimensions. We write $p\ge q$ unless indicated otherwise.
+
+Splitting the columns of $B$ makes $\R K$ subadditive in $m$. Fekete's lemma gives
+\begin{equation}\label{eq:limit}
+ \lc K=\lim_{m\to\infty}\frac{\R K}{m}
+       =\inf_{m\ge1}\frac{\R K}{m}.
+\end{equation}
+Here $m$ counts columns of the second input.
+
+\begin{theorem}[Infinite fields]\label{th:inf}
+For any infinite field $K$ the following values hold.
+\[
+ \lc K=
+ \begin{cases}
+ p & q=1,\\
+ 7/2 & p=q=2,\\
+ p+q & q\ge2,\ p+q\ge6 .
+ \end{cases}
+\]
+For every $p,q$, including $(3,2)$, infinite fields of the same characteristic have equal limits.
+\end{theorem}
+\begin{theorem}[Recognition of finite fields]\label{th:rec}
+Put $\theta(K)=1/|K|$ for finite $K$ and $\theta(K)=0$ otherwise. For every field,
+\begin{equation}\label{eq:reconstruct}
+ \lim_{p\to\infty}
+ \frac{\log\big(R_K(p,2,16^p)/16^p-p\big)}{\log p}=\theta(K).
+\end{equation}
+For $K$ of finite order $Q$, every $p\ge 4^{Q(Q+1)}$ and every $m\ge16^p$ satisfy
+\begin{equation}\label{eq:sep}
+   |R_K(p,2,m)-R_L(p,2,m)|\ge 9m
+             \qquad\text{for all fields }L\not\cong K .
+\end{equation}
+The smaller field has the larger rank.
+\end{theorem}
+
+In particular, given $K$ and $C\ge0$, take $p=4^{Q(Q+1)}$ and $m=\max(16^p,\floor{C/9}+1)$. Neither choice depends on $L$. This includes comparisons within one characteristic. The same separation, with gap at least $9$, holds for $\lambda_K(p,2)$ on taking $m\to\infty$ in the signed inequality.
+
+\begin{corollary}[Classification by a single sequence]\label{cor:profile}
+For any fields $K,L$ the following are equivalent.
+\begin{enumerate}
+\item $\lambda_K(p,2)=\lambda_L(p,2)$ for every integer $p\ge4$.
+\item The equality holds for all sufficiently large $p$.
+\item Either $K\cong L$, or $K$ and $L$ are both infinite.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The first condition implies the second. If at least one field is finite and they are nonisomorphic, the signed form of \eqref{eq:sep} rules out the second. The third gives the first by Theorem~\ref{th:inf} and invariance under isomorphism.
+\end{proof}
+
+\begin{theorem}[Order of the remainder]\label{th:remainder}
+For fixed $p\ge q\ge2$, $p+q\ge6$, let $h=pq-1$. There are positive $c_{p,q},C_{p,q}$ such that, for every field $K$ and every $m\ge1$,
+\begin{equation}\label{eq:theta}
+ c_{p,q}\big(m^{1-1/h}+\theta(K)m\big)
+ \le \R K-(p+q)m
+ \le C_{p,q}\big(m^{1-1/h}+\theta(K)m\big).
+\end{equation}
+In particular $\lambda_{\F_Q}(p,q)=p+q+\Theta_{p,q}(1/Q)$.
+\end{theorem}
+
+The constants in \eqref{eq:theta} are uniform in the field. For infinite fields the conclusion determines the exponent of the next term. It leaves open convergence of the remainder divided by $m^{1-1/h}$. For fixed finite fields the correction to $(p+q)m$ is already linear. In particular \eqref{eq:theta} does not estimate the remainder after subtracting $\lambda_{\F_Q}(p,q)m$.
+
+\paragraph{Why two ranges are useful.}
+The fixed-format estimates distinguish finite from infinite fields but their implicit constants need not distinguish consecutive field orders. The proof of Theorem~\ref{th:rec} uses bounds uniform as $p$ grows. It is independent of the lower estimate in Theorem~\ref{th:remainder}, whose proof occupies the appendix.
+
+\paragraph{Background.}
+Shitov proved $R_K(2,2,m)=\ceil{7m/2}$ over every field. Our basic lower bound uses the commuting diagonal operators of the two-column method of Shitov \cite{Shitov} and Yang \cite{Yang}. Yang obtained the lower bound $(p+2)m+p-3$ for $m\ge p\ge4$. For the exceptional pair see \cite{Jese,TP,Pappus}. In particular the width $99$ construction in \cite{Pappus} gives $\lambda_K(3,2)\le54/11<5$ when $|K|>2$. We use a linear version of the minimal growth argument of Petridis \cite{Petridis} both to exploit Frobenius and to bound the remainder. For comparisons with the finite-field bounds of Nazarov and exploratory work in Jeserigk’s repository, see Section 20 of the accompanying MMField notes.
+
+\section{Changing the field at fixed characteristic}\label{sec:descent}
+
+\begin{proposition}\label{prop:desc}
+For an extension $L/K$, extension of scalars gives $\lc L\le\lc K$. Equality holds if $K$ is infinite. For $K=\F_Q$ we have $\lc K\le(1+O_{p,q}(1/Q))\lc L$.
+\end{proposition}
+\begin{proof}
+Fix a decomposition of width $m$ and length $r$ over $L$. Matching coefficients in \eqref{eq:rank} gives a finite system of polynomial equations over $K$. Its ideal is proper. By passing to a maximal ideal and applying Zariski's lemma, we may take all coefficients in a finite extension $E/K$ of degree $e$.
+
+Take independent variable matrices $P,S$ of sizes $p,q$ respectively, put $w=p^2+q^2$ and let $T_D=E[P,S]_{\le D}$, of $K$-dimension $N_D=e\binom{D+w}{w}$. Encode $mN_D$ columns over $K$ as $m$ columns over $T_D$ by a $K$-basis. Apply the decomposition to
+\[
+ P^\T A S^\T,\qquad \adj(S^\T) B.
+\]
+The output is $(\det S)P^\T AB$. It recovers $AB$ by a $K$-linear map, since multiplication by $(\det S)P^\T$ is injective on polynomial columns.
+
+In one product, the coefficient matrix of the first factor as a form in $A$ is $PUS$ for a constant matrix $U$ over $E$. Write $U=M J_s N$ with $M,N$ invertible and $J_s$ the rectangular matrix with $s$ diagonal ones and zeros elsewhere. In that product alone, make the invertible substitution $P'=PM$, $S'=NS$. The coefficient matrix becomes $P'J_sS'$. All substitutions and their inverses act $K$-linearly on polynomial coefficients.
+
+The product has degree at most $D+q+1$. If $K$ is infinite, or $D+q+1<|K|$, evaluation at $K$-points spans the dual of the polynomial space over $K$. This follows by successively interpolating in each variable. Choose a basis of evaluations. At each point the first factor lies in $K$, so multiplying it by the second factor in $E$ costs $e$ products over $K$. Undoing the substitution after interpolation gives
+\[
+ R_K(p,q,mN_D)\le rN_{D+q+1}.
+\]
+For infinite $K$ let $D$ tend to infinity and take the infimum over $r/m$. For finite $K$ take $D=Q-q-2$ when $Q\ge 2(q+2)$. The ratio of the two binomial coefficients is $1+O_{p,q}(1/Q)$. The remaining $Q$ are covered by $\R K\le pqm$ and $\lc L\ge p$.
+\end{proof}
+Two fields of equal characteristic embed in a common extension, for instance a residue field of their tensor product over the prime field. This proves the last assertion of Theorem~\ref{th:inf}. It also gives convergence of $\lambda_{\F_{\ell^a}}(p,q)$ to $\lambda_{\overline{\F}_\ell}(p,q)$ as $a\to\infty$ for each prime $\ell$, even for the exceptional pair.
+\section{The coefficient of the linear term}\label{sec:base}
+
+For $q=1$, permuting the dimensions gives the outer product with $pm$ independent outputs, so $\R K=pm$. Assume henceforth that $q\ge2$. Write an algorithm of length $r$ without zero terms as
+\begin{equation}\label{eq:diag}
+ W D(A)\beta(B)=AB,
+ \qquad \beta:M^q\to V,\quad W:V\to M^p,
+ \quad M=\K^m,\quad V=\K^r .
+\end{equation}
+Here $D(A)$ is the diagonal of the first forms. For lower bounds we may analyze the given algorithm over an algebraically closed extension $\K$ of $K$. Its length stays $r$, whether or not it remains minimal. The map $\beta$ is injective and $W$ is surjective, by testing all inputs and noting that products span the output space.
+
+Choose bases in the first two dimensions so $D(e_{00})$ is invertible, with matrix units indexed from zero. Each nonzero first form is nonzero at some rank-one matrix. Thus finitely many nonempty open conditions on its two vector arguments suffice. Move this diagonal into $\beta$ to arrange $D_{00}=I$, writing $D_{ab}=D(e_{ab})$ in the new normalization. Let $X_j:M\to V$ be the column blocks of $\beta$, write $Y=X_0$, and let $\iota_a:M\to M^p$ insert the $a$th row. We have
+\begin{equation}\label{eq:fund}
+ W D_{ab}X_j=\delta_{bj}\iota_a,\qquad D_{00}=I .
+\end{equation}
+
+Write $d=p-1$, $k=q-1$, $X=(X_1,\ldots,X_k)$, $D_i=D_{i0}$, $E_j=D_{0j}$ and
+\[
+ K_0=\ker W,\qquad J=K_0/\im X,\qquad
+ \dim J=r-(p+q-1)m=m+\Delta,\qquad \Delta=r-(p+q)m.
+\]
+Let $\pi$ delete row zero and let $\rho_j:M^k\to M$ extract row $j$. For $1\le i\le d$, $1\le j\le k$ define maps from $M^k$ to $J$ and from $J$ to $M^d$ by
+\[
+ \begin{aligned}
+ F_i x&=[D_iXx],& G_jx&=[Y\rho_jx-E_jXx],\\
+ B_i[z]&=\pi WD_i z,& A_j[z]&=\pi WE_j z .
+ \end{aligned}
+\]
+They are well defined by \eqref{eq:fund}. Commutativity of the diagonals gives
+\begin{equation}\label{eq:core}
+ B_i F_l=B_l F_i,\qquad A_jF_i+B_iG_j=\pi\iota_i\rho_j.
+\end{equation}
+For $p=q=2$ the identity on $M$ factors as a sum of two maps through $J$. Hence $m\le2\dim J$, giving $r\ge7m/2$. Strassen's seven products \cite{Strassen} on pairs of columns and four products on a remaining column give the reverse bound after rounding.
+
+\begin{lemma}\label{lem:baseline}
+For $p\ge q\ge2$ and $p+q\ge6$ one has $\Delta\ge0$. If $p\ge5$, also $\ell:=\dim\sum_i\im F_i\le8\Delta$.
+\end{lemma}
+\begin{proof}
+Put $\B:J^d\to M^d$, $\B(z)=\sum B_i z_i$, and let $\LL\subseteq\ker\B$ be the span of the vectors with $F_lx,-F_ix$ in positions $i<l$ and other components zero. By \eqref{eq:core} with $j=1$ the image of $\B$ together with $A_1(\sum_i\im F_i)$ spans $M^d$. Thus
+\begin{equation}\label{eq:budget}
+ \dim\LL\le\dim\ker\B\le\ell+d\Delta .
+\end{equation}
+Choose subspaces $V_l\subseteq\im F_l$ in direct sum of total dimension $\ell$ and order them by nondecreasing dimension. For each $i<l$ lift a basis of $V_l$ to the corresponding vectors in $\LL$. They are independent by their first nonzero positions and the direct sum property. Consequently
+\[
+ \dim\LL\ge\sum_l(l-1)\dim V_l\ge(d-1)\ell/2.
+\]
+The last step follows by pairing the two similarly ordered sequences. Hence $d\Delta\ge(d-3)\ell/2$, which suffices for $p\ge4$.
+
+For $(p,q)=(3,3)$ put $N=\ker F_1\cap\ker F_2$ and $S=\rho_1N+\rho_2N$. Now $\dim\LL=2m-\dim N$, and \eqref{eq:core} gives $N\subseteq S^2\subseteq\im\B$. Therefore $2\dim J\ge\dim\LL+\rk\B\ge2m$.
+\end{proof}
+\section{An interpolation algorithm}\label{sec:upper}
+
+Set $h=pq-1$ and let $M_D=\binom{D+h}{h}$ for $D\ge0$, with $M_{-1}=0$. Take $pq$ variables $x_{ij}$ and $m$ distinct monomials $u_s$ of degree $D$. Write
+\[
+ L=\sum_{i,j} A_{ij}x_{ij},\qquad P_j=\sum_s B_{js}u_s .
+\]
+The product rule gives, in every characteristic,
+\begin{equation}\label{eq:prod}
+ \sum_s (AB)_{is}u_s
+ =\sum_j\partial_{ij}(LP_j)-L\sum_j\partial_{ij}P_j ,
+ \qquad \partial_{ij}=\partial/\partial x_{ij}.
+\end{equation}
+There is no division by a degree. For $U=\Span(u_s)$ put $U^+=\sum x_{ij}U$. If $K$ is infinite or $D+1\le Q=|K|$, evaluations span the dual of each of these spaces. Indeed homogeneous polynomials of degree at most $Q$ are separated by evaluation over $\F_Q$. At degree $Q$ reduce the pure powers $x_i^Q$ to $x_i$. These terms have degree one and cannot cancel the other terms, and now the individual degrees are less than $Q$.
+
+Interpolate the $q$ products $LP_j$ in $U^+$. Their derivatives cost no additional bilinear products. For the last term of \eqref{eq:prod}, one more product for each $i$ at each of $m$ interpolation points for $U$ suffices. Thus
+\begin{equation}\label{eq:plus}
+ \R K\le pm+q\dim U^+.
+\end{equation}
+Taking the least $D$ with $M_D\ge m$ gives $\dim U^+\le M_{D+1}=m+O_{p,q}(m^{1-1/h})$. Over infinite fields this proves the remaining part of Theorem~\ref{th:inf} by Lemma~\ref{lem:baseline}.
+
+For finite fields use full blocks of width $M_{Q-1}$, and the same construction at the least degree for a final partial block. A full block has cost per column at most $p+q+qh/Q$. We obtain the upper bound in \eqref{eq:theta} and
+\begin{equation}\label{eq:uplambda}
+ \lambda_{\F_Q}(p,q)\le p+q+\frac{qh}{Q}.
+\end{equation}
+
+\begin{remark}\label{rem:coef}
+Over infinite fields one can sharpen the upper constant. For $D\ge1$ include all $M_{D-1}$ monomials divisible by the first variable. Choose the remaining $b=m-M_{D-1}$ in the other $h$ variables in order of decreasing exponent of the second variable. If the last chosen exponent is $a$, the part of $U^+$ avoiding the first variable has dimension at most $b+O_h(D^{h-2})$. Indeed, dividing by the second variable maps terms with exponent at least $a+2$ injectively into the chosen set. The two remaining layers have size $O_h(D^{h-2})$. The part divisible by the first variable has dimension $M_D$. Thus for $p,q\ge2$,
+\[
+ \R K\le(p+q)m+\frac{qh}{(h!)^{1/h}}m^{1-1/h}
+                      +O_{p,q}(m^{1-2/h}).
+\]
+Here we used $M_D-M_{D-1}=D^{h-1}/(h-1)!+O_h(D^{h-2})$.
+\end{remark}
+\section{Recognizing a finite field}\label{sec:finite}
+
+We first prove the following estimates with constants independent of both dimensions and the field.
+\begin{theorem}\label{th:uniform}
+For $p\ge2$ write $x=p^{\theta(K)}$. Then
+\begin{equation}\label{eq:size}
+ x\le \frac{R_K(p,2,m)}m-p\le 3x+7
+                    \qquad(m\ge16^p).
+\end{equation}
+The lower bound holds for every $m\ge1$.
+\end{theorem}
+
+\subsection{Growth under commuting maps}
+
+For a space $\A$ of operators, $\A U$ means the span of their images of $U$. Products of spaces mean spans of products.
+\begin{lemma}[Minimal growth, after Petridis]\label{lem:min}
+Let the operators in $\A$ commute, and let $U$ be nonzero and finite dimensional. Choose $0\ne V'\subseteq U$ minimizing $\eta=\dim\A V'/\dim V'$. Then $\dim\A^j V'\le\eta^j\dim V'$ for every positive integer $j$.
+\end{lemma}
+\begin{proof}
+Let $T_1,\ldots,T_b$ span any finite-dimensional space $\D$ of operators commuting with $\A$. Put $V_i=\{v\in V':T_i v\in\sum_{l<i}T_l V'\}$. Since $T_i\A V_i\subseteq\sum_{l<i} T_l\A V'$, the increase in dimension on adding $T_i\A V'$ is at most
+\[
+ \dim\A V'-\dim\A V_i\le\eta(\dim V'-\dim V_i).
+\]
+The term in parentheses is the increase on adding $T_i V'$. Summing gives $\dim\D\A V'\le\eta\dim\D V'$. Use $\D=\A^{j-1}$ and induction. All applications have finite-dimensional ambient space.
+\end{proof}
+
+Return to the original, unnormalized \eqref{eq:diag} over $K(t)$ with $q=2$. Put
+\[
+ U=\left\{\beta\binom{-tz}{z}:z\in K(t)^m\right\},
+ \qquad D_i'=D(e_i(1,t)),\qquad \A=\Span_{K(t)}(D_i':1\le i\le p),
+\]
+where $e_i$ here are the $p$ standard columns numbered from one. We have $\dim U=m$, $\A U\subseteq\ker W$ and $r\ge pm+\dim\A U$. Each diagonal position is nonzero for at least one $D_i'$ because $t$ is transcendental. The infinite field $K(t)$ therefore allows an invertible linear combination, giving $\dim\A U\ge m$.
+
+If $K=\F_Q$, the coefficients of the original first forms lie in $\F_Q$. Consequently
+\begin{equation}\label{eq:frob}
+ (D_i')^Q=D(e_i(1,t^Q)),\qquad
+ W(D_i')^Q\beta\binom{-tz}{z}=(t^Q-t)e_i z .
+\end{equation}
+For every subspace $V'\subseteq U$ the $p$ images under these powers are in direct sum and each has dimension $\dim V'$. Lemma~\ref{lem:min} gives $p\le \eta^Q\le (\dim\A U/m)^Q$. This proves the lower half of \eqref{eq:size}. The scalar extension was used to analyze a decomposition with coefficients over the original field.
+
+\subsection{Interpolation in two degrees}
+
+For finite $K=\F_Q$ use $N=pq$ variables and replace the polynomial ring in \eqref{eq:prod} by
+\[
+ T=K[x_{ij}]/(x_{ij}^Q:i,j),\qquad
+ M_D=\dim T_D=[z^D](1+z+\cdots+z^{Q-1})^N .
+\]
+Here $T_D$ is the homogeneous component and $M_D=0$ for negative $D$. Derivatives descend to $T$ because $\partial_{ij}(x_{ij}^Q)=0$.
+
+Evaluation of the canonical representatives with exponents below $Q$ is only a linear operation. To compute a product of a linear form and an element of $T_{d-1}$, first consider the ordinary product of representatives. In each monomial at most one exponent can reach $Q$. Reducing $x_{ij}^Q$ to $x_{ij}$ preserves the values and drops the total degree by $Q-1$. The reduced polynomial belongs to $T_d\oplus T_{d-Q+1}$ as a space of representatives. Its degree $d$ part is exactly the product in $T$. Since all individual degrees are less than $Q$, evaluation separates this space. Thus
+\[
+ E_d=M_d+M_{d-Q+1}
+\]
+scalar products suffice. For infinite fields let $T$ be the ordinary polynomial ring, $M_d=\dim T_d$, $E_d=M_d$. In either case \eqref{eq:prod} at full width gives
+\begin{equation}\label{eq:blocks}
+ R_K(p,q,M_D)\le pE_D+qE_{D+1}\qquad(M_D>0).
+\end{equation}
+When $D=0$ the term with a derivative of $P_j$ can be omitted.
+
+\begin{proof}[Completion of Theorem~\ref{th:uniform}]
+Set $q=2$, $N=2p$ and $D=\floor{N/(1+x)}\le p$. Squarefree monomials ensure $M_D>0$. We have
+\begin{equation}\label{eq:layers}
+ \frac{M_{D+1}}{M_D}\le\frac{N+D}{D+1}\le x+2,\qquad
+ \frac{M_{j-1}}{M_j}\le\frac{j}{N-j+1}\le x^{-1}\quad(1\le j\le D).
+\end{equation}
+For the first inequality send the exponent of each variable as weight to the predecessor obtained by removing that variable. Each monomial receives at most $N+D$. For the second, count the ways to increase a zero exponent to one. Hence $M_{D-h}\le x^{-h}M_D$ for $h\ge0$. For $K=\F_Q$, \eqref{eq:blocks} yields
+\[
+ \frac{R_K(p,2,M_D)}{M_D}
+ \le p+2(x+2)+p x^{1-Q}+2x^{2-Q}\le p+3x+6
+\]
+since $x^Q=p$. For infinite fields omit the last two terms of the middle expression. Finally $M_D\le\binom{N+D-1}{D}\le 2^{3p}$. Use blocks of this width and compute the leftover columns directly. Their additional cost per column of the whole product is at most $2pM_D/m\le2p/2^p\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rec}]
+Since $x\le3x+7\le10x$, the error in \eqref{eq:reconstruct} is between $0$ and $\log(10)/\log p$. Now let $F$ be the smaller and $G$ the larger of $K,L$. Finite fields of the same size are isomorphic, so $s=|F|\le Q$ and $\theta(G)\le1/(s+1)$. Write $y=p^{1/(s+1)}$. If $p\ge4^{Q(Q+1)}$, we have $y\ge4^Q\ge16$ and $p^{1/s}\ge4y$. By \eqref{eq:size},
+\[
+ \frac{R_F(p,2,m)-R_G(p,2,m)}{m}\ge4y-3y-7\ge9 .
+\]
+This proves the assertion simultaneously for every $L\not\cong K$.
+\end{proof}
+
+\paragraph{An example in one characteristic.}
+Take $p=6$, $q=2$ and $m=\binom{60}{11}$. Use $D=49$ in \eqref{eq:plus} over $\F_{64}$, and the lower bound in \eqref{eq:size} over $\F_2$, valid at every width. Then
+\[
+ \frac{R_{\F_{64}}(6,2,m)}m
+ \le 8+\frac{22}{50}=\frac{211}{25}<6+\sqrt{6}
+ \le \frac{R_{\F_2}(6,2,m)}m .
+\]
+The strict inequality amounts to $61^2<6\cdot25^2$.
+
+\subsection{A bound uniform in both fixed dimensions}
+
+\begin{proposition}\label{prop:all}
+For a finite field of order $Q$ and $p\ge q\ge2$, let $k'=\floor{q/2}$. Then
+\[
+ p+(k')^{1-1/Q}p^{1/Q}\le\lambda_{\F_Q}(p,q)
+                   \le p+3q^{1-1/Q}p^{1/Q}.
+\]
+\end{proposition}
+\begin{proof}
+In the proof of \eqref{eq:frob} replace $(1,t)$ by $T'=(I_{k'}\ \ tI_{k'}\ \ 0)$ with $q$ columns, and the two rows by blocks $-tZ,Z$ followed by zero rows, for $Z\in K(t)^{k'\times m}$. Use the space $\A$ spanned by $D(e_{ia}T')$ over all $p\times k'$ matrix units. We have $\dim U=k'm$ and $\A U\subseteq\ker W$. For $V'\subseteq U$ let $S$ span the rows of the corresponding matrices $Z$. The output under each $Q$th power is $(t^Q-t)e_{ia}Z$. Therefore $W\A^Q V'$ contains $S^p$, whereas $\dim V'\le k'\dim S$. Lemma~\ref{lem:min} gives the lower bound even before taking the limit.
+
+Let $G(z)=\sum M_D z^D=(1+z+\cdots+z^{Q-1})^{pq}$. For real $z>0$ sum $\lc K M_D\le pE_D+qE_{D+1}$ against $z^D$, including zero layers. Since $\sum E_D z^D=(1+z^{Q-1})G(z)$,
+\[
+ \lc K\le(p+q/z)(1+z^{Q-1})-\frac q{zG(z)} .
+\]
+At $z=(q/p)^{1/Q}$ the three terms beyond $p$ in the product are each at most $q/z$.
+\end{proof}
+
+Taking $m\to\infty$ in \eqref{eq:size} also gives an explicit inverse for the invariant of Corollary~\ref{cor:profile},
+\[
+  \theta(K)=\lim_{p\to\infty}\frac{\log(\lambda_K(p,2)-p)}{\log p}.
+\]
+Thus the same sequence of pairs detects the order of every finite field. All infinite fields give the constant difference $\lambda_K(p,2)-p=2$ for $p\ge4$.
+
+\paragraph{Consequences and scope.}
+For each fixed $p\ge q\ge2$ with $p+q\ge6$, \eqref{eq:theta} implies that equality of ranks over $\F_Q$ and its algebraic closure requires $Q\ggc m^{1/(pq-1)}$. Hence no single finite extension realizes the algebraically closed rank for all widths. In contrast, \eqref{eq:sep} is a statement with $p$ varying. It does not assert monotonicity in the field order for every format. The value of $\lambda_K(3,2)$ and its possible dependence on characteristic over infinite fields remain open in this analysis.
+\clearpage
+\appendix
+\section{The lower bound for the remainder}\label{app:start}
+
+We prove the lower half of Theorem~\ref{th:remainder}. We return to the notation of Section~\ref{sec:base}. Fix $p\ge q\ge2$ with $p+q\ge6$ and a minimal decomposition over $K$, so $r\le pqm$. Analyze it over an algebraically closed extension $\K$. Let $s_0$ be the number of projectively distinct first forms before extension. We will prove the more precise estimate
+\begin{equation}\label{eq:spectrum}
+ \Delta \ggc m s_0^{-1/(pq-1)} .
+\end{equation}
+Indeed, $s_0\le r\le pqm$ and, for finite $K$, $s_0\le (|K|^{pq}-1)/(|K|-1)\le 2 |K|^{pq-1}$. These two bounds on $s_0$ give the required sum up to a factor two.
+
+The next lemma turns an approximate action of $h$ commuting diagonal matrices into a lower bound. We will use $h=pq-1$. The key input will be a family of error terms $Z_{ja}$ that jointly distinguish the $h$ directions. We construct it separately for $q\ge3$ and for $q=2$.
+\subsection{A growth lemma with first derivatives}\label{sec:jets}
+
+\begin{lemma}\label{lem:jets}
+Let $N'$ have dimension $n>0$, let $V$ be finite dimensional, and let $D_1,\ldots,D_h$ be diagonal on $V$ in the same basis, with at most $s_0$ different joint diagonal values. Take endomorphisms $T_a$ of $N'$ and maps $X',Y_j',Z_{ja}:N'\to V$, where $j$ ranges over a finite set. Suppose $X'$ and the following map are injective,
+\begin{equation}\label{eq:inj}
+ (N')^h\longrightarrow\bigoplus_j V,\qquad
+ (v_a)_a\longmapsto\left(\sum_a Z_{ja}v_a\right)_j .
+\end{equation}
+Let $b$ be the sum of the ranks of the differences in the following list, over all indices,
+\begin{equation}\label{eq:cov}
+ D_aX'-X'T_a,\qquad D_a Z_{ji}-Z_{ji}T_a,\qquad
+ D_aY_j'-Y_j'T_a-Z_{ja}.
+\end{equation}
+Then $b\ge\frac{n}{2t}\log(1+1/(h+1))$, where $t=\ceil{(h!\,s_0)^{1/h}}$.
+\end{lemma}
+
+\begin{proof}
+Stack the maps into $F=(X',(Z_{ji}),(Y_j'))$ and put
+\[
+ M_a(x,(z_{ji}),(y_j))=(D_ax,(D_a z_{ji}),(D_a y_j-z_{ja})).
+\]
+These operators commute. With $\A=\Span(I,M_1,\ldots,M_h)$ the errors in \eqref{eq:cov} show $\dim\A F(N')\le n+b$. Apply Lemma~\ref{lem:min} to obtain a nonzero $U\subseteq F(N')$ of dimension $s$ with
+\[
+ e:=\dim\A^{2t}U-s\le ((1+b/n)^{2t}-1)s .
+\]
+
+Restrict all component maps to $F^{-1}(U)$, denoting restrictions by hats. Choose $s$ independent rows of the restricted $X'$ block as coordinates on the domain. Let $P$ extract those rows and $S_a$ be the corresponding restrictions of the diagonals. Thus $P\widehat F=I_s$ and $PM_a=S_aP$. For every rational function $g=H_1/H_2$ with both degrees at most $2t$ and denominator nonzero on the joint spectrum $\Lambda$,
+\begin{equation}\label{eq:rational}
+ \rk\big(g(M)\widehat F-\widehat F g(S)\big)\le e .
+\end{equation}
+In fact $H_2(M)$ is invertible by block triangularity. The space $H_2(M)^{-1}\A^{2t}U$ has dimension $s+e$ and contains $U$ and $g(M)U$. The difference has image in the kernel of $P$ on this space. On the last block $g(M)$ acts by
+\[
+       g(D)y_j-\sum_i(\partial_i g)(D)z_{ji}.
+\]
+This follows from the product and inverse rules, since all products of two off-diagonal parts vanish.
+
+We construct one rational function that detects every point, including in positive characteristic. Extend scalars to an algebraic closure if necessary. Starting at $\Lambda_1=\Lambda$, choose a nonzero polynomial $H_j$ of minimal degree vanishing on $\Lambda_j$, and let $\Lambda_{j+1}$ consist of its singular zeros in $\Lambda_j$. Stop when the set is empty. The degree is at most $t$ since $\binom{t+h}{h}>s_0$. At each step the set shrinks. Otherwise all partial derivatives would vanish identically by minimality. In positive characteristic the polynomial would be a power of characteristic degree, contradicting minimality after taking a root. In characteristic zero it would be constant.
+
+Choose a vector $v$ for which $\partial_v H_j$ is nonzero at every point removed at step $j$. For an indeterminate $u$ put
+\[
+ A_u=\sum_j u^{3^j}H_j,\qquad B_u=\partial_v A_u,\qquad g_u=A_u/B_u .
+\]
+At a point removed at step $j$, let $a=3^j$. The orders in $u$ of $A_u,B_u,\partial_i A_u$ are respectively at least $3a$, exactly $a$, and at least $a$. Hence $g_u$ specializes to zero and $\partial_i g_u$ specializes to a finite value $f_i$ at that point. Indeed $A_u\partial_i B_u/B_u^2$ has positive order. In particular $\sum_i v_i f_i=1$ pointwise.
+
+Apply \eqref{eq:rational} over $\K(u)$ to $g_u$ on the $y_j$ blocks, and for each $i$ to $\partial_i g_u$ on the $z_{ji}$ blocks. The latter functions have numerator and denominator degrees at most $2t$. Specialize the indicated blocks at zero. Rank cannot increase by the minor criterion, so
+\[
+ \rk\left(\sum_i f_i(D)\widehat Z_{ji}\right)_j\le e,\qquad
+ \rk\big(f_i(D)\widehat Z_{ji}-\widehat Z_{ji} f_i(S)\big)_j\le e .
+\]
+Thus $\rk(\sum_i\widehat Z_{ji} f_i(S))_j\le(h+1)e$. The rank is $s$ by \eqref{eq:inj} and $\sum v_i f_i(S)=I$. Now $s\le(h+1)e$ and the upper bound for $e$ prove the lemma, using $\log(1+x)\le x$.
+\end{proof}
+\subsection{Consequences of the dimension count}\label{sec:rigidity}
+
+For the rest of the appendix, $P\simeq Q$ means $\rk(P-Q)=O_{p,q}(\Delta)$. Left and right composition preserve such estimates, and only a bounded number of operations depending on $p,q$ is used. A map is close to a subspace if its rank modulo that subspace is $O_{p,q}(\Delta)$. Choosing a linear complement gives an equivalent approximation by a map into that subspace. If a map $L$ has kernel of dimension $O_{p,q}(\Delta)$, then $LZ\simeq0$ implies $Z\simeq0$.
+
+Recall $F_i,B_i,\B,\LL,\ell$ from Section~\ref{sec:base}. Set
+\[
+ \begin{gathered}
+ N=\bigcap_i\ker F_i,\quad U=M^k/N,\quad t=\dim U,\quad
+ S=\sum_{j=1}^k\rho_jN,\qquad w=\dim(\ker\B/\LL),\\
+ \Phi:U^d\to J,\qquad \Phi((x_i))=\sum_i\bar F_i x_i,\qquad
+ u=\dim\ker\Phi=dt-\ell ,
+ \end{gathered}
+\]
+where $\bar F_i$ are induced by $F_i$. We have $N\subseteq S^k$ and $S^d\subseteq\im\B$ by \eqref{eq:core}.
+
+\begin{lemma}\label{lem:dimensions}
+The quantities $u,w,\dim(S^k/N),\dim(\im\B/S^d)$ are $O_{p,q}(\Delta)$, and $\dim S\ge m/2-O_{p,q}(\Delta)$. If $p+q\ge7$ then $\ell\le24\Delta$. For $p=4$ one has $u\le18\Delta$.
+\end{lemma}
+\begin{proof}
+If $\ell=O_{p,q}(\Delta)$, the claims about dimensions follow from $t\le d\ell$ and \eqref{eq:budget}. This includes $p\ge5$.
+
+For $p=4$ we have $\ell\le\dim\LL\le\ell+3\Delta$. Put $a_i=\rk F_i$, $b_{ij}=\dim(\im F_i+\im F_j)$ and $c_{ij}=\rk(F_i,F_j)$, where the last map stacks the two outputs. Project $\LL$ onto the position outside $i,j$. Its image has dimension $b_{ij}$ and its kernel contains $c_{ij}$ dimensions from the pair itself. Thus $b_{ij}+c_{ij}\le\ell+3\Delta$. For distinct $i,j,l$ the dimension formula gives $b_{ij}+b_{il}\ge\ell+a_i$ and, on dual images, $c_{ij}+c_{il}\ge t+a_i$. Therefore
+\[
+ 6\ell+18\Delta\ge2\sum_{i<j}(b_{ij}+c_{ij})
+ \ge 3\ell+3t+2\sum_i a_i\ge5\ell+3t.
+\]
+This proves $u\le18\Delta$. Since $\dim S\ge m-t/k$, we have
+$\ell\le\dim\ker\B\le3\Delta+3t/k\le3\Delta+(\ell+18\Delta)/k$.
+For $k\ge2$ this gives $\ell\le24\Delta$. For $k=1$ we have $S=N$, $3t\le m+19\Delta$, $w\le3\Delta$ and $\rk\B-3\dim S\le3\Delta+u$.
+
+For $(3,3)$, $\dim\LL=t$ and
+$\rk\B-\dim N+w=2\Delta$. Thus both intermediate gaps in $N\subseteq S^2\subseteq\im\B$ are small. For $(\bar x,\bar y)\in\ker\Phi$, \eqref{eq:core} implies $(x_j,y_j)\in\im\B$ for $j=1,2$. Mapping to the two classes modulo $S^2$ is well defined and costs at most $2(\dim S^2-\dim N)$ kernel dimensions. Hence $u\le2(\rk\B-\dim N)\le4\Delta$. Now $2t=\ell+u\le m+5\Delta$ gives the asserted lower bound on $\dim S$.
+\end{proof}
+\subsection{The four by two case}\label{sec:42}
+
+\begin{lemma}\label{lem:42}
+For $(p,q)=(4,2)$ we have $\ell\le3769\Delta$ at a general choice of bases, and hence at any normalization for which the normalizing diagonal is invertible.
+\end{lemma}
+\begin{proof}
+Here $X=X_1$, $E_i=D_{i1}$ for $0\le i\le3$, $E=E_0$, $D_0=I$, and $C_i=E_i-D_i E$. Let $\Omega$ be the set of positions where the coefficient matrix of the first form has rank two. For general bases $C_1$ is nonzero at every such position, being a normalized two-row minor. Let $H=\im(Y,X)$ and let $\rho$ be the dimension of its subspace supported off $\Omega$. This dimension is unchanged by normalization, since invertible diagonal scalings preserve supports.
+
+\paragraph{A first estimate.}
+Put $K_+=\sum_{a=0}^3D_a K_0$ and let $\Pi:V\to V/K_+$ be the quotient. The kernel of the sum map $K_0^4\to K_+$ contains vectors with $D_b Xx,-D_aXx$ in positions $a<b$. The three pairs involving zero give $3m$ independent dimensions. Projecting the last three components to $J^3$ kills these pairs and the others generate $\LL$. Hence
+\[
+ \dim K_+\le4(2m+\Delta)-3m-\ell,\qquad
+ \dim V/K_+\ge m+\ell-3\Delta.
+\]
+We have $C_iH\subseteq K_+$, by
+$C_iX=D_i(Y-EX)-(D_iY-E_iX)$ and $C_iY=E_iY-D_iEY$.
+Thus $\Pi E D_a X=\Pi E_a X$. The images of $E_aX$ span $V$ modulo $K_0$ by \eqref{eq:fund}, so $\Pi E$ maps $K_0$ onto $V/K_+$. Its kernel there has dimension at most $m-\ell+4\Delta$.
+
+The space $H_E=\{v\in H:Ev\in H\}$ has dimension at least $m-\Delta$, since $EH\subset H+K_0$ and $H\cap K_0=\im X$. If $v=Yx+Xz\in H_E$, then $Ev=Yz+Xw'$ for some $w'$ by applying $W$. Therefore $WC_1v=0$ and $\Pi EC_1v=\Pi C_1Ev=0$. Since $\dim\ker(C_1|_H)=\rho$, we get
+\begin{equation}\label{eq::rho}
+ \ell\le\rho+5\Delta,\qquad 3t=\ell+u\le \rho+23\Delta .
+\end{equation}
+
+\paragraph{Exact powers on a subspace.}
+On $N$ write $D_i Xx=XQ_i x$ for $Q_i:N\to M$. The rank of $Q_1$ modulo $N$ is at most $u/2$. Indeed $F_jQ_1=F_1Q_j$ for $j=2,3$ gives two subspaces in $\ker\Phi$ whose projections away from the first position have disjoint supports and that rank. Requiring $x,Q_1x,\ldots,Q_1^{34}x$ to belong to $N$, one step at a time, leaves a subspace of dimension $b\ge m-t-17u$. On it the chain extends through power 35.
+
+Keep the row basis fixed and change the inner basis using a variable $s$. Define
+\[
+ \begin{gathered} L_s=I+sE,\quad \beta_s=X-sY,\quad X_s=L_s\beta_s,\quad Y_s=L_sY,\\
+ D_i(s)=(D_i+sE_i)L_s^{-1},\quad E_i(s)=E_i L_s^{-1}.\end{gathered}
+\]
+Equation \eqref{eq:fund} holds with the same $W$. Write $D=D_1(s)$, $C=\dot D=E_1(s)-D E_0(s)$, with the dot denoting formal differentiation. On $\Omega$ every entry of $D$ is a nonconstant fractional linear function, and off $\Omega$ it is constant. Denote the latter diagonal extended by zero on $\Omega$ by $D_*$.
+
+Apply the preceding chain construction over $\K(s)$, using $t,u,\ell$ for this generic choice. A general starting basis attains the maximum $\ell$ by the minor criterion, and it retains that maximum over $\K(s)$ by specialization at $s=0$. There are rational $m\times b$ matrices $P_j$ with $P_0$ injective such that
+\begin{equation}\label{eq:powers}
+ D^j X_s P_0=X_s P_j,\qquad 0\le j\le35 .
+\end{equation}
+The map $\beta_s P_0$ remains injective upon projection to $\Omega$. Indeed if $X_sP_0v$ is supported off $\Omega$, apply $W$ to
+$E_1(s) X_sP_0v=E_0(s)D X_sP_0v=E_0(s)X_sP_1v$.
+This gives $\iota_1P_0v=\iota_0P_1v$ and hence $v=0$.
+
+\paragraph{Comparing different values of the parameter.}
+Put $H_j=Y_sP_j-X_s\dot P_j$. Since $\dot X_s=E_0(s)X_s-Y_s$, differentiation of \eqref{eq:powers} gives
+\[
+ D^jH_0=H_j+j C X_s P_{j-1}\qquad(1\le j\le35).
+\]
+Write $W_i$ for row $i$ of $W$. We have $W_1 H_j=0$ and $W_1 C X_sP_{j-1}=P_{j-1}$. Thus $h'=H_0v+X_sP_0w'$ satisfies
+\[
+ W_1D^j h'=jP_{j-1}v .
+\]
+Restrict $(v,w')$ to the subspace on which $h'$ is supported off $\Omega$. Its dimension $a$ satisfies
+\[
+ a\ge2b-(2m-\rho)\ge\rho-2t-34u
+\]
+since $L_s^{-1}h'\in H$. Projection to $v$ is injective there by the preceding paragraph. Choose a projection $B'$ onto $a$ coordinates in $\Omega$ such that $z=B'\beta_s P_0v$ gives coordinates on this subspace. Let $T(s)$ be the corresponding diagonal submatrix of $D$. Then
+\begin{equation}\label{eq:vand}
+ B'\beta_s W_1 D_*^j h'=j T(s)^{j-1} z .
+\end{equation}
+Indeed, $D_*^j h'=D^j h'$ by support, and $L_s$ cancels in \eqref{eq:powers}.
+
+Choose 18 distinct integers from 1 to 35 that are nonzero in the field. Stack \eqref{eq:vand} for these integers. As $h'=L_s f$ with $f$ in the fixed $\rho$-dimensional part of $H$ supported off $\Omega$, the stacked left side is a polynomial matrix of degree at most two applied to $f$. Its values at any number of independent parameters lie in the sum of three fixed images of total dimension at most $3\rho$.
+
+On the right use 18 independent variables $s_1,\ldots,s_{18}$ in one rational function field, transporting the same rational matrices and the same projection $B'$ by substitution. For each selected coordinate the 18 values of the nonconstant fractional linear function are algebraically independent. The determinant with entries $jT_{\nu\nu}(s_l)^{j-1}$ is nonzero, since the permutation monomials are distinct with nonzero coefficients. As $z$ ranges freely at each parameter, the right sides span $18a$ dimensions. This also holds if $a=0$. We conclude that
+\[
+ 18a\le3\rho,\qquad 5\rho\le12t+204u
+       =4\ell+208u\le4\rho+3764\Delta .
+\]
+Use \eqref{eq::rho} to finish. The maximum over admissible bases is attained on a nonempty open set since $\ell=\dim\sum_{i=0}^3 D_i\im X-m$.
+\end{proof}
+\subsection{At least three inner coordinates}\label{sec:many}
+
+Assume $p\ge q\ge3$. We give the maps for Lemma~\ref{lem:jets}. By Lemma~\ref{lem:dimensions} we may assume $\dim S\ge m/4$, since otherwise $\Delta\ggc m$ and \eqref{eq:spectrum} follows. We use two consequences of that lemma for maps $Z$ to $J$.
+
+\begin{enumerate}
+\item If $B_i Z\simeq0$ for one $i$, then $Z\simeq0$. Indeed the vector with component $Z$ in position $i$ and zeros elsewhere is close to $\ker\B$ and hence to $\LL$, since $w$ is small. Express the approximation by the defining pairs of $\LL$ with linear parameters in $U$, using a linear section. In every component outside $i$ the sum of the corresponding $\bar F_l$ images has small rank. Since $\dim\ker\Phi=u$ is small, every parameter in that component has small rank. This accounts for every pair.
+\item Suppose $Z\simeq\sum_i F_i Z_i$ and $A_jZ$ is close to $S^d$ for each $j$. Then $Z\simeq0$. By \eqref{eq:core}, modulo $S^d$ the map $A_jZ$ equals the stack of $\rho_jZ_i$ up to small rank, since $\im\B/S^d$ is small. Thus each $Z_i$ is close to $S^k$, hence to $N$.
+\end{enumerate}
+
+\paragraph{The zero column.}
+Let $I:S\hookrightarrow M$ be inclusion, $X^s= X I^{\oplus k}$, and write $X_j^s=X_j I$. Since $S^k/N$ is small, $D_i X^s\simeq XQ_i'$ for some $Q_i':S^k\to M^k$. For $l\ne i$, commuting $D_i,D_l$ gives $F_l Q_i'\simeq F_i Q_l'$. The bound on $u$ shows $Q_i'$ is close to $N$. Therefore $D_i X^s\simeq X^s Q_i$ for an endomorphism $Q_i$ of $S^k$.
+
+For $b,j>0$ put $G_{bj}=\delta_{bj}Y I-D_{0b}X_j^s$, with image in $K_0$. For the blocks of $Q_i$ we have
+\[
+ WD_iG_{bj}\simeq\delta_{bj}\iota_i I-\iota_0 I (Q_i)_{bj}.
+\]
+By consequence 1 the difference $G_{bj}-\delta_{bj}G_{11}$ is close to $\im X$. Applying $W_0D_i$, which vanishes on that image, gives $(Q_i)_{bj}\simeq\delta_{bj}T_{i0}$ with $T_{i0}=(Q_i)_{11}$. In particular
+\begin{equation}\label{eq:first}
+ D_i X_j^s\simeq X_j^s T_{i0}\qquad(i,j>0).
+\end{equation}
+
+\paragraph{The positive columns.}
+For $b,j>0$, $b\ne j$, put $P=D_{ab}X_j^s$. Then $WP=0$, $D_iP\simeq PT_{i0}$, so $B_i[P]\simeq0$. By consequence 1, $P\simeq XA$ for some $A$. Now $F_i A\simeq0$ for every $i$, so $A$ is close to $N$ and $P\simeq X^s A'$. To identify the block, for $l>0$ different from $j$ choose $c\ne a$. Then
+\[
+ I\rho_l A'\simeq W_cD_{cl} D_{ab}X_j^s
+          =W_cD_{ab} D_{cl}X_j^s\simeq0 .
+\]
+The last step uses the inclusion just proved for $D_{cl}X_j^s$ and $W_c D_{ab}X=0$. Hence $P$ is close to $\im X_j^s$.
+
+This argument works after every change of basis on the last $k$ inner coordinates. Indeed $\im X$, $S$, the sum of images of $F_i$ and the estimates above are preserved, and \eqref{eq:first} is scalar in the block index. Thus for $X_u^s=\sum u_j X_j^s$ and $D_{a,v}=\sum v_j D_{aj}$ with $v(u)=0$ we have $D_{a,v}X_u^s\simeq X_u^s T$. For fixed $v\ne0$ the same $T$ works on a basis of $\ker v$ by comparing two basis vectors and their sum using injectivity of $X^s$. In particular for every $b>0$ there is $T_{ab}$ such that
+\[
+ D_{ab}X_j^s\simeq X_j^s T_{ab}+\delta_{bj}P_{a,b},\qquad
+ P_{a,b}=D_{ab}X_b^s-X_b^s T_{ab}.
+\]
+For distinct $b,c>0$ apply the preceding observation to
+$(D_{ab}+z D_{ac})(X_c^s-z X_b^s)$. Expanding gives
+$z(P_{a,c}-P_{a,b})\simeq(X_c^s-zX_b^s)T'_z$.
+For two distinct nonzero $z$ the images on the right intersect trivially, so $P_{a,b}\simeq P_{a,c}$. Put $P_a=P_{a,1}$ and $T_{00}=I_S$. We have
+\begin{equation}\label{eq:blocks2}
+ WP_a=\iota_a I,\qquad
+ D_{ab}X_j^s\simeq X_j^s T_{ab}+\delta_{bj}P_a\qquad(j>0).
+\end{equation}
+
+\paragraph{Action on the corrections.}
+For each $(c,f)$ choose $j>0$, $j\ne f$, possible since $q\ge3$. Express $P_a$ using column $j$ and commute $D_{cf}$ past $D_{aj}$ to get
+\begin{equation}\label{eq:commute}
+ D_{cf}P_a\simeq P_a T_{cf}+X_j^s[T_{aj},T_{cf}],
+ \qquad [U_1,U_2]=U_1U_2-U_2U_1.
+\end{equation}
+For two indices $(c,f),(e,g)$ take $a$ outside $\{c,e\}$. Apply $W_a$ to $D_{eg}D_{cf}P_a=D_{cf}D_{eg}P_a$. All terms from $X_j^s$ vanish by \eqref{eq:fund}. It follows that $[T_{eg},T_{cf}]\simeq0$ and hence $D_{cf}P_a\simeq P_a T_{cf}$ for every $a$.
+
+\paragraph{The missing input row.}
+Set $L_0=Y I-P_0$ and $L_j=X_j^s$ for $j>0$. Choose $R_{ab}:S\to K_0$ so that
+\[
+ D_{ab}L_0\simeq L_0T_{ab}+\delta_{b0}P_a-P_0 T_{ab}+R_{ab}.
+\]
+Such a choice is possible by applying $W$ and projecting along a right inverse. Commute $D_{cf}$ and $D_{ab}$ on $L_0$ and apply $W$. The $P$ terms cancel by \eqref{eq:commute} and commutativity up to small rank of the $T$'s, leaving
+\begin{equation}\label{eq:err}
+ WD_{cf}R_{ab}\simeq WD_{ab}R_{cf}.
+\end{equation}
+Let $Z_i=[R_{i0}]$ for $i>0$. For $l\ne i$ the relation $B_l Z_i\simeq B_i Z_l$ puts the vector with $Z_i,-Z_l$ in positions $l,i$ close to $\ker\B$ and thus to $\LL$. Hence $Z_i$ is close to the sum of the images of $F_l$. Moreover $A_bZ_i\simeq B_i[R_{0b}]$ is close to $S^d$ for every $b>0$. Consequence 2 gives $Z_i\simeq0$. Write $R_{i0}\simeq X A'_i$. Now $B_i[R_{0b}]\simeq0$, so $R_{0b}$ is close to $\im X$ by consequence 1. Thus
+\[
+ \rho_b A_i'\simeq W_0 D_{0b} R_{i0}\simeq W_0 D_i R_{0b}\simeq0\quad(b>0).
+\]
+It follows that $R_{i0}\simeq0$. By \eqref{eq:err}, $WD_iR_{ab}\simeq0$, whence $R_{ab}\simeq XA'_{ab}$ by consequence 1. Taking row $c\ne a$ in \eqref{eq:err} gives $\rho_f A'_{ab}\simeq0$ for every $f>0$. This proves $R_{ab}\simeq0$.
+
+Apply Lemma~\ref{lem:jets} with $N'=S$, $X'=P_0$, $Y'_j=L_j$ and directions $(a,b)\ne(0,0)$, using
+\[
+ Z_{j,(a,b)}=\delta_{bj}P_a-\delta_{0j}P_0T_{ab}.
+\]
+The errors have total rank $O_{p,q}(\Delta)$ by the preceding relations. In \eqref{eq:inj} row $a$ of $W$ on component $j=b$ recovers $I v_{ab}$ for $(a,b)\ne(0,0)$. There are at most $s_0$ joint diagonal values since proportional first forms have identical normalized coefficients. This proves \eqref{eq:spectrum} for $q\ge3$.
+\subsection{Two inner coordinates}\label{sec:two}
+
+Let $q=2$, $p\ge4$. By Lemmas~\ref{lem:baseline} and~\ref{lem:42}, $\ell=O_{p,q}(\Delta)$ in every admissible normalization. Use $X=X_1$, $E_l=D_{l1}$, $E=E_0$, $G=Y-EX$. Here $i,j$ are positive row indices and $l$ may include zero. We have
+\begin{equation}\label{eq:near}
+ D_iX\simeq XT_i,\quad [T_i,T_j]\simeq0,\quad
+ WD_iG\simeq\iota_i-\iota_0T_i
+\end{equation}
+for some endomorphisms $T_i$ of $M$. The first assertion follows by projection onto $\im X$, and the second from injectivity of $X$. Since $W_1D_1X=0$, $W_1D_1G\simeq I$, the map $(G,X):M^2\to K_0$ has kernel of dimension $O_{p,q}(\Delta)$. Its cokernel has that order as well, since $\dim K_0=2m+\Delta$. Thus coefficients in this representation can be compared up to small rank.
+
+\paragraph{A change of the inner basis.}
+The images of $K_i=D_iY-E_iX$ and $E_lY$ lie in $K_0$. Write
+\[
+ K_i\simeq G R_i+XU_i,\qquad E_lY\simeq GV_l+XA_l .
+\]
+Apply $W_j$ for $j\ne i$ to $D_jK_i-D_iK_j=-E_iD_jX+E_jD_iX$. By \eqref{eq:near}, $R_i\simeq T_i$. Put $V_*=V_0$ and $A=A_0$.
+
+Normalize in the direction $e_{01}-z e_{00}$ over $\K(z)$. The role of $X$ is now played by $(E-zI)(Y+zX)$ since $(-z,1)$ annihilates $(1,z)^\T$. The uniform bound for $\ell$ gives
+\[
+ (E_i-zD_i)(Y+zX)\simeq(E-zI)(Y+zX)Q_i(z).
+\]
+Expanding both sides in $G,X$ gives, with $Q=Q_i(z)$,
+\[
+ V_i-zT_i\simeq(V_*-zI)Q,\qquad
+ A_i-zU_i-z^2 T_i\simeq(A-z^2I)Q .
+\]
+Eliminate $Q$ by the first relation. With $B_i'=V_i-V_*T_i$ the second becomes
+\[
+ A_i-A T_i-zU_i\simeq (A-z^2I)(V_*-zI)^{-1} B_i'.
+\]
+The matrix multiplying $B_i'$ is $zI+V_*+(A-V_*^2)(V_*-zI)^{-1}$. Divide by $z$ and specialize at infinity. Rank bounds on a regular matrix survive specialization by minors, so $B_i'\simeq-U_i$. Substitute this back before specializing the remaining regular expression. We get
+\begin{equation}\label{eq:Laurent}
+ V_i\simeq V_*T_i-U_i,\qquad A_i\simeq AT_i-V_*U_i.
+\end{equation}
+
+\paragraph{Commutators detected in the output.}
+Define
+\[
+ \begin{gathered}
+ C_i=E_i-D_iE,\quad P_i=D_iY-YT_i,\quad P_0=EX-XV_*,\\
+ H=Y+XV_*,\qquad Z=Y+EX=H+P_0 .
+ \end{gathered}
+\]
+Then $WP_i=\iota_i-\iota_0T_i$, $WP_0=\iota_0$, and $P_i\simeq C_i X+XU_i$ by the expression for $K_i$. In particular $D_iG\simeq GT_i+P_i$. Expanding and using \eqref{eq:Laurent} yields
+\begin{align}
+ D_jP_0&\simeq P_0T_j+X[V_*,T_j],\nonumber\\
+ EP_i&\simeq P_iV_*+G[T_i,V_*]+X[T_i,A],\label{eq:pzero}\\
+ C_iP_0&\simeq-P_0U_i+G[T_i,V_*]+X\big([T_i,A]+[U_i,V_*]\big),\nonumber\\
+ C_i Z&\simeq-HU_i.\nonumber
+\end{align}
+For the second identity use $D_iEY-EYT_i$. For the third use $EC_iX-C_iX V_*$. For the last, $C_i Z\simeq E_iY-EYT_i-EXU_i$.
+
+Compare $D_jC_iP_0=C_i D_jP_0$. For $j\ne i$ apply $W_j$. On the left $W_jD_jG\simeq I$, and the terms with $P_0,X$ vanish up to small rank. On the right $W_jC_iP_0\simeq W_jC_iX\simeq0$. Thus $[T_i,V_*]\simeq0$. Apply $W_0$ to the same equality for arbitrary $i,j$. We obtain $-T_jU_i\simeq-U_iT_j$. Consequently
+\[
+ D_j P_i\simeq P_i T_j,\qquad D_j H\simeq H T_j+P_j,\qquad
+ D_j Z\simeq ZT_j+P_j .
+\]
+Comparing $D_j C_i Z=C_i D_j Z$ now gives
+\begin{equation}\label{eq:nondiag}
+ C_iP_j\simeq-P_j U_i.
+\end{equation}
+On $\ker U_i$, the relations $P_i\simeq C_iX$ and $C_iP_i\simeq0$ hold exactly on a subspace of codimension at most $O_{p,q}(\Delta)$ in that kernel. A diagonal operator has $\im C_i\cap\ker C_i=0$. Since $P_i$ is injective, $\dim\ker U_i=O_{p,q}(\Delta)$. In particular $BU_i\simeq0$ implies $B\simeq0$.
+
+\paragraph{The last direction.}
+Now $EP_i\simeq P_iV_*+X[T_i,A]$. In $C_jEP_i=EC_jP_i$ with $j\ne i$, use \eqref{eq:nondiag} and take output row $j$ to get $[T_i,A]\simeq0$. Row $i$ gives $[V_*,U_j]\simeq0$. Therefore $EP_i\simeq P_iV_*$, $C_iP_0\simeq-P_0U_i$ and $D_iP_0\simeq P_0 T_i$.
+
+Set $J_*=A-V_*^2$. From $H=Z-P_0$ and $EY\simeq GV_*+XA$ we have
+\[
+ C_iH\simeq-HU_i+P_0U_i,\qquad EH\simeq HV_*+XJ_* .
+\]
+Commuting $E$ and $C_i$ on $H$ now yields
+\[
+ (EP_0-P_0V_*)U_i\simeq P_iJ_*+X[J_*,U_i].
+\]
+For each $j>0$ choose $i\ne j$ and take row $j$ to see that $W_j(EP_0-P_0V_*)\simeq0$ by cancellation of $U_i$. Taking row $i$ then gives $J_*\simeq0$. Cancelling again gives $EP_0\simeq P_0V_*$.
+
+The table lists the correction $DY'-Y'T$ up to small rank for each of $2p-1$ diagonal directions. Here $0\le a<p$.
+\[
+ \begin{array}{c|c|ccc}
+ D&T&Y'=P_a&Y'=X&Y'=H\\ \hline
+ D_i&T_i&0&0&P_i\\
+ C_i&-U_i&0&P_i&P_0U_i\\
+ E&V_*&0&P_0&0
+ \end{array}
+\]
+All the $T$'s commute up to small rank by commuting the diagonals on the injection $P_0$. Each correction in the last two columns therefore intertwines all the directions up to small rank. Use Lemma~\ref{lem:jets} with $X'=P_0$, $N'=M$ and the two maps $X,H$. To see \eqref{eq:inj}, the positive output rows of the first component recover the arguments for $C_i$. After their removal row zero gives the argument for $E$. The positive rows of the second component recover the arguments for $D_i$. The joint spectrum has size at most $s_0$ since the diagonals are functions of normalized first forms. This proves \eqref{eq:spectrum} for $q=2$ and finishes Theorem~\ref{th:remainder}.\hfill\qedsymbol
+
+\begin{thebibliography}{9}
+\bibitem{Jese} J. Jeserigk.
+Two lower bounds for the tensor rank of $3\times2\times m$ matrix multiplication over every field: Yang's bound plus one for $m\ge12$, and $63m\le13R$.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000009\&version=1}{\texttt{PALOMAR-2026-12-10-000009}}, \href{https://aixiv.online/abs/2612.03337}{aiXiv:2612.03337}.
+\bibitem{Pappus} J. Jeserigk. \emph{matmul-rank-n2m}.
+\href{https://github.com/Justus42/matmul-rank-n2m/blob/3ec4ac620603c2f5143c1fea20c5d726b20598fb/lean/MatMulRank/SolutionPappus.lean}{\texttt{SolutionPappus.lean}}, revision \texttt{3ec4ac6}, theorems \texttt{rank\_99\_bounds} and \texttt{limit\_bounds}. \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000056\&version=1}{\texttt{PALOMAR-2026-12-16-000056}}.
+\bibitem{Petridis} G. Petridis.
+New proofs of Pl\"unnecke-type estimates for product sets in groups.
+\href{https://arxiv.org/abs/1101.3507}{arXiv:1101.3507}, 2011.
+\bibitem{Shitov} Y. Shitov.
+Determining the tensor rank of $(2,2,m)$ matrix multiplication with GPT-5.6 Sol.
+Preprint, 2026. \href{https://doi.org/10.13140/RG.2.2.29432.61441}{doi:10.13140/RG.2.2.29432.61441}.
+\bibitem{Strassen} V. Strassen.
+Gaussian elimination is not optimal.
+\emph{Numerische Mathematik} \textbf{13} (1969), 354--356.
+\href{https://doi.org/10.1007/BF02165411}{doi:10.1007/BF02165411}.
+\bibitem{TP} A. Tsyganov, U. Parkina, S. Samsonov and M. Rakhuba.
+A lower bound for $\langle 3,2,m\rangle$ matrix multiplication.
+\href{https://arxiv.org/abs/2609.22054}{arXiv:2609.22054}, 2026.
+\bibitem{Yang} J. Yang.
+New lower bounds on tensor rank of $(n,2,m)$ matrix multiplication with GPT-6.
+\href{https://arxiv.org/abs/2609.14393}{arXiv:2609.14393}, 2026.
+\end{thebibliography}
+\end{document}

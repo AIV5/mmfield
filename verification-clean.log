@@ -1,0 +1,180 @@
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+Lake version 5.0.0-src+11acb17 (Lean version 4.35.0-rc2)
+✔ [2523/2634] Built GapArithmetic (3.1s)
+ℹ [2525/2634] Built PartialBlock (6.1s)
+info: PartialBlock.lean:247:0: 'MMField.PartialBlock.partial_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PartialBlock.lean:248:0: 'MMField.PartialBlock.full_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PartialBlock.lean:249:0: 'MMField.PartialBlock.monomial_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2527/2634] Built MMField.Basic (6.0s)
+✔ [2528/2634] Built MMField.Interpolation (10s)
+✔ [2529/2634] Built MMField.Blocks (5.0s)
+✔ [2530/2634] Built MMField.Coefficients (5.7s)
+✔ [2531/2634] Built MMField.Core (12s)
+✔ [2532/2634] Built MMField.SpecializeRank (5.9s)
+✔ [2533/2634] Built MMField.Leibniz (7.5s)
+✔ [2534/2634] Built MMField.Generic (8.5s)
+✔ [2535/2634] Built MMField.Diagonal (11s)
+✔ [2536/2634] Built MMField.Layers (6.0s)
+✔ [2537/2634] Built MMField.Grid (8.0s)
+✔ [2538/2634] Built MMField.Deletion (9.2s)
+✔ [2539/2634] Built MMField.Slope (9.3s)
+✔ [2540/2634] Built MMField.Normalize (9.4s)
+✔ [2541/2634] Built MMField.Truncated (9.5s)
+✔ [2542/2634] Built MMField.Boxes (7.0s)
+✔ [2543/2634] Built MMField.Upper (7.6s)
+✔ [2544/2634] Built MMField.Growth (42s)
+✔ [2545/2634] Built MMField.Quotient (10s)
+✔ [2546/2634] Built MMField.TwoLayers (9.1s)
+✔ [2547/2634] Built MMField.LayerGrowth (9.5s)
+✔ [2548/2634] Built MMField.Resampling (9.2s)
+✔ [2549/2634] Built MMField.Specialization (14s)
+✔ [2550/2634] Built MMField.Vanishing (13s)
+✔ [2551/2634] Built MMField.Codimension (9.2s)
+✔ [2552/2634] Built MMField.OperatorGrowth (9.3s)
+✔ [2553/2634] Built MMField.Defect (10s)
+✔ [2554/2634] Built MMField.Baseline (13s)
+✔ [2555/2634] Built MMField.DescentBlock (13s)
+✔ [2556/2634] Built MMField.Detector (9.9s)
+✔ [2557/2634] Built MMField.RemainderUpper (20s)
+✔ [2558/2634] Built MMField.Expansion (16s)
+✔ [2559/2634] Built MMField.Uniform (15s)
+✔ [2560/2634] Built MMField.DefectBounds (10s)
+✔ [2561/2634] Built MMField.RationalJet (5.9s)
+✔ [2562/2634] Built MMField.Frobenius (6.2s)
+✔ [2563/2634] Built MMField.Descent (7.7s)
+✔ [2564/2634] Built MMField.LargeKernel (9.4s)
+✔ [2565/2634] Built MMField.SingleDirection (13s)
+✔ [2566/2634] Built MMField.Example (13s)
+✔ [2567/2634] Built MMField.FieldLimit (13s)
+✔ [2568/2634] Built MMField.Orbit (17s)
+✔ [2569/2634] Built MMField.JetAction (17s)
+✔ [2570/2634] Built MMField.BlockPower (17s)
+✔ [2571/2634] Built MMField.Comparison (6.0s)
+✔ [2572/2634] Built MMField.Chart (12s)
+✔ [2573/2634] Built MMField.TwoRows (13s)
+✔ [2574/2634] Built MMField.FrobeniusReturn (5.0s)
+✔ [2575/2634] Built MMField.JetTest (8.1s)
+✔ [2576/2634] Built MMField.ThreeRelations (5.1s)
+✔ [2577/2634] Built MMField.Directions (4.4s)
+✔ [2578/2634] Built MMField.Separation (7.1s)
+✔ [2579/2634] Built MMField.FiniteRemainder (8.3s)
+✔ [2580/2634] Built MMField.MakeChart (9.4s)
+✔ [2581/2634] Built MMField.PairLift (6.2s)
+✔ [2582/2634] Built MMField.Classification (6.4s)
+✔ [2583/2634] Built MMField.JetExpansion (10s)
+✔ [2584/2634] Built MMField.FixedGap (5.0s)
+✔ [2585/2634] Built MMField.LongSide (6.8s)
+✔ [2586/2634] Built MMField.PositiveSlots (6.7s)
+✔ [2587/2634] Built MMField.Strict (7.0s)
+✔ [2588/2634] Built MMField.Recovery (6.6s)
+✔ [2589/2634] Built MMField.JetGrowth (5.0s)
+✔ [2590/2634] Built MMField.Statements (3.2s)
+✔ [2591/2634] Built MMField.AllSlots (6.9s)
+✔ [2592/2634] Built MMField.PowerLimit (8.3s)
+✔ [2593/2634] Built MMField.Narrow (6.2s)
+✔ [2594/2634] Built MMField.BlockEstimates (8.9s)
+✔ [2595/2634] Built MMField.Four (10s)
+✔ [2596/2634] Built MMField.NarrowFill (12s)
+✔ [2597/2634] Built MMField.ChartJets (20s)
+✔ [2598/2634] Built MMField.NarrowJets (8.7s)
+✔ [2599/2634] Built MMField.FourCorrection (15s)
+✔ [2600/2634] Built MMField.SquareChart (9.6s)
+✔ [2601/2634] Built MMField.PowerBudget (9.0s)
+✔ [2602/2634] Built MMField.NarrowPower (8.2s)
+✔ [2603/2634] Built MMField.SquareStart (7.4s)
+✔ [2604/2634] Built MMField.FourCenter (9.3s)
+✔ [2605/2634] Built MMField.SquarePositive (3.9s)
+✔ [2606/2634] Built MMField.FourPower (5.9s)
+✔ [2607/2634] Built MMField.SquarePair (5.7s)
+✔ [2608/2634] Built MMField.Pencil (3.5s)
+✔ [2609/2634] Built MMField.SquareFull (2.3s)
+✔ [2610/2634] Built MMField.SquareBudget (2.9s)
+✔ [2611/2634] Built MMField.Power (2.6s)
+✔ [2612/2634] Built MMField.PencilShift (9.6s)
+✔ [2613/2634] Built MMField.UniformExcess (2.7s)
+✔ [2614/2634] Built MMField.RankPencil (2.8s)
+✔ [2615/2634] Built MMField.DoubleRoots (2.6s)
+✔ [2616/2634] Built MMField.PencilPeel (2.7s)
+✔ [2617/2634] Built MMField.PencilCoefficients (3.2s)
+✔ [2618/2634] Built MMField.PencilFrame (2.7s)
+✔ [2619/2634] Built MMField.PencilCommute (3.9s)
+✔ [2620/2634] Built MMField.PencilCancel (2.7s)
+✔ [2621/2634] Built MMField.PencilTable (2.6s)
+✔ [2622/2634] Built MMField.PencilGrowth (2.1s)
+✔ [2623/2634] Built MMField.FullDecoder (3.6s)
+✔ [2624/2634] Built MMField.MinorSupport (5.1s)
+✔ [2625/2634] Built MMField.MinorMotion (4.3s)
+✔ [2626/2634] Built MMField.MinorTrack (5.7s)
+✔ [2627/2634] Built MMField.MinorChange (2.4s)
+✔ [2628/2634] Built MMField.MinorObservations (3.7s)
+✔ [2629/2634] Built MMField.MinorBound (2.7s)
+✔ [2630/2634] Built MMField.SharpPower (2.7s)
+✔ [2631/2634] Built MMField.BestExponent (2.9s)
+✔ [2632/2634] Built MMField.ChangingFields (2.0s)
+✔ [2633/2634] Built MMField (2.8s)
+Build completed successfully (2634 jobs).
+'MMField.same_characteristic_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.same_characteristic_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.gap_large_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.slope_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.slope_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.recover_from_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.recover_from_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_remainder_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.HasFormula.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.HasFormula.descend_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.slope_same_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_closed_same_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.slope_finite_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.tendsto_slope_galois' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_block_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_block_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_finite_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_finite_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.slope_finite_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.fixed_pair_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_strict_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.slope_not_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.Jets.growth_of_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.HasFormula.square_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_remainder_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_remainder_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_remainder_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.tendsto_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.Core.single_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_finite_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.slope_finite_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.Narrow.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_narrow_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.tendsto_narrow_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.Core.triple_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.Four.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_four_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_uniform_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.tendsto_excess_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.uniform_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.Pencil.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.Pencil.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.Pencil.common_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_full_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_full_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_sharp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_sharp_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.rank_uniform_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.uniform_exponent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.log_excess_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMField.log_excess_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 2067 declarations, including all 198 required entries.
+replaying MMField with --fresh
+PASS: project build, theorem interfaces, axiom audit and fresh kernel replay.

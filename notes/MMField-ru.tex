@@ -1,0 +1,681 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice. Self-contained source, no Bibliography tool required.
+% Fonts: Noto Serif, Noto Sans, DejaVu Sans Mono, Latin Modern Math.
+% Each reference is relative to MMField/.  For a published repository, define
+% \RepoBase before compilation to be a URL ending in /blob/<commit>/MMField/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=24mm,outer=23mm,top=23mm,bottom=24mm,headheight=23pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,booktabs,xcolor,fancyhdr}
+\setmainfont{Noto Serif}[Scale=.94]
+\setsansfont{Noto Sans}[Scale=.95]
+\setmonofont{DejaVu Sans Mono}[Scale=.83]
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{accent}{HTML}{006D69}
+\definecolor{muted}{HTML}{435B71}
+\definecolor{linecol}{HTML}{B0CBCA}
+\definecolor{warm}{HTML}{904321}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Как ранг умножения матриц различает поля},pdfauthor={ИИ. Автор промптов — Андрей Иванов},pdflang={ru}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}{}
+\fancyhead[L]{\sffamily\small\bfseries\color{accent}MMField\enspace{\normalfont\sffamily\small\color{muted} / \enspace Конспект}}
+\fancyhead[R]{\sffamily\small\color{muted}\running}
+\fancyfoot[L]{\sffamily\small\hyperlink{contents}{К содержанию}}
+\fancyfoot[R]{\sffamily\bfseries\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linecol}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\setlength{\rightskip}{0pt plus 2.35em}
+\newcounter{partno}
+\newcounter{result}[partno]
+\newcommand{\chapterpage}[2]{\clearpage\stepcounter{partno}%
+\ifnum\value{partno}=12\linespread{1.00}\selectfont\else
+\ifnum\value{partno}=1\linespread{1.03}\selectfont\else
+\linespread{1.085}\selectfont\fi\fi
+\pdfbookmark[1]{\arabic{partno}. #2}{#1}\hypertarget{p-#1}{}%
+\renewcommand{\running}{\S\,\arabic{partno}\enspace #2}%
+{\sffamily\bfseries\fontsize{18.1}{21.2}\selectfont\raggedright
+\textcolor{accent}{\ifnum\value{partno}<10 0\fi\arabic{partno}}\enspace #2\par}\vspace{3pt}}
+\newcommand{\jump}[2]{\hyperlink{p-#1}{#2}}
+\newcommand{\heading}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\say}[1]{\textbf{\sffamily\color{ink}#1}\enspace}
+\newcommand{\statement}[2]{\par\addvspace{7pt}\stepcounter{result}%
+{\sffamily\bfseries\fontsize{11.7}{14.5}\selectfont\color{accent}#1~\arabic{partno}.\arabic{result}%
+\quad\color{ink}#2\par}\nobreak}
+\newcommand{\thm}[1]{\statement{Теорема}{#1}}
+\newcommand{\lem}[1]{\statement{Лемма}{#1}}
+\newcommand{\cor}[1]{\statement{Следствие}{#1}}
+\newcommand{\argue}{\par\say{Доказательство.}}
+\newcommand{\sketch}{\par\say{Схема доказательства.}}
+\newcommand{\code}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\src}[3]{\ifdefined\RepoBase
+\href{\RepoBase#1.lean\#L#2}{\code{#1.lean:#2}}\else\code{#1.lean:#2}\fi\enspace\textcolor{ink}{\code{#3}}}
+\newcommand{\wherelean}[1]{\par\nobreak\vspace{-2pt}%
+{\color{muted}\fontsize{9.3}{11.4}\selectfont\raggedright{\sffamily\bfseries\color{accent}Lean}\enspace#1\par}\nobreak}
+\newcommand{\beyond}{\textcolor{warm}{\sffamily\bfseries Вне формализации.}\enspace}
+\newcommand{\citeref}[1]{\hyperlink{ref-#1}{[#1]}}
+\newcommand{\bitem}[2]{\par\raggedright\addvspace{3pt}\hangindent=9mm\hangafter=1
+\makebox[9mm][l]{\hypertarget{ref-#1}{\sffamily\bfseries\textcolor{accent}{[#1]}}}#2\par}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ch}{\operatorname{char}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{R_K(p,q,m)}
+\newcommand{\lam}{\lambda_K(p,q)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\lede}[1]{\par\noindent{\color{muted}#1\par}\vspace{2pt}}
+\newcommand{\entry}[3]{\par\noindent\hyperlink{p-#1}{\makebox[15mm][l]{\bfseries #2}#3}\par}
+\newcommand{\thinrule}{\par\noindent\textcolor{linecol}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\smallgap}{\par\addvspace{4pt}}
+\begin{document}
+\color{ink}\thispagestyle{empty}\hypertarget{contents}{}\pdfbookmark[0]{Содержание}{home}
+{\sffamily\bfseries\color{accent}MMField\enspace / \enspace Математический конспект\hfill Lean 4\par}
+\vspace{11pt}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont Как ранг умножения матриц\\различает поля\par}
+\vspace{6pt}
+Меняется ли минимальное число произведений линейных форм, если сохранить размеры матриц и заменить поле из двух элементов полем из 64 элементов? При $m=\binom{60}{11}$ ответ даёт цепочка неравенств
+\[
+ \frac{R_{\F_{64}}(6,2,m)}m
+ \le \frac{211}{25}<6+\sqrt6\le\frac{R_{\F_2}(6,2,m)}m .
+\]
+Объясним этот пример двумя короткими аргументами. Затем увидим, как один формат позволяет отличить заданное конечное поле от всех остальных и почему над бесконечными полями возникает общий закон роста.
+Для $p\ge q\ge2$ и $p+q\ge6$ порядок остатка определяется сразу двумя величинами. Положим $1/|K|=0$ для бесконечных полей. Тогда
+\[
+ \R=(p+q)m+\Theta_{p,q}\!\left(m^{1-1/(pq-1)}+\frac{m}{|K|}\right).
+\]
+\thinrule
+{\sffamily\small
+\entry{rank}{01–03}{Ранг, интерполяция и пример в характеристике два}
+\entry{layers}{04–05}{Как определить порядок конечного поля}
+\entry{core}{06–08}{Линейный член и перенос между полями}
+\entry{block}{09–10}{Оценки над конечными полями}
+\entry{sharp}{11–12}{Остаток и рост пространств первых производных}
+\entry{many}{13–14}{Случай трёх и более внутренних координат}
+\entry{pencil}{15–17}{Две координаты и случай $(4,2)$}
+\entry{finish}{18–19}{Оптимальный показатель, открытые вопросы и ссылки}
+\entry{prior}{20}{Сравнение с другими работами}
+}
+\thinrule
+\say{Как читать.} Первые пять разделов дают самостоятельное доказательство разделения полей. Для оценки остатка в §§11–17 приведены ключевые выкладки и схемы более длинных доказательств. Пометки \textsf{Lean} указывают файл в каталоге \code{MMField/}, номер строки и имя в пространстве имён \code{MMField}. В репозитории эти ссылки собраны в \code{notes/README.md}. Проверить формулировку можно двумя строками кода.
+\par\vspace{2pt}
+{\small\ttfamily\color{accent}\hspace*{1em}import MMField\par
+\hspace*{1em}\#check MMField.separates\par}
+\vfill
+{\sffamily\small\color{muted}
+\textbf{Автор промптов — Андрей Иванов.} Текст и доказательства, включая код Lean этого проекта, сгенерированы искусственным интеллектом и не проверялись человеком. Ядро Lean проверило формальные доказательства. Словесное изложение и сноска к §2 требуют отдельной проверки.
+\par}
+
+
+\chapterpage{rank}{Что считает ранг}
+Пусть $A$ имеет размер $p\times q$, а $B$ — размер $q\times m$. Все три числа положительны. Шириной называем $m$, число столбцов ответа. Обычный алгоритм вычисляет $pqm$ произведений. Что меняется, если сначала разрешить произвольные линейные комбинации входов?
+\heading{Точный билинейный алгоритм}
+\wherelean{\src{Basic}{14}{HasFormula}\quad \src{Basic}{67}{hasFormula_iff}}
+Ранг $\R$ — наименьшее $r$, для которого существуют линейные формы $\alpha_\nu,\beta_\nu$ над $K$ и фиксированные матрицы $C_\nu$ такие, что
+\[
+ AB=\sum_{\nu=1}^r\alpha_\nu(A)\beta_\nu(B)C_\nu
+ \qquad \text{для всех }A,B .
+\]
+Считаем только произведения двух форм. Обозначим через $\beta(B)$ столбец вторых форм, через $D(A)$ диагональ первых и положим $Wz=\sum z_\nu C_\nu$. Тогда $WD(A)\beta(B)=AB$. Эта запись объясняет, почему в нижних оценках встречаются коммутирующие операторы.
+\lem{Размерности и симметрия}
+\wherelean{\src{Diagonal}{84}{rank_lower}\quad \src{Coefficients}{121}{rank_swap_first}}
+\[
+ \max(pq,pm,qm)\le\R\le pqm .
+\]
+\argue Если $\beta(B)=0$, то $AB=0$ для всех $A$ и потому $B=0$. Первая система форм также инъективна. Отображение $W$ сюръективно, ведь все матричные единицы реализуются как произведения. Верхняя оценка очевидна. Спаривание ответа с третьей матрицей даёт $\tr(ABC)$. Циклический сдвиг и транспонирование дают все перестановки размеров. Далее считаем $p\ge q$.
+\thm{Предел ранга на столбец}
+\wherelean{\src{Blocks}{50}{rank_subadditive}\quad \src{Slope}{22}{slope_eq_sInf}}
+\[
+ \lam=\lim_{m\to\infty}\frac{\R}{m}
+      =\inf_{m\ge1}\frac{\R}{m}.
+\]
+\argue Разобьём $B$ на два блока столбцов и применим два алгоритма независимо. Получаем субаддитивность по $m$ и применяем лемму Фекете. Можно и прямо записать $m=tw+u$, $0\le u<w$. Тогда $\R\le tR_K(p,q,w)+pqu$. Деление на $m$ и переход к верхнему пределу дают оценку $R_K(p,q,w)/w$ для каждого $w\ge1$. Обратная оценка следует из определения инфимума.
+\say{Пример.} При $q=1$ границы совпадают. Поэтому $R_K(p,1,m)=pm$ и $\lambda_K(p,1)=p$ над любым полем.
+\wherelean{\src{Diagonal}{93}{rank_outer}\quad \src{Slope}{76}{slope_outer}}
+\lem{Удаление внутренних координат}
+\wherelean{\src{Deletion}{79}{rank_delete}\quad \src{FiniteRemainder}{39}{excess_mono}}
+Имеем $R_K(p,q+k,m)\ge \R+km$. Ограничения вторых форм на последние $k$ строк порождают всё двойственное пространство. Выберем $km$ базисных ограничений. Занулим выбранные формы и выразим последние строки через остальные. Занулим последние $k$ столбцов $A$. Оставшиеся произведения вычисляют меньший формат.
+\chapterpage{interpolate}{Столбцы как мономы}
+Введём по переменной $x_{ij}$ на каждую позицию $A$. Пусть $h=pq-1\ge1$ и $M_D=\binom{D+h}{h}$ — число мономов степени $D$ в этих переменных. Закодируем $u\le M_D$ столбцов с помощью различных мономов $v_1,\ldots,v_u$ степени $D$.
+\[
+ L=\sum_{i,j} A_{ij}x_{ij},\qquad P_j=\sum_{s=1}^u B_{js}v_s,
+ \qquad \partial_{ij}=\partial/\partial x_{ij}.
+\]
+\lem{Вычисление по правилу Лейбница}
+\wherelean{\src{Leibniz}{56}{interpolation_algorithm}\quad \src{Layers}{103}{rank_partial_layer}}
+Пусть $U=\Span\{v_s\}$, $U^+=\sum_{ij}x_{ij}U$. Если $K$ бесконечно или $D+1\le |K|$, то $R_K(p,q,u)\le pu+q\dim U^+$.
+\argue Дифференцируя по переменной, соответствующей нужному входу, получаем
+\[
+ \sum_s(AB)_{is}v_s=\sum_j\partial_{ij}(LP_j)-L\sum_j\partial_{ij}P_j .
+\]
+Выберем точки, в которых функционалы вычисления образуют базис двойственного пространства к $U^+$. По значениям в этих точках восстановим $q$ произведений $LP_j$. Затраты составляют $q\dim U^+$ умножений. Теперь правую часть достаточно знать в $u$ точках, разделяющих $U$. В каждой из них первое слагаемое уже известно, а на второе нужно одно умножение для каждой строки $i$. Само второе слагаемое может не лежать в $U$.
+\par
+Такие точки существуют. При $Q=|K|<\infty$ многочлен со степенями отдельных переменных меньше $Q$ определяется значениями на $K^{pq}$. В однородной степени $Q$ заменяем $x_{ij}^Q$ на $x_{ij}$. Линейные мономы не смешиваются с оставшимися мономами степени $Q$. Над бесконечным полем степень можно выбирать произвольно.
+\cor{Последний блок можно заполнить частично}
+\wherelean{\src{Upper}{31}{rank_interpolation}\quad \src{Upper}{42}{layer_ratio}}
+При тех же условиях на $D$ для любой ширины $m$ имеем
+\[
+ \R\le(p+q)m+q\ceil{m/M_D}\binom{D+h}{h-1}.
+\]
+\argue Упорядочим мономы по возрастанию показателя последней переменной $x$ и возьмём первые $u$. Если моном $v$ пропущен, то $xv$ не лежит в $U^+$. Деление на другую переменную дало бы ещё больший показатель $x$. Итак, $\dim U^+-u\le M_{D+1}-M_D$. Складываем по блокам.\footnote{\beyond Для бесконечного поля берём наименьшее $D$ с $M_D\ge m$. Тогда $D=(h!m)^{1/h}+O_h(1)$. Раскрывая биномиальный коэффициент, получаем $\R\le(p+q)m+\frac{qh}{(h!)^{1/h}}m^{1-1/h}+O_{p,q}(m^{1-2/h})$.}
+При $m=M_D$ добавка на столбец не превосходит $qh/(D+1)$. Поэтому над бесконечным полем $\lam\le p+q$.
+\chapterpage{frobenius}{Что обнаруживает Фробениус}
+Пусть теперь $q=2$ и $K=\F_Q$. В формуле длины $r$ оставим все коэффициенты над $K$, но будем подставлять в неё векторы над алгебраическим замыканием. Положим $M=\overline K^m$. Выберем $t$ с $t^Q\ne t$.
+\lem{Минимальный рост подпространства}
+\wherelean{\src{OperatorGrowth}{118}{Operators.petridis}\quad \src{Growth}{119}{Growth.petridis}}
+В конечномерном пространстве пусть $\A$ — конечное семейство коммутирующих операторов и $\A U$ обозначает линейную оболочку их образов на $U$. В ненулевом $U$ выберем ненулевое подпространство $V$ с наименьшим отношением $\eta=\dim\A V/\dim V$. Тогда $\dim\A^jV\le\eta^j\dim V$ для $j\ge1$.
+\argue По очереди добавляем операторы $T$ из $\A^{j-1}$. Если уже выбрано семейство $\mathcal D$, положим $H=\{v\in V:Tv\in\mathcal D V\}$. Добавление $TV$ даёт прирост $\dim V-\dim H$. Прирост от $T\A V$ не превосходит
+\[
+ \dim\A V-\dim\A H\le\eta(\dim V-\dim H),
+ \qquad T\A H\subseteq\mathcal D\A V.
+\]
+Суммируем и применяем индукцию. Это линейная версия аргумента Петридиса \citeref{2}. Другой линейный вариант см. в \citeref{13}.
+\thm{Нижняя оценка над конечным полем}
+\wherelean{\src{Frobenius}{109}{rank_power_lower}\quad \src{Statements}{28}{rank_uniform_lower}}
+\[
+ R_K(p,2,m)=pm+a\quad\Longrightarrow\quad p\,m^Q\le a^Q .
+\]
+\argue Положим $U=\{\beta((-tz,z)^{\mathsf T}):z\in M\}$, где запись обозначает две строки. Возьмём диагонали $D_i=D(e_i(1,t))$. Пространство $U$ имеет размерность $m$ и $\A U\subseteq\ker W$, откуда $\eta\le a/m$. На первом шаге ответ нулевой, а на шаге $Q$ получаем
+\[
+ WD_i^Q\beta((-tz,z)^{\mathsf T})=(t^Q-t)e_i z .
+\]
+Фробениус фиксирует коэффициенты первых форм и меняет $t$ на $t^Q$ только в диагонали. Значит, $p$ образов $V$ под действием $D_i^Q$ образуют прямую сумму даже после применения $W$. Итак, $p\dim V\le\eta^Q\dim V$.
+\heading{Пример с первой страницы}
+\wherelean{\src{Example}{23}{gap_two}\quad \src{Example}{42}{same_characteristic_example}}
+При $(p,q)=(6,2)$ берём $D=49$, $h=11$ и $m=M_D$. Если $|L|\ge50$, то §2 даёт верхнюю оценку $8+22/50$ на столбец над $L$. Для $\F_2$ теорема 3.2 даёт нижнюю оценку $6+\sqrt6$. Строгость равносильна $61^2<6\cdot25^2$. Поля $\F_2$ и $\F_{64}$ имеют одну характеристику.\footnote{\textbf{Дополнительная проверка в Lean.} При $D=48$ и $m=\binom{59}{11}=279\,871\,768\,995$ верхняя граница равна $8+22/49$. Она меньше $6+\sqrt6$, поскольку $120^2=14400<14406=6\cdot49^2$. Для этой подстановки достаточно $|L|\ge49$. См. \code{MMFieldReview.gap_at_degree_48} в \code{ReleaseCheck.lean}. Там же \code{numerical_gap} даёт $R_{\F_2}-R_{\F_{64}}\ge142\,776\,848$ при этой ширине.}
+
+\chapterpage{layers}{Почему нужны две степени}
+Для разделения конечных полей мы будем увеличивать $p$ при $q=2$. Если порядок поля $Q$ мал, условие $D<Q$ из §2 мешает выбирать большие степени. Обойдём его, ограничив показатель каждой переменной по отдельности.
+\lem{Интерполяция в двух степенях}
+\wherelean{\src{TwoLayers}{116}{Cut.rank_two_layers}}
+Рассмотрим $T=K[x_{ij}]/(x_{ij}^{Q})_{i,j}$. Пусть $a_d=\dim T_d$ — число мономов степени $d$ с показателями меньше $Q$, а $a_d=0$ при $d<0$. Тогда
+\[
+ R_K(p,q,a_d)\le p(a_d+a_{d+1-Q})+q(a_{d+1}+a_{d+2-Q}) .
+\]
+\argue Производные определены на $T$, поскольку $\partial_x(x^Q)=0$. Значения вычисляем у единственного представителя с показателями меньше $Q$. Такая операция линейна, но может нарушать умножение. Например, в $T$ имеем $x^Q=0$, а в точке $x=1$ обычная степень равна единице.
+При умножении представителя степени $d-1$ на линейную форму лишь одна переменная в каждом мономе может достичь степени $Q$. В обычном произведении заменяем $x^Q$ на $x$. Значения сохраняются, а степень такого монома падает до $d+1-Q$. Интерполируем обе степени вместе и оставляем компоненту степени $d$. Она и есть произведение в $T$. Применяем этот приём при $d$ и $d+1$ к формуле из §2.
+\thm{Верхняя оценка при растущем $p$}
+\wherelean{\src{LayerGrowth}{66}{Cut.first_small}\quad \src{Uniform}{70}{block_finite}}
+\wherelean{\src{Uniform}{99}{fill_width}\quad \src{Statements}{46}{rank_uniform_upper}}
+Положим $x=p^{1/|K|}$, то есть $x=1$ над бесконечным полем. Для $p\ge2$ и $m\ge16^p$
+\[
+ R_K(p,2,m)/m\le p+3x+7 .
+\]
+\argue Для конечного поля возьмём первое $d$ с $a_{d+1}\le(x+2)a_d$. Оно не больше $p$. Действительно, каждый моном степени $p+1$ передаёт каждому предшественнику вес, равный показателю удаляемой переменной. На один моном степени $p$ приходится не более $p+2p$, так что $(p+1)a_{p+1}\le3p a_p$.
+По минимальности $x^j a_{d-j}\le a_d$. Так как $x^Q=p$, две добавки стоят не более $(x+2)a_d$. Итого на столбец блока приходится не более $p+3x+6$. Над бесконечным полем достаточно взять обычный слой степени $p$ в §2. В обоих случаях ширина блока не превосходит $\binom{3p-1}{p}\le8^p$. Прямой расчёт остатка добавит не более $2p\,8^p/m\le1$ на столбец всего произведения.
+\chapterpage{separation}{Один формат против всех полей}
+Зафиксируем конечное поле $K$ порядка $Q$. Для каждого сравнения с другим полем мы знаем две оценки. Главный вопрос состоит в том, можно ли выбрать размеры до того, как станет известно это другое поле.
+\thm{Одновременное разделение}
+\wherelean{\src{Separation}{61}{rank_gap}\quad \src{Separation}{77}{separates}}
+Если $p\ge4^{Q(Q+1)}$ и $m\ge16^p$, то одновременно для всех $L\not\cong K$
+\[
+ \big| R_K(p,2,m)-R_L(p,2,m)\big|\ge9m.
+\]
+Больший ранг получается над меньшим полем. В частности, для любого $C\in\mathbb N$ можно заранее выбрать $p,m$ так, чтобы разность по модулю превосходила $C$.
+\argue Конечные поля одного порядка изоморфны. Пусть $F$ — меньшее поле, $G$ — большее. Положим $s=|F|\le Q$, $y=p^{1/(s+1)}$. Тогда
+\[
+ p^{1/|G|}\le y,\qquad
+ \frac{p^{1/s}}{y}=p^{1/(s(s+1))}\ge4,\qquad y\ge4^Q\ge16.
+\]
+Применяем §3 к $F$ и §4 к $G$. Получаем
+\[
+ \frac{R_F(p,2,m)-R_G(p,2,m)}m
+ \ge 4y-(3y+7)=y-7\ge9 .
+\]
+Для последнего утверждения достаточно $m=16^p+C+1$. Никакого вложения $F\hookrightarrow G$ не требуется.
+\cor{Как восстановить порядок поля}
+\wherelean{\src{Recovery}{84}{recover_from_slope}\quad \src{Recovery}{90}{recover_from_rank}}
+\wherelean{\src{Classification}{34}{classification_eventually}}
+\[
+ \lim_{p\to\infty}\frac{\log(\lambda_K(p,2)-p)}{\log p}
+ =\lim_{p\to\infty}
+ \frac{\log(R_K(p,2,16^p)/16^p-p)}{\log p}
+ =\frac{1}{|K|}.
+\]
+\argue Оба выражения под логарифмами лежат между $x$ и $3x+7\le10x$, где $x=p^{1/|K|}$. Для бесконечного поля нижняя оценка $1$ следует из удаления одной координаты. Погрешность после деления не превосходит $\log(10)/\log p$.
+Таким образом, совпадение последовательностей $\lambda_K(p,2)$ при всех достаточно больших $p$ возможно лишь для изоморфных полей или двух бесконечных. Обратное для бесконечных полей следует из \jump{base}{§7}. Размеры в теореме достаточны. Вопрос о наименьших разделяющих размерах остаётся.
+\chapterpage{core}{Что остаётся в ядре декодера}
+Вернёмся к нижним оценкам при фиксированных $p,q\ge2$. Для данной минимальной формулы длины $r$ продолжим скаляры до $\overline K$, сохраняя её длину. Здесь $M=\overline K^m$. Нумеруем строки и внутренние координаты с нуля.
+\lem{Нормировка}
+\wherelean{\src{Normalize}{69}{Normalize.normalizer}\quad \src{Quotient}{82}{Scheme.normalize}}
+Координаты можно выбрать так, что для кодирующих отображений $X_j:M\to\overline K^r$ и диагоналей $D_{ab}$ выполнено
+\[
+ D_{00}=I,\qquad W D_{ab}X_j=\delta_{bj}\iota_a ,
+\]
+где $\iota_a$ вставляет вектор в строку $a$. В частности $Y=X_0$ удовлетворяет $WY=\iota_0$, а $WX_j=0$ при $j>0$.
+\argue Ненулевая первая форма не обращается в ноль на всех матрицах ранга один. Произведение полиномов $\prod_\nu\alpha_\nu(uv)$ от столбца $u$ и строки $v$ ненулевое. Над бесконечным полем выберем точку, где оно не равно нулю. Примем $uv$ за первую матричную единицу. Перенесём обратимый множитель $D(uv)$ в $\beta$ и подставим остальные матричные единицы. В минимальной формуле нулевых слагаемых нет.
+\heading{Факторпространство}
+Положим $k=q-1$, $Xx=\sum_{j=1}^kX_jx_j$ для $x\in M^k$. Кодирование инъективно, поэтому для $\Delta=r-(p+q)m$ получаем
+\[
+ J=\ker W/\im X,\qquad \dim J=r-pm-km=m+\Delta .
+\]
+Выберем $d$ строк с ненулевыми индексами и обозначим проекцию на них через $\pi$. Положим $D_i=D_{i0}$, $E_j=D_{0j}$ для положительных индексов. Определим
+\[
+\begin{aligned}
+ F_i x&=[D_iXx],& G_jx&=[Yx_j-E_jXx] &&\in J,\\
+ B_i[z]&=\pi WD_i z,& A_j[z]&=\pi WE_j z &&\in M^d.
+\end{aligned}
+\]
+Отображения на факторе корректны, поскольку $WD_iX=0$, а у $WE_jX$ строки с индексами $i>0$ равны нулю. Квадратные скобки обозначают класс по модулю $\im X$.
+\lem{Два тождества}
+\wherelean{\src{Quotient}{129}{Normal.core}\quad \src{Core}{102}{Core.covered}}
+\[
+ B_i F_l=B_l F_i,\qquad A_jF_i x+B_i G_jx=\pi\iota_i x_j .
+\]
+\argue Первое равенство следует из $D_iD_l=D_lD_i$. Во втором слагаемые с $E_jD_i$ и $D_i E_j$ сокращаются. Остаётся $\pi WD_iYx_j$. Диагональный метод для двух внутренних координат см. в \citeref{3}, \citeref{4}.
+
+\chapterpage{base}{Линейный член и исключительная пара}
+\thm{Предел над бесконечным полем}
+\wherelean{\src{Baseline}{41}{rank_baseline}\quad \src{Baseline}{59}{slope_infinite}}
+\wherelean{\src{Baseline}{89}{rank_two}\quad \src{Baseline}{98}{slope_two}}
+Пусть $K$ бесконечно, $p\ge q$ и $(p,q)\ne(3,2)$. Тогда
+\[
+ \lam=\begin{cases}
+ p & q=1,\\
+ 7/2 & p=q=2,\\
+ p+q & q\ge2,\ p+q\ge6 .
+ \end{cases}
+\]
+\argue Верхняя оценка в последней строке уже получена в §2. Докажем, что при этих размерах $\dim J\ge m$ над любым полем в смысле нормировки §6. Для выбранных $d$ строк положим
+\[
+ \B:J^d\to M^d,\quad \B(z)=\sum_i B_i z_i,\qquad
+ I_i=\im F_i,\quad \ell=\dim\sum_i I_i .
+\]
+Второе тождество §6 даёт $\im\B+A_1(\sum I_i)=M^d$. Поэтому $\dim\ker\B\le\ell+d\Delta$. Первое тождество даёт соотношения с $F_lx,-F_ix$ на местах $i,l$.
+\heading{Три строки или две}
+\wherelean{\src{Core}{122}{Core.three}\quad \src{Core}{133}{Core.two}\quad \src{Core}{167}{Core.one}}
+\say{При $p\ge4$} выберем три строки. Перенумеруем их так, что $\dim I_1\le\dim I_2$. Проекция соотношений на первое место покрывает $I_2+I_3$. В ядре этой проекции пары на местах 2 и 3 дают ещё не менее $\dim I_2$ измерений. Итого $\dim\ker\B\ge\ell$, откуда $\Delta\ge0$.
+\par
+\say{При $(3,3)$} положим $N=\ker F_1\cap\ker F_2\subseteq M^2$. Образы $(F_2x,-F_1x)$ дают $2m-\dim N$ измерений ядра. Каждую координату любого $x\in N$ можно вставить в любую строку образа $\B$ по второму тождеству. Значит, $N\subseteq\im\B$ и $2\dim J\ge2m$.
+\par
+\say{При $(2,2)$} тождественный оператор на $M$ равен $A_1F_1+B_1G_1$. Оба слагаемых проходят через $J$. Значит, $m\le2\dim J=2(r-3m)$. Семь произведений Штрассена \citeref{1} на каждую пару столбцов и четыре на оставшийся дают точное равенство $R_K(2,2,m)=\ceil{7m/2}$ \citeref{3}.
+\heading{Почему не $(3,2)$}
+Оценки для этой пары см. в \citeref{4}, \citeref{5}. Здесь $N\subseteq M$, и пары дают лишь $m-\dim N$ измерений. Более того, внешняя теорема \code{MatMulRank.rank_16} \citeref{6} даёт $R_K(3,2,16)=79<80$. Поэтому $\lambda_K(3,2)\le79/16<5$. Оценка снизу $5m$ ложна. См. также \jump{prior}{§20}.
+\chapterpage{descent}{Как спустить алгоритм на меньшее поле}
+\thm{Расширение бесконечного поля}
+\wherelean{\src{Descent}{44}{slope_infinite_extension}\quad \src{Descent}{89}{slope_same_char}}
+\wherelean{\src{Specialization}{63}{rank_closed}\quad \src{Descent}{70}{rank_closed_same_char}}
+Если $L/K$ — расширение и $K$ бесконечно, то $\lambda_L(p,q)=\lam$. Это верно и для любых двух бесконечных полей одной характеристики, даже при $(3,2)$. Для алгебраически замкнутых полей одной характеристики совпадают и точные ранги при каждом $m$.
+Продолжение скаляров даёт $\lambda_L\le\lambda_K$. В обратную сторону простая замена одного умножения над расширением несколькими умножениями над $K$ оставила бы постоянный множитель. Вместо этого закодируем много столбцов одновременно.
+\lem{Перенос с увеличением ширины}
+\wherelean{\src{Specialization}{27}{HasFormula.specialize}\quad \src{DescentBlock}{61}{HasFormula.descend_block}}
+Пусть алгоритм длины $r$ и ширины $m$ задан над конечным расширением $E/K$ степени $e$. Положим $w=(p+q)^2$. Если в $K$ больше $w(n+q+1)$ элементов, то
+\[
+ R_K\bigl(p,q,m e(n+1)^w\bigr)\le r e(n+q+2)^w .
+\]
+\sketch Достаточно конечного расширения. Сравнение коэффициентов задаёт конечную систему полиномиальных уравнений над $K$, разрешимую в $L$. Фактор по максимальному идеалу и лемма Зарисского дают решение над некоторым $E$. Если $K$ алгебраически замкнуто, уже $E=K$.
+\wherelean{\src{Generic}{38}{Descent.transform}\quad \src{Resampling}{40}{Descent.resample}}
+Для матриц коэффициентов одного произведения применим замену с переменными квадратными матрицами $P,S$ порядков $p,q$
+\[
+ (U,V,C)\longmapsto
+ (PUS,\ \adj(S)V,\ \adj(P)^{\mathsf T}C).
+\]
+Ответ умножается на ненулевой многочлен $\det P\det S$. Его можно снять линейно. После добавления вспомогательных переменных всего их $w$. Мономы с каждой степенью от 0 до $n$ дают $e(n+1)^w$ мест для столбцов. В произведении граница степени по каждой переменной вырастает до $n+q+1$.
+Для каждого $U$ в отдельности используем разложение $U=M J_s N$, где $J_s$ имеет $s$ единиц на диагонали и нули вне их. Новые переменные задают $PM$ и $NS$. На сетке из $K$ первая форма тогда принимает значения в $K$. Сетка разделяет многочлены, поскольку полная степень после замены не выше $w(n+q+1)$. Выбираем базис вычислений с последующим применением $K$-линейных функционалов на $E$. Каждый такой функционал требует одного умножения над $K$, что даёт оценку леммы.
+Делим на ширину и устремляем $n$ к бесконечности. Множитель $e$ сокращается, а $((n+q+2)/(n+1))^w\to1$. Берём инфимум по $r/m$. Для полей одной характеристики сравниваем их замыкания с замыканием простого поля.
+
+\chapterpage{block}{Оценки для конечного поля}
+Пусть теперь $|K|=Q$, $p\ge q\ge2$. Когда отношение $p/q$ велико, вместо одной пары строк в доказательстве §3 полезно взять два блока по $k$ строк.
+\thm{Свободный размер блока}
+\wherelean{\src{BlockPower}{122}{rank_block_power}\quad \src{BlockEstimates}{33}{rank_block_lower}}
+\wherelean{\src{BlockEstimates}{168}{slope_block_upper}\quad \src{BlockEstimates}{179}{rank_block_upper}}
+Для любого целого $k$ между $1$ и $\floor{q/2}$ и $x=(p/q)^{1/Q}$ имеем
+\[
+ p+q-2k+k(p/k)^{1/Q}\le\lam\le p+q(2x+1).
+\]
+Нижняя оценка верна и для $\R/m$. В верхней при конечной ширине достаточно прибавить $pqQ^{pq}/m$.
+\say{Нижняя оценка.} Сначала возьмём $q=2k$ и подставим вместо $B$ блоки $-tZ,Z$, где $Z$ имеет $k$ строк. Первые матрицы имеют вид $E_{ij}(I_k\;\;tI_k)$, где $E_{ij}$ имеет размер $p\times k$. После шага Фробениуса получаются $(t^Q-t)E_{ij}Z$.
+\par
+Пусть $V$ минимизирует рост и $S$ порождено всеми строками соответствующих $Z$. Тогда $\dim V\le k\dim S$, а образ после $Q$ шагов содержит $S^p$. При $a=R_K(p,2k,m)-pm$ лемма 3.1 даёт
+\[
+ \frac pk\le\eta^Q\le\left(\frac{a}{km}\right)^Q .
+\]
+Оставшиеся $q-2k$ координат учитываем по лемме об удалении из §1.
+\par
+\say{Верхняя оценка.} Берём первое $d$ с $a_{d+1}\le x a_d$ в §4. Оно существует, поскольку $a_0=1$, а последовательность обрывается. Тогда $a_d>0$ и $x^j a_{d-j}\le a_d$. В силу $p=qx^Q$ из леммы 4.1 следует
+\[
+ \frac{R_K(p,q,a_d)}{a_d}\le p+qx+px^{1-Q}+qx^{2-Q}
+ \le p+2qx+q.
+\]
+Применяем формулу инфимума. При заданном $m$ остаётся меньше $a_d\le Q^{pq}$ столбцов, и их можно обработать обычным алгоритмом.
+\heading{Если фиксирована характеристика}
+\wherelean{\src{FieldLimit}{54}{slope_finite_comparison}\quad \src{FieldLimit}{87}{tendsto_slope_galois}}
+Для бесконечного $L$ той же характеристики, $w=(p+q)^2$ и $Q\ge4w^2(q+1)$ в §8 можно взять $n=\floor{Q/(2w)}$. Тогда
+\[
+ \lambda_L(p,q)\le\lam\le\lambda_L(p,q)\left(1+\frac{4w^2(q+1)}Q\right).
+\]
+Эта оценка даёт сходимость и для $(3,2)$, где само значение предела неизвестно в рамках проекта.
+\chapterpage{return}{Когда орбита возвращается}
+\thm{Добавка, пропорциональная ширине}
+\wherelean{\src{FiniteRemainder}{48}{rank_finite_two}\quad \src{FiniteRemainder}{53}{rank_finite_many}}
+\wherelean{\src{LongSide}{70}{rank_finite_long}\quad \src{FixedGap}{94}{slope_finite_excess}}
+Пусть $|K|=Q$, $p\ge q\ge2$ и $p+q\ge6$. Тогда при $\Delta=\R-(p+q)m$
+\[
+ \Delta\ge\begin{cases}
+ 2m/(27Q-8)&(p,q)=(4,2),\\
+ 3m/(16Q-7)&3\le q\le p\le4,\\
+ (p-3)m/((p-1)Q)&p\ge5 .
+ \end{cases}
+ \qquad
+ \frac{2}{27Q}\le\lam-p-q\le\frac{q(pq-1)}Q .
+\]
+\sketch В §6 выберем $u_0=v_0=1$ и $v_1^Q\ne v_1$. Явно запишем $Xx=D(uv)\beta(B_v(x))$, где у $B_v(x)$ сначала стоит $-\sum_{j>0}v_jx_j$, затем идут строки $x_j$. Для $D=D(e_1v)/D(uv)$ имеем
+\[
+ D^QXx\in\im X\quad\Longrightarrow\quad\sum_{j>0}(v_j^Q-v_j)x_j=0 .
+\]
+Действительно, из $D^QXx=Xy$ после устранения знаменателей и применения $W$ получаем $e_1v^{[Q]}B_v(x)=u^{[Q]}v^{[Q]}B_v(y)$. Степени берутся поэлементно, столбцы $e_1,u^{[Q]}$ независимы. В частности, на первой внутренней координате такой возврат возможен лишь для нулевого вектора.
+\wherelean{\src{FrobeniusReturn}{105}{HasFormula.detects}\quad \src{SingleDirection}{101}{Core.single_direction}}
+\say{При $d=p-1\ge4$} две проекции парных соотношений §7 дают $(d-2)\rk F_1\le d\Delta$. Для возврата $Q$ раз требуем, чтобы текущий параметр лежал в $\ker F_1$, и берём прообраз под $X$. Это стоит не более $Q\rk F_1$ измерений. Значит, $m\le Q\rk F_1$.
+\heading{Два малых формата}
+\wherelean{\src{Defect}{74}{Core.movement}\quad \src{Orbit}{82}{Normal.finite_four}\quad \src{Orbit}{108}{Normal.finite_three}}
+Положим $N=\bigcap_i\ker F_i$, $a=\dim N$. На $N$ определим $XQ_i x=D_iXx$. Обозначим ранг $Q_1$ по модулю $N$ через $e$. Для $\Sigma(z)=\sum F_i z_i$ коммутативность даёт $F_iQ_1=F_1Q_i$, откуда $(d-1)e\le\dim\ker\Sigma-da$. Действительно, по модулю $N^d$ вкладываем $Q_1x$ независимо в каждую позицию $i>1$, компенсируя его в первой.
+\par
+На подпространстве $H\subseteq N$ коразмерности не более $(Q-1)e$ возврат обеспечен. При $(4,2)$ имеем $H=0$, $e\le9\Delta$, $2m\le3a+19\Delta$. При $(3,3)$ проекция $H$ на вторую координату инъективна, откуда $2\dim H\le\rk\B\le a+2\Delta$. Здесь $e\le4\Delta$, $3m\le2a+5\Delta$. Подстановка даёт заявленные дроби. Подсчёт размерностей приведён в \jump{count}{§14}. Применяем удаление и §2 при $D=Q-1$. Ср. \jump{prior}{§20}.
+
+\chapterpage{sharp}{Откуда берётся показатель}
+Пусть $p\ge q\ge2$ и $p+q\ge6$. Теперь $p,q$ фиксированы. Для краткости положим
+\[
+ s=pq,\quad h=s-1,\quad \gamma=1-1/h,\quad
+ \Delta=\R-(p+q)m,\quad H=m^\gamma+m/|K|.
+\]
+\thm{Порядок остатка для любого поля}
+\wherelean{\src{SharpPower}{74}{rank_sharp_bounds}\quad \src{SharpPower}{90}{rank_sharp_infinite}}
+\[
+ \boxed{\quad \frac{H}{(40s)^6}\le\Delta\le qhH .\quad}
+\]
+Обе оценки верны при каждом $m\ge1$. Над бесконечным полем имеем $\Delta=\Theta_{p,q}(m^\gamma)$. Это определяет степень роста, но вопрос о пределе $\Delta/m^\gamma$ остаётся.
+\heading{Верхняя оценка}
+\wherelean{\src{RemainderUpper}{134}{rank_remainder_upper}}
+В §2 число переменных на единицу превосходит $h$, а размер слоя растёт как $D^h$. Поэтому степень порядка $m^{1/h}$ даёт относительную добавку порядка $m^{-1/h}$. Проверим константу. Положим $x=m^{1/h}$. При $x<3$ достаточно обычного алгоритма в силу $3(s-p-q)\le qh$. Иначе при $D_*=\ceil{2x}-1$ имеем
+\[
+ M_{D_*}/m\le\prod_{j=1}^h\frac{2+j/3}{j}
+   =3^{-h}\binom{h+6}{h}\le1
+ \qquad(h\ge7).
+\]
+Выберем $D=D_*$ и в конечном случае ограничим его сверху числом $|K|-1$. Поскольку $M_D/(D+1)$ не убывает, следствие 2.2 даёт
+\[
+ \frac{\Delta}{qh}\le\frac{m+M_D}{D+1}\le
+ \frac{m}{2x}+\frac{m}{|K|}+\frac{m}{2x}=H .
+\]
+\lem{Целочисленная форма нижней оценки}
+\wherelean{\src{SharpPower}{47}{power_bound_all}\quad \src{PowerLimit}{18}{PowerBound.extract}}
+Для $r=\R$ и целого $n\ge0$ верно
+\[
+ r<(n+1)^h\quad\Longrightarrow\quad
+ m\le 2\cdot10^9 s^6 n\Delta .
+\]
+\say{Как вывести теорему.} Берём $n=\floor{2x}$. Тогда $r\le sm\le2^h m<(n+1)^h$, откуда $m^\gamma\le 4\cdot10^9s^6\Delta$. Добавляем $m/|K|\le14\Delta$ из §10 и применяем $4\cdot10^9+14\le40^6$.
+\par
+Остаётся доказать лемму. В §12 разберём общую лемму о росте пространств. Дальше нужно будет извлечь из произвольного алгоритма $h$ направлений, по одному для каждой позиции матрицы $A$, кроме нормирующей. Это объяснит, почему в обеих оценках появляется одно и то же $pq-1$.
+\chapterpage{growth}{Значения и первые производные}
+Возьмём $r$ точек в $\overline K^h$ с возможными повторениями. Диагонали $D_i$ содержат их $i$-е координаты, а $d_i$ повторяют или выбирают эти записи одним и тем же способом для всех $i$. На тройках из вектора значений, второго вектора и семейства $z=(z_j)$ определим
+\[
+ M_i(x,y,z)=(D_i x,\ d_i y-z_i,\ (d_i z_j)_j).
+\]
+Операторы коммутируют. У $P(M)$ средняя компонента равна $P(d)y-\sum_i(\partial_iP)(d)z_i$, что проверяется на мономах.
+\lem{Оценка через сумму рангов ошибок}
+\wherelean{\src{JetGrowth}{97}{Jets.growth_of_maps}\quad \src{JetExpansion}{72}{Jets.expansion}}
+Пусть $F=(X,Y,(Z_i)_i)$ задано на пространстве размерности $a$. Пусть $X$ и отображение $(v_i)\mapsto\sum Z_i v_i$ инъективны. Для любых эндоморфизмов $T_i$ пространства параметров
+\[
+ r<(n+1)^h\quad\Longrightarrow\quad
+ a\le(h+2)hn\sum_{i=1}^h\rk(M_iF-FT_i).
+\]
+\sketch Возьмём $k$-мерное подпространство образа $F$. Выберем параметры так, что на $k$ выбранных координатах $X$ — единичная матрица. Пусть $S_i$ — соответствующие диагонали. Обозначим через $V$ результат применения всех многочленов степени $\le t=hn$, а через $E$ — его часть с нулями на выбранных координатах. Тогда $\dim E=\dim V-k$.
+\wherelean{\src{Vanishing}{113}{Jets.box_relation}\quad \src{RationalJet}{52}{Jets.detector}}
+Имеется ненулевой многочлен степени $\le t$, обращающийся в ноль на точках, поскольку мономов с показателями от 0 до $n$ больше, чем точек. Выберем такой многочлен наименьшей степени. Его градиент ненулевой хотя бы на одной точке. Иначе по минимальности все производные тождественно нулевые. При $\ch K=0$ это даёт константу, а при $\ch K=\ell>0$ над $\overline K$ можно извлечь корень степени $\ell$.
+\par
+Удалим точки с ненулевым градиентом и повторим. Сложим полученные многочлены с весами $u,u^3,u^7,\ldots$ в $A$. Пусть $B=\partial_v A$ для общего направления $v$. Если первый ненулевой член градиента в точке равен $cu^e$, то значение $A$ имеет порядок выше $2e$. При $u=0$ функция $g=A/B$ и её градиент специализируются в $0$ и $c/(v\cdot c)$.
+\par
+Положим $f_i=\partial_i g$. Отображение $L=g(d)Y-Yg(S)-\sum Z_i f_i(S)$ инъективно при специализации по условию на $Z_i$, значит, и при некотором $u\ne0$ по ненулевому минору. Здесь специализация — подстановка после сокращения степеней $u$.
+\wherelean{\src{JetTest}{94}{Jets.test_mem}\quad \src{JetExpansion}{45}{Jets.test_dimension}}
+В $E$ лежат образы отображения $U=A(M)F-B(M)F g(S)$ и $h$ отображений
+\[
+ U_i=(\partial_i A)(M)F-(\partial_i B)(M)F g(S)-B(M)F f_i(S).
+\]
+Проверим выбранные координаты по правилу частного. Средняя компонента $U$ плюс сумма $i$-х поправок $U_i$ равна $B(d)L$. Поэтому $k\le(h+1)\dim E$. Пусть $b$ — сумма рангов ошибок. На первом шаге с включённым тождественным оператором размерность не выше $a+b$. Лемма 3.1 и полученная оценка роста дают при $a>0$
+\[
+ (h+2)a^t\le(h+1)(a+b)^t,\qquad
+ (a+b)^t-a^t\le tb(a+b)^{t-1}.
+\]
+Отсюда $a\le(h+2)tb$, как и требовалось.
+\chapterpage{many}{Как получить все направления}
+В §§13–14 считаем $p\ge q\ge3$. Вернёмся к нормировке §6 и обозначим через $W_l$ строку декодера. Теперь $\widehat X$ кодирует сразу все $q$ строк, а $X$ по-прежнему только строки с индексами $j>0$. Из $pq$ диагоналей оставим все, кроме $D_{00}=I$.
+\lem{Восстановление действия на входах}
+\wherelean{\src{PositiveSlots}{102}{Chart.positive}\quad \src{AllSlots}{55}{Chart.P_action}}
+Положим $L_a=D_{a1}X_1$ и $O_{abj}=D_{ab}X_j-\delta_{bj}L_a$. Тогда $WO_{abj}=0$. Потребуем от $x\in M$, чтобы $O_{abj}x\in\im X$ при всех $a,b$ и $j>0$. Для $c\ne0,a$ зададим $T_{ab}=W_cD_{ab}L_c$, $P_a=L_a-X_1T_{a1}$. Тогда при $j>0$
+\[
+ D_{ab}X_jx=X_jT_{ab}x+\delta_{bj}P_a x .
+\]
+\argue На $\im X$ операторы $W_cD_{cl}$ считывают координаты $l>0$. Переставим $D_{cl}$ и $D_{ab}$ в $W_cD_{cl}D_{ab}X_jx$. Часть с $O_{clj}x$ исчезает, поскольку $c\ne a$. Остаётся $\delta_{lj}T_{ab}x$. Так же считываем $L_a x$ и получаем формулу.
+\par
+Потребуем те же условия на всех $T_{ab}x$. Выберем $j\ne0,b$. Коммутируя $D_{ab}$ и $D_{cj}$ на $X_jx$, получаем
+\[
+ D_{ab}P_c x=P_cT_{ab}x+X_j[T_{cj},T_{ab}]x .
+\]
+Здесь $[S,T]=ST-TS$. Чтобы убрать коммутатор, считываем действие двух диагоналей на $P_lx$ через строку $l$, отличную от обеих строк этих диагоналей. Члены с $X_j$ на ней исчезают. Два порядка дают одинаковые значения, так что $D_{ab}P_c x=P_cT_{ab}x$.
+\heading{Нулевая координата}
+\wherelean{\src{AllSlots}{85}{Chart.R_symm}\quad \src{ChartJets}{53}{Chart.jets_joint}}
+Осталось занулить ошибки $R_{ab}=D_{ab}X_0-(X_0-P_0)T_{ab}-\delta_{b0}P_a$. Они лежат в $\ker W$ и удовлетворяют симметрии $W_lD_{cf}R_{ab}x=W_lD_{ab}R_{cf}x$. Когда ошибки исчезают, три блока леммы 12.1 имеют вид
+\[
+ X'=P_0,\qquad Y'=(X_j)_{j=0}^{q-1},\qquad
+ (Z_{ab})_j=\delta_{bj}P_a-\delta_{j0}P_0T_{ab}.
+\]
+Поскольку $W_lP_a=\delta_{la}I$, первая карта инъективна. В сумме поправок проекция $W_a$ на компоненте $b$ выделяет параметр пары $(a,b)\ne(0,0)$. Это даёт совместную инъективность. Чтобы обнулить ошибку из леммы 12.1 в направлении $(a,b)$, те же условия для положительных координат накладываем и на $T_{ab}x$. В §14 подсчитаем потери.
+\chapterpage{count}{Сколько условий приходится наложить}
+Стоимость условия — верхняя граница коразмерности подпространства, где оно выполнено. При пересечении стоимости складываются, при взятии прообраза не растут. Сохраним $N,a,\Sigma$ из §10 и $\ell,\B$ из §7. Положим $k=q-1$, $t_0=km-a$.
+\lem{Потери в пространстве соотношений}
+\wherelean{\src{DefectBounds}{99}{Core.three_bounds}\quad \src{DefectBounds}{121}{Core.two_bounds}}
+\[
+\begin{array}{ll}
+ d=3,\ k\ge1:& 3t_0-\ell\le18\Delta,\qquad 3t_0\le m+19\Delta,\\
+ d=k=2:& 2t_0-\ell\le4\Delta,\qquad 3m\le2a+5\Delta .
+\end{array}
+\]
+\sketch Для трёх строк положим $b_{ij}=\dim(I_i+I_j)$, $c_{ij}=\rk(F_i,F_j)$, где карты складываются в столбец. Проецируя соотношения на третью позицию, имеем $b_{ij}+c_{ij}\le\ell+3\Delta$. Формула размерности даёт $b_{ij}+b_{il}\ge\ell+\dim I_i$ и $c_{ij}+c_{il}\ge t_0+\dim I_i$. Суммируем по $i$, учитывая $\sum\dim I_i\ge\ell$ и $\ell\le m+\Delta$.
+\par
+Для двух строк пары из §7 дают $\rk\B\le a+2\Delta$. Если $(x_1,x_2)\in\ker\Sigma$, то обе строки транспонированного массива лежат в $\im\B$ по §6. Поэтому $3m-\Delta\le4m-\ell\le2\rk\B\le2a+4\Delta$.
+\thm{Все внутренние размеры $q\ge3$}
+\wherelean{\src{Power}{22}{rank_power_bound}\quad \src{PowerBudget}{73}{HasFormula.power_budget}}
+\wherelean{\src{SquareBudget}{59}{HasFormula.square_budget}\quad \src{SquareFull}{54}{Chart.square_complete}}
+\[
+ r<(n+1)^{pq-1}\quad\Longrightarrow\quad m\le65(pq)^6n\Delta .
+\]
+\sketch При $p\ge4$ выберем три строки. Каждая координата $N$ вставляется в каждую строку образа $\B$, так что $3a\le k\rk\B$. Отсюда $\ell\le3\Delta+3t_0/k$, и при $k\ge2$ получаем $\ell\le24\Delta$, $t_0\le14\Delta$. Потребуем принадлежности $N$ для векторов с одной ненулевой координатой. Затем отображение $y\mapsto\widehat X y-L_0 y_0$ заполняет $\ker W$ с потерей не более $(1+14q)\Delta$. Считывание через другую строку помещает $O_{abj}x$ в $\im X$. Повторяем с $P_0$ и симметрией $R_{ab}$. Суммарная стоимость для одного направления не выше $65s^3\Delta$. Применяем лемму 12.1.
+\par
+При $(3,3)$ берём $S\subseteq M$ всех векторов, которые можно вставить в обе строки $\im\B$ по отдельности. Тогда $N\subseteq S^2\subseteq\im\B$, $2\dim S-a\le2\Delta$ и $4\dim S\ge3m-5\Delta$. Действия ограничиваем на $S$ с помощью проекции. В Lean проверены потери $5400\Delta$ на сохранение условий и $5476\Delta$ на обнуление ошибок. Лемма 12.1 даёт $\dim S\le10\cdot8^2 n\cdot10876\Delta$, чего достаточно. Детали подсчёта приведены в §5 файла \code{ExplicitBounds.md}.
+
+\chapterpage{pencil}{Когда внутренних координат всего две}
+При $q=2$ и $b=1$ выбор $j\ne0,b$ из §13 невозможен. Можно, однако, изменить саму нулевую координату и сравнить получившиеся равенства. Далее $p\ge4$, $X=X_1$, $Y=X_0$, $D_i=D_{i0}$, $E=D_{01}$, $E_i=D_{i1}$ для $i>0$. Положим
+\[
+ G=Y-EX,\qquad F=EY,\qquad C_i=E_i-ED_i,\qquad L_z=I+zE .
+\]
+\lem{Смена нормировки}
+\wherelean{\src{PencilShift}{41}{Pencil.shift}\quad \src{PencilShift}{82}{Pencil.shift_minor}}
+Для всех $z\in\overline K$, кроме конечного множества, $L_z$ обратим. Формулы
+\[
+ \begin{aligned}
+ X_z&=L_z(X-zY)=X-zG-z^2F,&Y_z&=L_zY,\\
+ D_i(z)&=(D_i+zE_i)/L_z,&
+ E(z)&=E/L_z,\qquad E_i(z)=E_i/L_z
+ \end{aligned}
+\]
+сохраняют тождества §6 с тем же $W$. Подстановка даёт $C_i(z)=C_i/L_z^2$ и
+\[
+ D_i(z)-D_i(w)=(z-w)C_i/(L_zL_w).
+\]
+Поэтому координата $D_i(z)$ либо постоянна, либо различает все допустимые $z$. Эти две возможности понадобятся в §17.
+\lem{Сравнение коэффициентов}
+\wherelean{\src{RankPencil}{49}{OnLarge.specialize}\quad \src{PencilPeel}{35}{Pencil.peel}}
+\wherelean{\src{PencilCoefficients}{64}{Pencil.chain}\quad \src{PencilCoefficients}{16}{Pencil.fill}}
+Предположим, что при каждом допустимом $z$ образ $D_i(z)X_z$ попадает в $\im X_z$ с потерей не более $b\ge\Delta$ измерений области определения. Пишем $A\simeq_c B$, если $\rk(A-B)\le cb$. Для каждого $i$ существуют операторы на $M$ со свойствами
+\[
+ \begin{aligned}
+ D_iX&\simeq_1 XT_i,&
+ -D_iY+E_iX+GT_i&\simeq_2 XU_i,\\
+ E_iY&\simeq_4 FT_i+GU_i+XL_i,&
+ FU_i-GL_i&\simeq_8 XR_i,\\
+ -FL_i+GR_i&\simeq_{16} XS_i .&&
+ \end{aligned}
+\]
+\argue Начнём с $A(z)=(D_i+zE_i)(X-zY)$. Если ранг матрицы $[X_z,A(z)]$ не выше $m+cb$ вне конечного множества, то эта граница верна и при нуле по минорам. Из инъективности $X$ получаем $A(0)\simeq_c XT$. Теперь заменим $A(z)$ на
+\[
+ \big(A(z)-X_z T-A(0)+XT\big)/z .
+\]
+Это снова многочлен. На пересечении двух подпространств потеря не выше $2cb$. Пять применений дают выписанные сравнения. Кроме того, $W_iD_i(Gx+Xy)=x$, если $D_iXx\in\im X$. Значит, $GM+XM$ имеет коразмерность не более $b+\Delta$ в $\ker W$. В частности $F\simeq_2 GV+XA$ для некоторых $V,A$.
+\chapterpage{cancel}{Восстановление недостающих действий}
+Продолжим в обозначениях §15. Зададим
+\[
+ P_i=D_iY-YT_i,\quad P_0=EX-XV,\quad H'=Y+XV,\quad Z=H'+P_0 .
+\]
+Тогда $WP_0=\iota_0$, а $W_jP_i=\delta_{ij}I$ при $i,j>0$. В Lean карта $P_0$ называется \code{Q}. Ключевой шаг — возможность сократить $U_i$ справа.
+\lem{Сокращение с контролем потери}
+\wherelean{\src{PencilCommute}{97}{Pencil.Frame.TU}\quad \src{PencilCancel}{42}{Pencil.Frame.cancelU}}
+Из $SU_i\simeq_c TU_i$ следует $S\simeq_{c+231}T$.
+\sketch Сопоставляя компоненты по $G,X$ в двух последних сравнениях §15, находим $L_i\simeq_{12}VU_i$, $R_i\simeq_{12}AU_i$, $AU_i\simeq_{32}V^2U_i$. Первые три сравнения дают $C_iX\simeq_3 P_i+XU_i$ и $C_iZ\simeq_{19}H'U_i$. Обозначим $B_i'=[T_i,V]$, $B_i''=[T_i,A]+[V,U_i]$. Тогда
+\[
+ D_jP_0\simeq_2 P_0T_j-XB_j',\qquad
+ C_iP_0\simeq_{12}P_0U_i+GB_i'+XB_i'' .
+\]
+Читаем $D_j C_iP_0=C_i D_jP_0$ в строке $j\ne0,i$. Слева остаётся $B_i'$, справа ноль. После этого нулевая строка того же равенства даёт $[T_j,U_i]\simeq_{156}0$ для всех $j>0$. Перестановка диагоналей на $Z$ теперь даёт $C_iP_j\simeq_{228}P_jU_i$.
+\par
+На подпространстве коразмерности $(3+228)b$ или меньше из $U_i x=0$ следует $P_ix=C_iXx$ и $C_iP_ix=0$. У диагонали образ и ядро пересекаются только по нулю. Значит, $P_ix=0$ и $x=W_iP_ix=0$. Берём образ пересечения под $U_i$ и получаем лемму.
+\thm{Все $2p-1$ направлений}
+\wherelean{\src{PencilTable}{92}{Pencil.Frame.joint}\quad \src{PencilGrowth}{74}{Pencil.budget}}
+В условиях §15 из $r<(n+1)^{2p-1}$ следует $m\le50000(2p)^4nb$.
+\sketch Сокращение даёт $A\simeq_{263}V^2$. Переставляя $E,C_i$ на $P_i$, затем на $H'$, получаем $[V,U_i]\simeq_{1712}0$ и $EP_0\simeq_{7203}P_0V$. В лемме 12.1 берём первую карту $P_0$, среднюю $(X,H')$ и следующие поправки.
+\[
+ \begin{array}{c|c|cc}
+ \text{диагональ}&\text{оператор}&X&H'\\ \hline
+ D_i&T_i&0&P_i\\ C_i&U_i&P_i&-P_0U_i\\ E&V&P_0&0
+ \end{array}
+\]
+Строки $W_j$ первой компоненты выделяют параметры $C_i,E$, затем вторая компонента выделяет параметры $D_i$. Ранг ошибки на направление не выше $50000(2p)b$. При $p\ge5$ по §10 годится $b=2\Delta$ для каждого сдвига, значит, лемма 11.2 доказана в этом случае.
+
+\chapterpage{four}{Четыре строки и двенадцать сдвигов}
+\thm{Большое общее ядро при $(4,2)$}
+\wherelean{\src{MinorBound}{54}{Pencil.common_bound}\quad \src{MinorBound}{78}{rank_full_four}}
+Для каждой нормировки §15 имеем $m-\dim N\le2\,401\,989\Delta$, где $N=\bigcap_{i=1}^3\ker F_i$. Значит, в теореме 16.2 можно взять $b=2\,401\,989\Delta$.
+\sketch Выберем строку $i>0$ и положим $V=(YM+XM)\cap\ker C_i$, $\rho=\dim V$. На носителе векторов из $V$ диагональ $D_i(z)$ не зависит от $z$. Сначала свяжем потери с размерностью этой части.
+\wherelean{\src{FullDecoder}{59}{Pencil.full_bound}\quad \src{MinorSupport}{106}{Pencil.initial_bound}}
+Учтём и строку с индексом ноль, положив $\widetilde U=\sum_{j>0}WD_j(\ker W)$. Парные соотношения §7 и лемма 14.1 дают $\dim\widetilde U\le3(m+\Delta)-\ell\le3\dim N+21\Delta$. Отображение $\ker W\to M^4/\widetilde U$, $v\mapsto WEv\bmod\widetilde U$, сюръективно в силу $WEX=\iota_0$ и $WED_jX+WD_jG=\iota_j$.
+\par
+Для $v=Yx+Xy$ потребуем $Ev-Yy\in XM$ ценой $\dim J=m+\Delta$. Тогда $WC_iv=0$ и $WEC_iv=WC_iEv\in\widetilde U$, ведь $WC_i(Yx+Xy)=WD_i(Gy-Fx)$. Значит, $C_iv$ лежит в ядре этого отображения. Сравнение размерностей даёт
+\[
+ m-\Delta-\rho\le3\dim N-2m+22\Delta,\qquad
+ 3(m-\dim N)\le\rho+23\Delta .
+\]
+\heading{Три суммы вместо двенадцати векторов}
+\wherelean{\src{MinorTrack}{82}{Pencil.track_bound}\quad \src{MinorChange}{101}{Pencil.lifted}}
+\wherelean{\src{MinorObservations}{62}{Pencil.obs_independent}\quad \src{DoubleRoots}{19}{double_roots}}
+Для каждого допустимого $z$ в $V$ выделяется $V_z$ с $3\dim V_z\ge\rho-1\,801\,486\Delta$. На нём при $0\le j<24$ выполнено
+\[
+ O_j(z,v)=(X-zY)W_iD_i^{j+1}L_zv=(j+1)D_i(z)^j O_0(z,v).
+\]
+Здесь $C_i O_0(z,v)=0$ влечёт $v=0$. Укажем, как получается оценка размерности (подробности в §§7.2–7.3 файла \code{ExplicitBounds.md}). На $N$ из $Y$ вычитаем отображение со значениями в $XM$ и получаем $Y'$ с $D_iY'=Y'T+P$, $W_iP=I$ на $N$. Условия $D_iX|_N=X|_N T$, $D_iP=PT$ стоят $12510\Delta$. За 24 шага на двух входах теряем $600480\Delta$. Из $3(m-\dim N)\le\rho+23\Delta$ при сдвиге получаем $3\cdot600480+2\cdot23=1\,801\,486$. Здесь $L_zV$ — ядро сдвинутого минора на пространстве входов, поскольку $Y_z x+X_z y=L_z(Y(x-zy)+Xy)$. Условия на итерации задают внутри $L_z V$ подпространство $L_z V_z$.
+\par Возьмём 12 различных $z$ и векторы $v_z\in V_z$. Если суммы $\sum v_z,\sum z v_z,\sum z^2 v_z$ нулевые, то $\sum O_j(z,v_z)=0$, поскольку первое выражение квадратично по $z$.
+\par
+На каждой координате с $C_i\ne0$ значения $t_z=D_i(z)$ различны. Пусть $a_z$ — соответствующая координата $O_0(z,v_z)$. Из $\sum_z(j+1)t_z^j a_z=0$ при $0\le j<24$ следует $a_z=0$. Действительно, двойное применение сдвига по $j$ минус $t_z$ убирает один член вида $(a+jb)t_z^j$. Повторяя это для всех остальных членов, восстанавливаем первый коэффициент даже в характеристике два и при $t_z=0$.
+\par
+Итак, $C_iO_0(z,v_z)=0$ и все $v_z=0$. Вложение $\bigoplus V_z\hookrightarrow V^3$ даёт $12(\rho-1\,801\,486\Delta)\le9\rho$, откуда $\rho\le7\,205\,944\Delta$. Это завершает доказательство.
+\chapterpage{finish}{Что означает точность показателя}
+Соберём доказательство леммы 11.2. При $r<(n+1)^{pq-1}$ верхние оценки на множитель при $n\Delta$ таковы.
+\[
+ \begin{array}{c|c|c}
+ \text{размеры}&\text{множитель}& \text{основание}\\ \hline
+ p\ge q\ge3 &65(pq)^6 & \S\,14\\
+ q=2,\ p\ge5 &100000(2p)^4 &\S\,16\\
+ (4,2)&120099450000\cdot8^4 &\S\,17
+ \end{array}
+\]
+Все три числа не превосходят $2\cdot10^9(pq)^6$. Тем самым доказана и теорема 11.1. При фиксированных размерах константы можно сохранить отдельно.
+\wherelean{\src{Power}{30}{rank_remainder_lower}\quad \src{SharpPower}{23}{rank_two_sharp}}
+\thm{Лучший равномерный показатель}
+\wherelean{\src{BestExponent}{24}{rank_uniform_sharp}\quad \src{BestExponent}{61}{uniform_exponent_iff}}
+При $p,q\ge2$, $p+q\ge6$ для любого $K$ и $m\ge1$
+\[
+ \Delta\ge \frac{m^{6/7}}{10^{15}}.
+\]
+Это наибольшая степень, при которой возможна оценка снизу с одной положительной константой для всех таких полей и размеров даже при достаточно больших $m$.
+\argue При $(4,2)$ применим последнюю строку таблицы и §11. Удаление строк переносит оценку на все пары, кроме $(3,3)$ с точностью до перестановки. Там имеем более сильную оценку $m^{7/8}/(144\cdot9^6)$. С другой стороны, над $\mathbb Q$ теорема 11.1 даёт $R_{\mathbb Q}(4,2,m)-6m\le14m^{6/7}$. Никакая большая степень с положительной константой с этим не совместима.
+\cor{Меняющееся поле}
+\wherelean{\src{ChangingFields}{59}{log_excess_finite}\quad \src{ChangingFields}{35}{log_excess_uniform}}
+Пусть $p,q$ фиксированы в том же диапазоне, поля $K_m$ конечны и $\log |K_m|/\log m\to a$. Тогда
+\[
+ \lim_{m\to\infty}
+ \frac{\log\big(R_{K_m}(p,q,m)-(p+q)m\big)}{\log m}
+ =\max\!\left(1-\frac1{pq-1},1-a\right).
+\]
+\argue В §11 заменим сумму двух положительных величин их максимумом с потерей не более двойки. После логарифмирования и деления на $\log m$ все постоянные множители исчезают. Характеристика может меняться вместе с шириной.
+\par
+\say{Пример.} При $(4,2)$ две добавки сравнимы, когда $|K_m|$ имеет порядок $m^{1/7}$. Для поля фиксированного размера преобладает линейная добавка. Над бесконечным полем остаётся степень $6/7$.
+
+\chapterpage{refs}{Границы результата и источники}
+\heading{Вопросы для продолжения}
+\say{Что происходит при $(3,2)$?} В репозитории \citeref{6} теорема \code{MatMulRank.limit_bounds} даёт
+\[
+ \frac{165}{34}\le\lambda_K(3,2)\le\frac{79}{16},\qquad
+ |K|>2\ \Longrightarrow\ \lambda_K(3,2)\le\frac{54}{11}.
+\]
+При $\ch K\ne2$ там же получена нижняя оценка $1626/335$. Это внешние результаты. Данный проект их не импортирует. Раздел 8 оставляет возможность разных пределов у бесконечных полей разных характеристик.
+\par
+\say{Какая ширина достаточна?} В §5 мы выбрали размеры, исходя из порядка поля. Для фиксированных $p,q\ge2$ при $p+q\ge6$ можно сравнить конечное поле порядка $Q$ сразу со всеми бесконечными и достаточно большими конечными полями. Из §§10–11 при $m\ge(54Qq(pq-1))^{pq-1}$ и $|L|\ge54Qq(pq-1)$ получаем
+\[
+ R_K(p,q,m)-R_L(p,q,m)\ge m/(27Q).
+\]
+\wherelean{\src{FixedGap}{68}{rank_fixed_gap}\quad \src{FixedGap}{80}{fixed_pair_uniform}}
+Для произвольного формата монотонность по размеру поля отсюда не следует. Остаются также вопросы о точном значении $\lam$ над конечными полями и о пределе $\Delta/m^\gamma$ над бесконечными.
+\heading{Работы и репозитории}
+{\small
+\bitem{1}{V. Strassen. \href{https://doi.org/10.1007/BF02165411}{Gaussian elimination is not optimal}. \emph{Numerische Mathematik} 13 (1969), 354–356.}
+\bitem{2}{G. Petridis. \href{https://arxiv.org/abs/1101.3507}{New proofs of Plünnecke-type estimates for product sets in groups}. \code{arXiv:1101.3507}.}
+\bitem{3}{Y. Shitov. \href{https://doi.org/10.13140/RG.2.2.29432.61441}{Determining the tensor rank of $(2,2,m)$ matrix multiplication with GPT-5.6 Sol}. 2026.}
+\bitem{4}{J. Yang. \href{https://arxiv.org/abs/2609.14393}{New lower bounds on tensor rank of $(n,2,m)$ matrix multiplication with GPT-6}. \code{arXiv:2609.14393}.}
+\bitem{5}{A. Tsyganov, U. Parkina, S. Samsonov, M. Rakhuba. \href{https://arxiv.org/abs/2609.22054}{A lower bound for $\langle3,2,m\rangle$ matrix multiplication}. \code{arXiv:2609.22054}.}
+\bitem{6}{J. Jeserigk. \href{https://github.com/Justus42/matmul-rank-n2m/blob/3ec4ac620603c2f5143c1fea20c5d726b20598fb/lean/MatMulRank/SolutionPappus.lean}{\code{Justus42/matmul-rank-n2m}, \code{SolutionPappus.lean}}, ревизия \code{3ec4ac6}. \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000056\&version=1}{\texttt{PALOMAR-2026-12-16-000056}}.}
+\bitem{7}{Смежные формализации для квадратного случая $(3,3,3)$, \href{https://github.com/AIV5/mmrank21}{\code{AIV5/mmrank21}} и \href{https://github.com/AIV5/mmrank22}{\code{AIV5/mmrank22}}.}
+}
+\thinrule
+{\small\sffamily\color{muted}Для проверки проекта выполните \code{sh cache.sh}, затем \code{sh check.sh} в корне репозитория. Список аксиом и проверяемые формулировки см. в \code{Audit.lean}. Указатель файлов находится в \code{PROOFS.md}. В этой редакции использованы Lean 4.35.0-rc2 и \href{https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55}{mathlib \code{0653561}}.\par}
+\chapterpage{prior}{Сравнение с другими работами}
+\lede{Во всех сравнениях $R_K$ означает точный ранг умножения двух произвольных матриц. Сравнение относится к указанным версиям источников.}
+\heading{Линейный член}
+Для $(2,2)$ точную формулу дал Шитов \citeref{3}. При $m\ge p\ge4$ Янг \citeref{4} доказал $R_K(p,2,m)\ge(p+2)m+p-3$. Для $(3,3)$ Стэплтон \citeref{8} сообщил оценку $6m+1$. Таким образом, уже были известны оценки с тем же линейным членом, что и в §7. Для $(4,2)$ в \citeref{9} построены приближённые алгоритмы. В §2 интерполяция даёт точное тождество при каждой ширине и верхнюю оценку на остаток.
+\heading{Что даёт размер поля}
+Нижние оценки над конечными полями изучал Назаров \citeref{10}. Особенно близки к §10 открытые черновики проекта \citeref{11}, \citeref{12}. В таблице приведены нижние границы для $R_K(p,q,m)/m-p-q$ при $Q=|K|$. Для первых двух строк сравниваем при $m\ge p$. Оценки §10 верны при всех $m\ge1$.
+\[
+ \begin{array}{c|c|c}
+ (p,q)&\text{Черновики [11, 12]}&\text{§10}\\ \hline
+ (4,2)& 2/(18(Q^2+Q)-5)&2/(27Q-8)\\
+ (p,2),\ p\ge5 & (p-3)/((p-1)(Q^2+Q))&(p-3)/((p-1)Q)\\
+ (3,3),\ Q=2 &3/349&3/25
+ \end{array}
+\]
+Для $(4,2)$ над $\F_2$ формула (E) из \citeref{11} даёт $2/103$. В \href{https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/LOG.md\#L7422}{журнале проекта} записано также предложение $4/161$ без проверки. Здесь получаем $1/23$.
+\par
+В первых двух строках порядок поправки по $Q$ меняется с $Q^{-2}$ на $Q^{-1}$. Последний порядок совпадает с верхней оценкой для предела. Внешние черновики в доказательствах проекта не используются.
+\heading{Как сравнить сами ранги}
+Для строгого разделения нужна верхняя граница над одним полем ниже нижней границы над другим. Такой пример дают §§2–3. В §5 один и тот же формат работает сразу для всех конкурирующих полей. В §11 при фиксированных размерах $p,q$ получен точный порядок остатка с константами, общими для всех полей.
+\heading{Дополнительные источники}
+{\small
+\bitem{8}{M. Drake Stapleton. \href{https://doi.org/10.5281/zenodo.24732045}{Universal arbitrary-field matrix multiplication tensor rank lower bounds}. Zenodo, 2026.}
+\bitem{9}{А. А. Назаров, А. В. Смирнов. \href{https://vestnikcmc.ru/articles/article/20944/}{О приближённой билинейной сложности умножения матриц размеров $2\times n$ и $n\times4$}. Вестник МГУ, сер. 15, 2023, № 2.}
+\bitem{10}{А. А. Назаров. \href{https://vestnikcmc.ru/articles/article/20967/}{О нижней оценке билинейной сложности умножения матриц над конечным полем}. Вестник МГУ, сер. 15, 2023, № 4.}
+\bitem{11}{J. Jeserigk, \code{Justus42/matmul-rank-n2m}, версия \code{b8176e0}. \href{https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/n2n/chatgpt-produktvariante.md}{Оценка для $(p,2)$}, формула (E). См. также \href{https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/LANDKARTE.md}{обзор, §8}.}
+\bitem{12}{Там же. \href{https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/chatgpt-dimension-drei-gesamtbericht.md}{Случай $(3,3)$}, Satz F. См. также \href{https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/format-npm/chatgpt-stapleton-plus-eins.md}{общие размеры}, §9.}
+\bitem{13}{C. Lecouvey. \href{https://arxiv.org/abs/1109.0134}{Plünnecke and Kneser type theorems for dimension estimates}. \code{arXiv:1109.0134}.}
+}
+
+\end{document}
