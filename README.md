@@ -74,14 +74,9 @@ $$
 
 For every infinite field the [proved values](MMField/Baseline.lean) are
 
-$$
-\lambda_K(p,q)=
-\begin{cases}
-p & q=1,\\
-7/2 & p=q=2,\\
-p+q & q\ge2,\ p+q\ge6.
-\end{cases}
-$$
+<p align="center">
+  <img src="notes/readme/infinite-fields.svg" alt="Over an infinite field, λ_K(p,q) = p for q = 1, 7/2 for p = q = 2, and p + q for q ≥ 2 and p + q ≥ 6.">
+</p>
 
 For **every pair**, including $(3,2)$, infinite fields of the same
 characteristic have [equal limits](MMField/Descent.lean). If both are
@@ -96,13 +91,13 @@ holds over every field at every positive width.
 $$
 \frac{m^{1-1/(pq-1)}+m/|K|}{(40pq)^6}
 \le R_K(p,q,m)-(p+q)m
-\le q(pq-1)\left(m^{1-1/(pq-1)}+\frac{m}{|K|}\right).
+\le q(pq-1)(m^{1-1/(pq-1)}+m/|K|).
 $$
 
 In particular, for fixed $p,q$ over any infinite field,
 
 $$
-R_K(p,q,m)=(p+q)m+\Theta\!\left(m^{1-1/(pq-1)}\right).
+R_K(p,q,m)=(p+q)m+\Theta(m^{1-1/(pq-1)}).
 $$
 
 The exponents for $(4,2)$, $(3,3)$ and $(5,2)$ are $6/7$, $7/8$ and
@@ -134,16 +129,15 @@ give the following exact values over every field.
 
 $$
 R_K(p,1,m)=pm,\qquad
-R_K(2,2,m)=\left\lceil\frac{7m}{2}\right\rceil.
+R_K(2,2,m)=\lceil 7m/2\rceil.
 $$
 
 For $q\ge2$ and $p+q\ge6$ we also have a bound **uniform in both
 the field and the dimensions**.
 
-$$
-R_K(p,q,m)-(p+q)m\ge
-\max\!\left(1,\frac{m^{2/3}}{2\,000\,000},\frac{m^{6/7}}{10^{15}}\right).
-$$
+<p align="center">
+  <img src="notes/readme/uniform-bound.svg" alt="R_K(p,q,m) − (p+q)m ≥ max(1, m^(2/3) / 2 000 000, m^(6/7) / 10^15).">
+</p>
 
 The exponent $6/7$ [is optimal](MMField/BestExponent.lean) even if the
 bound is only required for sufficiently large widths. Indeed, over any
@@ -154,14 +148,9 @@ infimum defining $\lambda_K(p,q)$ over an infinite field is
 For finite fields the [small formats](MMField/FiniteRemainder.lean)
 and the [single-direction estimate](MMField/LongSide.lean) give
 
-$$
-R_K(p,q,m)-(p+q)m\ge
-\begin{cases}
-\frac{2m}{27|K|-8} & p=4,\ q=2,\\
-\frac{3m}{16|K|-7} & 3\le q\le p\le4,\\
-\frac{p-3}{p-1}\frac{m}{|K|} & p\ge5,\ q\ge2.
-\end{cases}
-$$
+<p align="center">
+  <img src="notes/readme/finite-fields.svg" alt="R_K(p,q,m) − (p+q)m is at least 2m/(27|K|−8) for p = 4 and q = 2, 3m/(16|K|−7) for 3 ≤ q ≤ p ≤ 4, and (p−3)m/((p−1)|K|) for p ≥ 5 and q ≥ 2.">
+</p>
 
 For example, $|K|=2$ gives $R_K(5,2,m)\ge29m/4$.
 
@@ -181,8 +170,8 @@ For $m\ge3$, the [external Lean results of Jeserigk](https://github.com/Justus42
 give the following bounds. This project does not import that development.
 
 $$
-\left\lceil\frac{165m}{34}\right\rceil
-\le R_K(3,2,m)\le 5m-\left\lfloor\frac{m}{16}\right\rfloor.
+\lceil 165m/34\rceil
+\le R_K(3,2,m)\le 5m-\lfloor m/16\rfloor.
 $$
 
 ## Related work

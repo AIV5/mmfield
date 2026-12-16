@@ -1,0 +1,31 @@
+% Display equations used in README.md and README.ru.md.
+% Typeset with XeLaTeX. Each page is a separate, tightly cropped formula.
+\documentclass[12pt,multi=expression,border=2pt]{standalone}
+\usepackage{amsmath,unicode-math}
+\setmathfont{Latin Modern Math}
+\newenvironment{expression}{\(\displaystyle}{\)}
+\begin{document}
+% infinite-fields.svg
+\begin{expression}
+  \lambda_K(p,q)=
+  \begin{cases}
+    p   & q=1,\\
+    7/2 & p=q=2,\\
+    p+q & q\ge 2,\ p+q\ge 6.
+  \end{cases}
+\end{expression}
+% uniform-bound.svg
+\begin{expression}
+  R_K(p,q,m)-(p+q)m\ge
+  \max\left(1,\frac{m^{2/3}}{2\,000\,000},\frac{m^{6/7}}{10^{15}}\right).
+\end{expression}
+% finite-fields.svg
+\begin{expression}
+  R_K(p,q,m)-(p+q)m\ge
+  \begin{cases}
+    \dfrac{2m}{27|K|-8} & p=4,\ q=2,\\[6pt]
+    \dfrac{3m}{16|K|-7} & 3\le q\le p\le4,\\[6pt]
+    \dfrac{p-3}{p-1}\,\dfrac{m}{|K|} & p\ge5,\ q\ge2.
+  \end{cases}
+\end{expression}
+\end{document}

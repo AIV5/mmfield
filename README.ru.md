@@ -79,14 +79,9 @@ $$
 
 Для каждого бесконечного поля [доказано](MMField/Baseline.lean)
 
-$$
-\lambda_K(p,q)=
-\begin{cases}
-p & q=1,\\
-7/2 & p=q=2,\\
-p+q & q\ge2,\ p+q\ge6.
-\end{cases}
-$$
+<p align="center">
+  <img src="notes/readme/infinite-fields.svg" alt="Над бесконечным полем λ_K(p,q) равна p при q = 1, равна 7/2 при p = q = 2 и равна p + q при q ≥ 2 и p + q ≥ 6.">
+</p>
 
 Для **всех пар**, включая $(3,2)$, над бесконечными полями одной
 характеристики [пределы совпадают](MMField/Descent.lean).
@@ -102,13 +97,13 @@ $$
 $$
 \frac{m^{1-1/(pq-1)}+m/|K|}{(40pq)^6}
 \le R_K(p,q,m)-(p+q)m
-\le q(pq-1)\left(m^{1-1/(pq-1)}+\frac{m}{|K|}\right).
+\le q(pq-1)(m^{1-1/(pq-1)}+m/|K|).
 $$
 
 В частности, для фиксированных $p,q$ над любым бесконечным полем
 
 $$
-R_K(p,q,m)=(p+q)m+\Theta\!\left(m^{1-1/(pq-1)}\right).
+R_K(p,q,m)=(p+q)m+\Theta(m^{1-1/(pq-1)}).
 $$
 
 Показатели для $(4,2)$, $(3,3)$ и $(5,2)$ равны соответственно $6/7$,
@@ -142,15 +137,14 @@ $$
 
 $$
 R_K(p,1,m)=pm,\qquad
-R_K(2,2,m)=\left\lceil\frac{7m}{2}\right\rceil.
+R_K(2,2,m)=\lceil 7m/2\rceil.
 $$
 
 При $q\ge2$ и $p+q\ge6$ есть также оценка, **равномерная по полям и размерам**.
 
-$$
-R_K(p,q,m)-(p+q)m\ge
-\max\!\left(1,\frac{m^{2/3}}{2\,000\,000},\frac{m^{6/7}}{10^{15}}\right).
-$$
+<p align="center">
+  <img src="notes/readme/uniform-bound.svg" alt="R_K(p,q,m) − (p+q)m ≥ max(1, m^(2/3) / 2 000 000, m^(6/7) / 10^15).">
+</p>
 
 Показатель $6/7$ [оптимален](MMField/BestExponent.lean), даже если
 требовать оценку лишь при достаточно больших ширинах. Действительно,
@@ -161,14 +155,9 @@ $$
 Для конечных полей из оценок для [малых форматов](MMField/FiniteRemainder.lean)
 и [одного направления](MMField/LongSide.lean) следует
 
-$$
-R_K(p,q,m)-(p+q)m\ge
-\begin{cases}
-\frac{2m}{27|K|-8} & p=4,\ q=2,\\
-\frac{3m}{16|K|-7} & 3\le q\le p\le4,\\
-\frac{p-3}{p-1}\frac{m}{|K|} & p\ge5,\ q\ge2.
-\end{cases}
-$$
+<p align="center">
+  <img src="notes/readme/finite-fields.svg" alt="Величина R_K(p,q,m) − (p+q)m не меньше 2m/(27|K|−8) при p = 4 и q = 2, 3m/(16|K|−7) при 3 ≤ q ≤ p ≤ 4 и (p−3)m/((p−1)|K|) при p ≥ 5 и q ≥ 2.">
+</p>
 
 Например, при $|K|=2$ получаем $R_K(5,2,m)\ge29m/4$.
 
@@ -188,8 +177,8 @@ $|L|\ge54|K|q(pq-1)$. В [подробных пояснениях](ExplicitBound
 следуют оценки ниже. Наш проект не импортирует эту формализацию.
 
 $$
-\left\lceil\frac{165m}{34}\right\rceil
-\le R_K(3,2,m)\le 5m-\left\lfloor\frac{m}{16}\right\rfloor.
+\lceil 165m/34\rceil
+\le R_K(3,2,m)\le 5m-\lfloor m/16\rfloor.
 $$
 
 ## Сравнение с другими работами
