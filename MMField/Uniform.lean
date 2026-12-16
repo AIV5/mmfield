@@ -1,8 +1,12 @@
-import MMField.TwoLayers
-import MMField.LayerGrowth
-import MMField.Upper
-import Mathlib.Algebra.Field.TransferInstance
-import GapArithmetic
+module
+
+public import MMField.TwoLayers
+public import MMField.LayerGrowth
+public import MMField.Upper
+public import Mathlib.Algebra.Field.TransferInstance
+public import GapArithmetic
+
+@[expose] public section
 
 /-! A uniform two-column bound. Choose a width no larger than 8^p
 and then use direct multiplication on the last incomplete block. -/

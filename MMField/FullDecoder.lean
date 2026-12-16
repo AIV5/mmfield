@@ -1,4 +1,8 @@
-import MMField.PencilGrowth
+module
+
+public import MMField.PencilGrowth
+
+@[expose] public section
 
 /-! Dimension of the span of W Dᵢ on the decoder kernel, keeping
 the zeroth output row. Every two-slot relation still vanishes. -/

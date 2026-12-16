@@ -1,4 +1,8 @@
-import MMField.Four
+module
+
+public import MMField.Four
+
+@[expose] public section
 
 /-! Correct the second input by one common linear map determined by
 the pair relations. Its component in the common kernel remains free,

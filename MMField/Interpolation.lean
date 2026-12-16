@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
+module
+
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+
+@[expose] public section
 
 /-! Extracting exactly dim V sample points from a separating family.
 No enumeration of the base field is required. -/

@@ -1,4 +1,8 @@
-import MMField.SquarePositive
+module
+
+public import MMField.SquarePositive
+
+@[expose] public section
 
 /-! The two errors along the first column form a relation. On the
 image of the pair map, symmetry forces its parameter into the square

@@ -1,5 +1,9 @@
-import MMField.Layers
-import MMField.Slope
+module
+
+public import MMField.Layers
+public import MMField.Slope
+
+@[expose] public section
 
 /-! Block estimates valid at every width and upper bounds on the limit. -/
 noncomputable section

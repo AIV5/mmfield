@@ -1,4 +1,8 @@
-import MMField.JetExpansion
+module
+
+public import MMField.JetExpansion
+
+@[expose] public section
 
 /-! A quantitative first-order growth estimate. The use of a common
 error space gives the factor h+2 at degree t. All estimates up to and

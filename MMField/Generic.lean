@@ -1,6 +1,10 @@
-import MMField.Coefficients
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import MMField.Coefficients
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.Algebra.MvPolynomial.Funext
+
+@[expose] public section
 
 /-! Generic changes of coordinates in the two short dimensions. Applying
 both adjugates leaves a single nonzero polynomial factor on the output. -/

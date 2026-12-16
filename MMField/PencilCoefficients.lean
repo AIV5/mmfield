@@ -1,4 +1,8 @@
-import MMField.PencilPeel
+module
+
+public import MMField.PencilPeel
+
+@[expose] public section
 
 /-! Four consecutive comparisons recover the mixed actions and the
 quadratic relation required in the last direction. -/

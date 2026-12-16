@@ -1,5 +1,9 @@
-import MMField.SquareFull
-import MMField.PowerBudget
+module
+
+public import MMField.SquareFull
+public import MMField.PowerBudget
+
+@[expose] public section
 
 /-! Apply the jet estimate on the smaller parameter space and
 absorb the loss from passing to this space in the general constant. -/

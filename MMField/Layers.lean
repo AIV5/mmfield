@@ -1,6 +1,10 @@
-import MMField.Leibniz
-import PartialBlock
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import MMField.Leibniz
+public import PartialBlock
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Ordinary homogeneous layers, including partial blocks.
 An exponent vector in the combinatorial proof is converted to the finitely

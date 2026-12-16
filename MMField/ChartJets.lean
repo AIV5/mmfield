@@ -1,5 +1,9 @@
-import MMField.AllSlots
-import MMField.JetGrowth
+module
+
+public import MMField.AllSlots
+public import MMField.JetGrowth
+
+@[expose] public section
 
 /-! The jet representation built from a chart. The ordered pair (0,0)
 is omitted. All remaining directions are recovered by applying W to

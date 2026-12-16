@@ -1,5 +1,9 @@
-import MMField.PowerLimit
-import MMField.SquareBudget
+module
+
+public import MMField.PowerLimit
+public import MMField.SquareBudget
+
+@[expose] public section
 
 /-! The second order term when both fixed dimensions are at least
 three. All field dependence is explicit, including in the constants. -/

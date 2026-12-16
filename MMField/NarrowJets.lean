@@ -1,4 +1,8 @@
-import MMField.NarrowFill
+module
+
+public import MMField.NarrowFill
+
+@[expose] public section
 
 /-! The pivot condition determines the entire error on Y.
 Removing the pivot coordinates of a diagonal multiple of X produces

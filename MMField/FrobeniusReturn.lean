@@ -1,5 +1,9 @@
-import MMField.Orbit
-import MMField.Frobenius
+module
+
+public import MMField.Orbit
+public import MMField.Frobenius
+
+@[expose] public section
 
 /-! A direct Frobenius identity replaces specialization at a parameter.
 If a Q-th power brings a vector back into the image of X, its input

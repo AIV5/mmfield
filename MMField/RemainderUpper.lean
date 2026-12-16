@@ -1,5 +1,9 @@
-import MMField.Upper
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import MMField.Upper
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-! Explicit upper bound for the remainder. The estimate is valid at
 every positive width and uses no unspecified asymptotic constants. -/

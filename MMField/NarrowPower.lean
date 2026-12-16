@@ -1,5 +1,9 @@
-import MMField.NarrowJets
-import MMField.PowerLimit
+module
+
+public import MMField.NarrowJets
+public import MMField.PowerLimit
+
+@[expose] public section
 
 /-! A partial power correction for two inner coordinates. This proof
 uses the p-1 positive output rows as directions. -/

@@ -1,4 +1,8 @@
-import MMField.Basic
+module
+
+public import MMField.Basic
+
+@[expose] public section
 
 /-! Block decomposition and restriction in the width coordinate. -/
 

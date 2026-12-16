@@ -1,6 +1,10 @@
-import MMField.Diagonal
-import MMField.Blocks
-import Mathlib.Analysis.Subadditive
+module
+
+public import MMField.Diagonal
+public import MMField.Blocks
+public import Mathlib.Analysis.Subadditive
+
+@[expose] public section
 
 /-! The limiting rank per column. The infimum excludes zero, even though
 the rank and the subadditive sequence are defined at zero. -/

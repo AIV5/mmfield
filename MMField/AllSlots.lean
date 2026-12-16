@@ -1,4 +1,8 @@
-import MMField.PositiveSlots
+module
+
+public import MMField.PositiveSlots
+
+@[expose] public section
 
 /-! Commuting the operators on the output lifts. A third output row
 detects the commutator on the parameter space. One further application

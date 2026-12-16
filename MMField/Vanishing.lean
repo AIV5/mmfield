@@ -1,6 +1,10 @@
-import MMField.Boxes
-import MMField.Leibniz
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+module
+
+public import MMField.Boxes
+public import MMField.Leibniz
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+
+@[expose] public section
 
 /-! A low-degree equation with at least one nonsingular zero.
 Using a box of monomials avoids factorials in the numerical estimate. -/

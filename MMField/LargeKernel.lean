@@ -1,5 +1,9 @@
-import MMField.DefectBounds
-import MMField.Codimension
+module
+
+public import MMField.DefectBounds
+public import MMField.Codimension
+
+@[expose] public section
 
 /-! Three output directions and at least two free inner coordinates.
 Only fourteen times the excess is lost on taking the common kernel. -/

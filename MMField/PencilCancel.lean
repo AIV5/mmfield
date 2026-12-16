@@ -1,4 +1,8 @@
-import MMField.PencilCommute
+module
+
+public import MMField.PencilCommute
+
+@[expose] public section
 
 /-! The mixed action on Pⱼ makes Uᵢ injective on a large subspace.
 This gives right cancellation on a large image, over arbitrary fields. -/

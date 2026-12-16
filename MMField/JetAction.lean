@@ -1,5 +1,9 @@
-import MMField.OperatorGrowth
-import MMField.RationalJet
+module
+
+public import MMField.OperatorGrowth
+public import MMField.RationalJet
+
+@[expose] public section
 
 /-! The three blocks are a value block, the first-order block and the
 family of correction blocks. The action is linear in the polynomial.

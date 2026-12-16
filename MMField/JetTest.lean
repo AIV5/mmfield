@@ -1,4 +1,8 @@
-import MMField.JetAction
+module
+
+public import MMField.JetAction
+
+@[expose] public section
 
 /-! A rank test on the pivot coordinates of a subspace. The error
 for the numerator, the denominator and all their derivatives lies in

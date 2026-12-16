@@ -1,6 +1,10 @@
-import MMField.MakeChart
-import MMField.FourPower
-import MMField.LongSide
+module
+
+public import MMField.MakeChart
+public import MMField.FourPower
+public import MMField.LongSide
+
+@[expose] public section
 
 /-! All four products of a normalized two-column input, with every row of the
 decoder retained. Coordinates are indexed from zero. -/

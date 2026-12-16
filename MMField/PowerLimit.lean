@@ -1,5 +1,9 @@
-import MMField.FixedGap
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import MMField.FixedGap
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-! Extracting the real exponent from an integer dimension bound.
 This part is independent of the construction of the jet representation. -/

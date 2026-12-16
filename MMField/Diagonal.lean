@@ -1,6 +1,10 @@
-import MMField.Coefficients
-import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import MMField.Coefficients
+public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! Encoding into coordinatewise products, with no basis assumptions about
 the linear forms of the algorithm. -/

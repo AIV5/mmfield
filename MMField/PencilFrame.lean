@@ -1,4 +1,8 @@
-import MMField.PencilCoefficients
+module
+
+public import MMField.PencilCoefficients
+
+@[expose] public section
 
 /-! Recover V, A and the two families of endomorphisms from the
 quadratic comparisons. Each bound here concerns one direction. -/

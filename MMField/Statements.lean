@@ -1,5 +1,9 @@
-import MMField.Recovery
-import MMField.RemainderUpper
+module
+
+public import MMField.Recovery
+public import MMField.RemainderUpper
+
+@[expose] public section
 
 /-! Reader-facing forms of the estimates. -/
 namespace MMField

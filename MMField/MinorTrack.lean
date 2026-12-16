@@ -1,4 +1,8 @@
-import MMField.MinorMotion
+module
+
+public import MMField.MinorMotion
+
+@[expose] public section
 
 /-! Twenty-four iterates on both input slots. The observations of
 the first twenty-four powers determine the vector on the stationary

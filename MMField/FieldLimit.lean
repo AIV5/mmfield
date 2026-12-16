@@ -1,5 +1,9 @@
-import MMField.Descent
-import Mathlib.FieldTheory.Finite.GaloisField
+module
+
+public import MMField.Descent
+public import Mathlib.FieldTheory.Finite.GaloisField
+
+@[expose] public section
 
 /-! A uniform error bound and convergence as the size of the finite
 field grows in a fixed characteristic, including the pair (3,2). -/

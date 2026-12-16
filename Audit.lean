@@ -1,4 +1,116 @@
-import MMField
+module
+
+-- Import private declarations too. Hidden helpers are part of the proof audit.
+import all GapArithmetic
+import all PartialBlock
+import all MMField.AllSlots
+import all MMField.Baseline
+import all MMField.Basic
+import all MMField.BestExponent
+import all MMField.BlockEstimates
+import all MMField.BlockPower
+import all MMField.Blocks
+import all MMField.Boxes
+import all MMField.ChangingFields
+import all MMField.Chart
+import all MMField.ChartJets
+import all MMField.Classification
+import all MMField.Codimension
+import all MMField.Coefficients
+import all MMField.Comparison
+import all MMField.Core
+import all MMField.Defect
+import all MMField.DefectBounds
+import all MMField.Deletion
+import all MMField.Descent
+import all MMField.DescentBlock
+import all MMField.Detector
+import all MMField.Diagonal
+import all MMField.Directions
+import all MMField.DoubleRoots
+import all MMField.Example
+import all MMField.Expansion
+import all MMField.FieldLimit
+import all MMField.FiniteRemainder
+import all MMField.FixedGap
+import all MMField.Four
+import all MMField.FourCenter
+import all MMField.FourCorrection
+import all MMField.FourPower
+import all MMField.Frobenius
+import all MMField.FrobeniusReturn
+import all MMField.FullDecoder
+import all MMField.Generic
+import all MMField.Grid
+import all MMField.Growth
+import all MMField.Interpolation
+import all MMField.JetAction
+import all MMField.JetExpansion
+import all MMField.JetGrowth
+import all MMField.JetTest
+import all MMField.LargeKernel
+import all MMField.LayerGrowth
+import all MMField.Layers
+import all MMField.Leibniz
+import all MMField.LongSide
+import all MMField.MakeChart
+import all MMField.MinorBound
+import all MMField.MinorChange
+import all MMField.MinorMotion
+import all MMField.MinorObservations
+import all MMField.MinorSupport
+import all MMField.MinorTrack
+import all MMField.Narrow
+import all MMField.NarrowFill
+import all MMField.NarrowJets
+import all MMField.NarrowPower
+import all MMField.Normalize
+import all MMField.OperatorGrowth
+import all MMField.Orbit
+import all MMField.PairLift
+import all MMField.Pencil
+import all MMField.PencilCancel
+import all MMField.PencilCoefficients
+import all MMField.PencilCommute
+import all MMField.PencilFrame
+import all MMField.PencilGrowth
+import all MMField.PencilPeel
+import all MMField.PencilShift
+import all MMField.PencilTable
+import all MMField.PositiveSlots
+import all MMField.Power
+import all MMField.PowerBudget
+import all MMField.PowerLimit
+import all MMField.Quotient
+import all MMField.RankPencil
+import all MMField.RationalJet
+import all MMField.Recovery
+import all MMField.RemainderUpper
+import all MMField.Resampling
+import all MMField.Separation
+import all MMField.SharpPower
+import all MMField.SingleDirection
+import all MMField.Slope
+import all MMField.Specialization
+import all MMField.SpecializeRank
+import all MMField.SquareBudget
+import all MMField.SquareChart
+import all MMField.SquareFull
+import all MMField.SquarePair
+import all MMField.SquarePositive
+import all MMField.SquareStart
+import all MMField.Statements
+import all MMField.Strict
+import all MMField.ThreeRelations
+import all MMField.Truncated
+import all MMField.TwoLayers
+import all MMField.TwoRows
+import all MMField.Uniform
+import all MMField.UniformExcess
+import all MMField.Upper
+import all MMField.Vanishing
+import all MMField
+import all Solution
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 
@@ -435,12 +547,26 @@ run_cmd
     ``MMField.rank_sharp_lower, ``MMField.rank_sharp_bounds, ``MMField.rank_sharp_theta,
     ``MMField.rank_sharp_infinite, ``MMField.rank_uniform_sharp, ``MMField.rank_four_upper,
     ``MMField.four_forces_exponent, ``MMField.uniform_exponent_iff,
-    ``MMField.log_excess_uniform, ``MMField.log_excess_finite, ``MMField.log_excess_infinite]
+    ``MMField.log_excess_uniform, ``MMField.log_excess_finite, ``MMField.log_excess_infinite,
+    ``MMFieldClaims.attained,
+    ``MMFieldClaims.limit,
+    ``MMFieldClaims.same_characteristic_example,
+    ``MMFieldClaims.separates,
+    ``MMFieldClaims.signed_gap,
+    ``MMFieldClaims.recover_order,
+    ``MMFieldClaims.classification,
+    ``MMFieldClaims.same_characteristic,
+    ``MMFieldClaims.infinite_profile,
+    ``MMFieldClaims.infinite_slope,
+    ``MMFieldClaims.finite_slope,
+    ``MMFieldClaims.infinite_bounds,
+    ``MMFieldClaims.finite_bounds,
+    ``MMFieldClaims.uniform_exponent]
   let mut seen : NameSet := {}
   let mut num : Nat := 0
   for i in [:env.header.moduleNames.size] do
     let mn := env.header.moduleNames[i]!
-    unless mn == `GapArithmetic || mn == `PartialBlock || Name.isPrefixOf `MMField mn do continue
+    unless mn == `Solution || mn == `GapArithmetic || mn == `PartialBlock || Name.isPrefixOf `MMField mn do continue
     for name in env.header.moduleData[i]!.constNames do
       if env.getModuleIdxFor? name != some i then continue
       for ax in ← collectAxioms name do

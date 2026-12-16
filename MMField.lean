@@ -1,7 +1,9 @@
-import MMField.BlockEstimates
-import MMField.ChangingFields
-import MMField.FieldLimit
-import MMField.FixedGap
-import MMField.LongSide
-import MMField.UniformExcess
-import MMField.Strict
+module
+
+public import MMField.BlockEstimates
+public import MMField.ChangingFields
+public import MMField.FieldLimit
+public import MMField.FixedGap
+public import MMField.LongSide
+public import MMField.UniformExcess
+public import MMField.Strict

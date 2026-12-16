@@ -1,5 +1,9 @@
-import MMField.LargeKernel
-import MMField.Diagonal
+module
+
+public import MMField.LargeKernel
+public import MMField.Diagonal
+
+@[expose] public section
 
 /-! A coordinate system for a normalized matrix multiplication algorithm.
 For each output row a, applying the diagonal (a,b) and reading row a

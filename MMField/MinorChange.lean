@@ -1,4 +1,8 @@
-import MMField.MinorTrack
+module
+
+public import MMField.MinorTrack
+
+@[expose] public section
 
 /-! Compare the stationary spaces at different parameters inside
 one fixed copy of the input. -/

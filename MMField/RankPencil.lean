@@ -1,4 +1,8 @@
-import MMField.PencilShift
+module
+
+public import MMField.PencilShift
+
+@[expose] public section
 
 /-! Specialization of a pencil modulo the image of another pencil.
 The proof only uses minors at zero. -/

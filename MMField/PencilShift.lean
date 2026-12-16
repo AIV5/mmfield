@@ -1,4 +1,8 @@
-import MMField.Pencil
+module
+
+public import MMField.Pencil
+
+@[expose] public section
 
 /-! Changing the inner direction by a scalar. The new input and its
 diagonal translates depend quadratically on the scalar. -/

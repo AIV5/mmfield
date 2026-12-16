@@ -1,6 +1,10 @@
-import MMField.TwoRows
-import MMField.ChartJets
-import MMField.Orbit
+module
+
+public import MMField.TwoRows
+public import MMField.ChartJets
+public import MMField.Orbit
+
+@[expose] public section
 
 /-! The two positive rows in a full 3 by 3 chart. The smaller parameter
 space is the intersection of the two allowed row projections. -/

@@ -1,5 +1,9 @@
-import MMField.MinorChange
-import MMField.DoubleRoots
+module
+
+public import MMField.MinorChange
+public import MMField.DoubleRoots
+
+@[expose] public section
 
 /-! Each observed power depends on three moments of the original
 stationary input. At a moving coordinate the same observation is a

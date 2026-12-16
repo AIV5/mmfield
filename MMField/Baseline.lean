@@ -1,8 +1,12 @@
-import MMField.Quotient
-import MMField.Upper
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
+module
+
+public import MMField.Quotient
+public import MMField.Upper
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! The coefficient of the linear term for every nonexceptional pair.
 The lower bound holds already at each finite width, over every field. -/

@@ -1,5 +1,9 @@
-import MMField.SingleDirection
-import MMField.FiniteRemainder
+module
+
+public import MMField.SingleDirection
+public import MMField.FiniteRemainder
+
+@[expose] public section
 
 /-! Over a finite field, tracking just one direction gives a stronger
 linear term whenever one fixed dimension is at least five. -/

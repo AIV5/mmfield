@@ -1,7 +1,9 @@
 # Verifying the field separation theorems
 
-The entry point is [MMField.lean](MMField.lean). All theorem names below
-are in the namespace `MMField`. In Lean, `rank K p q m` is the minimum
+[MMField.lean](MMField.lean) imports the full library. The theorem tables
+use the namespace `MMField` unless otherwise indicated. The comparison
+uses `MMFieldClaims` in [Solution.lean](Solution.lean).
+In the library, `rank K p q m` is the minimum
 number of bilinear products and `slope K p q` is the limiting rank per
 column.
 
@@ -18,33 +20,56 @@ sh cache.sh
 sh check.sh
 ```
 
-The first command obtains compiled mathlib dependencies. The second runs
-the build with warnings treated as errors, checks the interfaces in
-[Audit.lean](Audit.lean), inspects transitive axiom dependencies of the
-project modules, and runs `lake env leanchecker --fresh -v MMField`.
-The last step replays the imported declarations in a fresh Lean kernel
-environment and can take several minutes.
+The first command fetches the compiled Mathlib dependencies used here.
+The second treats build warnings as errors, runs the [axiom audit](Audit.lean)
+and the [release checks](ReleaseCheck.lean), then runs
+`lake env leanchecker --fresh -v Solution`. The replay in a fresh Lean
+kernel environment can take several minutes.
 
-The audit permits `propext`, `Classical.choice` and `Quot.sound`.
-It checks each declaration belonging to an imported `MMField` module or
-either of the two standalone helper modules. The release includes the
-[verification log](verification.log). The checked tree was built from
-clean project sources with the pinned dependency checkouts and their
-compiled caches already available. The latest run covered 2,067 declarations
-and checked that all 198 specifically requested declarations were present.
-To verify the archive contents separately, run `sha256sum -c SHA256SUMS`
-in the extracted directory.
+The audit permits `propext`, `Classical.choice` and `Quot.sound`. It uses
+`import all` to include private declarations from the library, the two
+standalone helpers and `Solution`. The [clean project run](verification-clean.log)
+checked 2,089 project declarations, including all 212 required names.
+This run started without compiled project modules and reused the pinned
+dependency checkouts and their caches. To check the files in an extracted
+snapshot, run `sha256sum -c SHA256SUMS`.
+
+## Statement comparison for Palomar
+
+[Challenge.lean](Challenge.lean) imports only Mathlib and defines the rank
+and slope explicitly. [Solution.lean](Solution.lean) imports the proof
+library. Its two private lemmas `rank_eq` and `slope_eq` connect the
+definitions to the library. Both modules declare the same names in
+`MMFieldClaims`. They are built separately and should never be imported
+together. Only the statement file contains `sorry`, one per theorem.
+
+[comparator.json](comparator.json) selects 14 theorems and no definition
+holes. The [alignment table in the metadata](formalization.yaml) identifies
+the section of the notes, the precise Lean declaration and its scope for
+each claim. The wider library has additional results, listed below.
+
+On Linux, with bubblewrap available and permitted to create its sandbox,
+run from the project root after fetching the dependencies
+
+```sh
+lake build Challenge
+lake comparator --config comparator.json
+```
+
+The first command emits the 14 expected placeholder warnings. The default
+proof build omits `Challenge`. The local [comparison log](verification.log)
+records the exported modules, independent kernel runs, a negative control
+and the sandbox limitation. The [axiom lists](verification-extra.log)
+cover each compared theorem and the eight additional checks.
+These local checks do not constitute a Palomar decision.
 
 ## Release checks
 
-For the additional check, run the following command after the standard build.
+[ReleaseCheck.lean](ReleaseCheck.lean) is checked separately from the 2,089
+declarations above. To run it alone after the proof build, use
+`lake env lean -DwarningAsError=true ReleaseCheck.lean`.
 
-```sh
-lake env lean -DwarningAsError=true ReleaseCheck.lean
-```
-
-[ReleaseCheck.lean](ReleaseCheck.lean) is separate from the library and the
-2,067 declarations above. In namespace `MMFieldReview`, `brent_iff` and
+In namespace `MMFieldReview`, `brent_iff` and
 `R_eq` identify the minimum length of solutions of the six-index
 coefficient equations with the project rank. The next five theorems
 express convergence to the infimum, simultaneous separation using an
@@ -54,12 +79,6 @@ These are consequences of the main development. The example uses
 $m=\binom{59}{11}$ and needs only 49 elements in the larger field.
 The eighth theorem, `numerical_gap`, certifies a difference of at least
 142,776,848 products between the fields of order 2 and 64 at this width.
-
-The [clean run](verification-clean.log) started with no Lake build tree,
-cloned all pinned packages and used the mathlib binary cache. The
-[supplementary log](verification-extra.log) records the eight axiom
-lists and replay of the supplemental module. The main kernel replay
-uses `--fresh`, while the supplemental replay reuses imported dependencies.
 
 ## Main statements
 

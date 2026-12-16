@@ -1,4 +1,8 @@
-import MMField.Truncated
+module
+
+public import MMField.Truncated
+
+@[expose] public section
 
 /-! The two-layer interpolation algorithm over a finite field, with an
 explicit product count at each admissible layer. -/

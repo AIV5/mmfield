@@ -1,4 +1,8 @@
-import MMField.Chart
+module
+
+public import MMField.Chart
+
+@[expose] public section
 
 /-! Constructing the full diagonal table from the original algorithm.
 The estimates only use three of the positive output coordinates. -/

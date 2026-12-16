@@ -1,4 +1,8 @@
-import MMField.Detector
+module
+
+public import MMField.Detector
+
+@[expose] public section
 
 /-! Simultaneous detection on a finite spectrum. The rational functions
 are used only through the two identities B g = A and B fᵢ = ∂ᵢ A - g ∂ᵢ B. -/

@@ -1,4 +1,8 @@
-import MMField.RankPencil
+module
+
+public import MMField.RankPencil
+
+@[expose] public section
 
 /-! Independence of first-order observations at distinct scalars.
 Applying a shifted difference twice removes one point. This works

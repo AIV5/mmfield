@@ -1,4 +1,8 @@
-import MMField.Boxes
+module
+
+public import MMField.Boxes
+
+@[expose] public section
 
 /-! Interpolation over the base field and linear decoding. We count
 one K-product for each sampled coordinate, even when E is not K. -/

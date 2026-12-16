@@ -1,7 +1,11 @@
-import MMField.Interpolation
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import MMField.Interpolation
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.Algebra.MvPolynomial.Funext
+
+@[expose] public section
 
 /-! Specialization at zero for functions of a single parameter.
 Only the values outside a finite set are used. The rank test uses

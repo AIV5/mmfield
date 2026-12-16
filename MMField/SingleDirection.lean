@@ -1,5 +1,9 @@
-import MMField.DefectBounds
-import MMField.Codimension
+module
+
+public import MMField.DefectBounds
+public import MMField.Codimension
+
+@[expose] public section
 
 /-! A bound for each individual direction with at least four rows.
 Project the relations to two selected positions. Each remaining position

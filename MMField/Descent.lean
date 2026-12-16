@@ -1,8 +1,12 @@
-import MMField.DescentBlock
-import MMField.Specialization
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import MMField.DescentBlock
+public import MMField.Specialization
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 /-! Descent of the limiting rank per column. There is no assumption on
 the transcendence degree or on separability. The two fields may live in

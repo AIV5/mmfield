@@ -1,6 +1,10 @@
-import MMField.Growth
-import MMField.Diagonal
-import GapArithmetic
+module
+
+public import MMField.Growth
+public import MMField.Diagonal
+public import GapArithmetic
+
+@[expose] public section
 
 /-!
 A dimension criterion for the lower bound. If a family of diagonal

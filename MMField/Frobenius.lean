@@ -1,6 +1,10 @@
-import MMField.Expansion
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import MMField.Expansion
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 /-!
 The uniform lower bound over every finite field. We analyze the coefficients

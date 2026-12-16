@@ -1,6 +1,10 @@
-import MMField.Diagonal
-import MMField.Blocks
-import MMField.Interpolation
+module
+
+public import MMField.Diagonal
+public import MMField.Blocks
+public import MMField.Interpolation
+
+@[expose] public section
 
 /-! Eliminating a block of rows of the second input saves at least one
 product per entry. This yields monotonicity of the excess above (p+q)m. -/

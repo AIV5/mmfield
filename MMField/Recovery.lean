@@ -1,5 +1,9 @@
-import MMField.Classification
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import MMField.Classification
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-! Recover the field order from the slopes, or just from the ranks
 at widths m = 16^p. Nat.card is zero for infinite fields. -/

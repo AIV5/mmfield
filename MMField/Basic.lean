@@ -1,4 +1,8 @@
-import Mathlib.LinearAlgebra.Matrix.Bilinear
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Bilinear
+
+@[expose] public section
 
 /-!
 Basic interface for exact bilinear complexity. All three dimensions and the

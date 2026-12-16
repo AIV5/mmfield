@@ -1,6 +1,10 @@
-import MMField.FrobeniusReturn
-import MMField.Deletion
-import MMField.Baseline
+module
+
+public import MMField.FrobeniusReturn
+public import MMField.Deletion
+public import MMField.Baseline
+
+@[expose] public section
 
 /-! A strictly positive linear correction over every finite field. The
 order of the field enters through the return of a Frobenius power. -/

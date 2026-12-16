@@ -1,5 +1,9 @@
-import MMField.Example
-import MMField.Upper
+module
+
+public import MMField.Example
+public import MMField.Upper
+
+@[expose] public section
 
 /-!
 Comparison theorems using the ordinary interpolation algorithm.

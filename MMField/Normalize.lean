@@ -1,6 +1,10 @@
-import MMField.Diagonal
-import MMField.Core
-import Mathlib.Algebra.Module.Submodule.Union
+module
+
+public import MMField.Diagonal
+public import MMField.Core
+public import Mathlib.Algebra.Module.Submodule.Union
+
+@[expose] public section
 
 /-!
 Generic normalization, allowing zero terms in a bilinear algorithm.

@@ -1,5 +1,9 @@
-import MMField.Layers
-import Mathlib.FieldTheory.Finite.Polynomial
+module
+
+public import MMField.Layers
+public import Mathlib.FieldTheory.Finite.Polynomial
+
+@[expose] public section
 
 /-!
 Two-degree interpolation over finite fields. Evaluation identifies a pure

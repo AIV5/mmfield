@@ -1,5 +1,9 @@
-import MMField.Directions
-import MMField.FiniteRemainder
+module
+
+public import MMField.Directions
+public import MMField.FiniteRemainder
+
+@[expose] public section
 
 /-! No positive width attains the nonexceptional limit p+q, over any
 field. Two directions and polynomial interpolation suffice. -/

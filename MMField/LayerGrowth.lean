@@ -1,6 +1,10 @@
-import MMField.Truncated
-import Mathlib.Analysis.Subadditive
-import Mathlib.Tactic.Linarith
+module
+
+public import MMField.Truncated
+public import Mathlib.Analysis.Subadditive
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! A choice of the degree by the first small successive ratio.
 All preceding layers then decrease geometrically in the reverse direction,

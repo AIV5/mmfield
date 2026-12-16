@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-!
 Arithmetic for separating field sizes by rectangular matrix multiplication rank.

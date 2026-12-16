@@ -1,4 +1,8 @@
-import MMField.PencilFrame
+module
+
+public import MMField.PencilFrame
+
+@[expose] public section
 
 /-! Read the equality Dⱼ Cᵢ Q = Cᵢ Dⱼ Q twice. Row j distinct
 from i kills the commutator with V. Row zero then controls the

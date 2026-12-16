@@ -1,4 +1,8 @@
-import MMField.DefectBounds
+module
+
+public import MMField.DefectBounds
+
+@[expose] public section
 
 /-! Follow a single diagonal for s steps. To land back in the full
 input space at step s it suffices to keep the first s-1 iterates in the

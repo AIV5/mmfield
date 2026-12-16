@@ -1,4 +1,8 @@
-import MMField.FullDecoder
+module
+
+public import MMField.FullDecoder
+
+@[expose] public section
 
 /-! Estimate the initial loss of dimension by the part of the input
 supported where a single two-row minor vanishes. No generic choice

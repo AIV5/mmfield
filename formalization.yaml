@@ -1,0 +1,231 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Distinguishing fields by matrix multiplication rank"
+  description: >-
+    Let R_K(p,q,m) be the exact bilinear rank of multiplying a p by q matrix
+    by a q by m matrix over a field K. For every finite K and every prescribed
+    gap, one format (p,2,m) separates K by more than that gap from every
+    nonisomorphic field simultaneously. This includes a concrete comparison
+    between the fields of orders 2 and 64. The limiting rank per column
+    exists, and its growth for (p,2) recovers the order of every finite field.
+    Over infinite fields the limits agree across characteristics except
+    possibly for (2,3) and (3,2), and agree in every format within a fixed
+    characteristic. For p,q at least 2 with p+q at least 6, we give explicit
+    two-sided bounds at every positive width. The excess over (p+q)m has
+    order m^(1-1/(pq-1)) over infinite fields, with an additional m/|K|
+    term over finite fields. The comparison constants depend only on p and q.
+    The optimal exponent in a lower bound uniform in these dimensions and
+    in the field is 6/7.
+  authors: ["Andrey Ivanov"]
+  responsible_maintainers: ["Andrey Ivanov"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["cs.CC", "math.RA"]
+  msc2020: ["68Q17", "15A69", "68Q25"]
+
+sources:
+  - title: "Simultaneous separation of a finite field and sharp rectangular matrix multiplication rank bounds"
+    type: original-proof
+    relationship: other
+    id: "https://github.com/AIV5/mmfield/tree/74042ce424358205218dea59b992407e2c6ca8ba"
+    note: >-
+      The first public account in this project was the Lean development
+      with its accompanying notes. The linked commit is that earlier version
+      of the same project. This submission isolates its main results for
+      comparison. The origin designation concerns the combined results of
+      this project. Priority over all other work has not been established.
+  - title: "Gaussian elimination is not optimal"
+    authors: ["Volker Strassen"]
+    id: "https://doi.org/10.1007/BF02165411"
+    relationship: background
+    note: "The seven products used in the small (2,2) case. See Section 7 of the notes."
+  - title: "Determining the tensor rank of (2,2,m) matrix multiplication with GPT-5.6 Sol"
+    authors: ["Y. Shitov"]
+    id: "https://doi.org/10.13140/RG.2.2.29432.61441"
+    relationship: background
+    note: "The known exact (2,2,m) value is proved in the library and used for the infinite-field profile."
+  - title: "New proofs of Plünnecke-type estimates for product sets in groups"
+    authors: ["G. Petridis"]
+    id: "https://arxiv.org/abs/1101.3507"
+    relationship: other
+    note: >-
+      The auxiliary growth lemmas in MMField.Growth and MMField.OperatorGrowth
+      use a linear version of the minimal growth argument. Section 3 explains
+      the method. The source does not state the field separation results.
+  - title: "Plünnecke and Kneser type theorems for dimension estimates"
+    authors: ["C. Lecouvey"]
+    id: "https://arxiv.org/abs/1109.0134"
+    relationship: background
+    note: "Related dimension estimates, Section 3."
+  - title: "Lower bound for bilinear complexity of matrix multiplication over a finite field"
+    authors: ["A. A. Nazarov"]
+    id: "https://vestnikcmc.ru/en/articles/article/20967/"
+    relationship: background
+    note: "Earlier finite-field lower bounds discussed in Section 20."
+  - title: "New lower bounds on tensor rank of (n,2,m) matrix multiplication with GPT-6"
+    authors: ["J. Yang"]
+    id: "https://arxiv.org/abs/2609.14393"
+    relationship: background
+    note: "Earlier lower bounds with the same leading term for q = 2."
+  - title: "Universal arbitrary-field matrix multiplication tensor rank lower bounds"
+    authors: ["M. Drake Stapleton"]
+    id: "https://doi.org/10.5281/zenodo.24732045"
+    relationship: background
+    note: "Reported lower bound for (3,3,m). See Section 20."
+  - title: "Exploratory finite-field bounds for (p,2) and (3,3)"
+    id: "https://github.com/Justus42/matmul-rank-n2m/tree/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung"
+    relationship: background
+    note: >-
+      Section 20, references 11 and 12, identifies the related conjectural
+      or unchecked corrections in the drafts. They are not inputs to the proofs.
+
+related_formalizations:
+  - id: "https://github.com/Justus42/matmul-rank-n2m/blob/3ec4ac620603c2f5143c1fea20c5d726b20598fb/lean/MatMulRank/SolutionPappus.lean"
+    relationship: other
+    note: >-
+      Related work on the exceptional (3,2) case, cited for comparison in
+      Sections 7 and 19. No proof from this repository is imported.
+  - id: "https://github.com/AIV5/mmrank21"
+    relationship: other
+    note: "Separate project on a fixed square format, mentioned in Section 19."
+  - id: "https://github.com/AIV5/mmrank22"
+    relationship: other
+    note: "Separate project on a fixed square format, mentioned in Section 19."
+
+status:
+  scope: >-
+    The 14 compared theorems in Solution concern exact rank over commutative
+    fields. R is the minimum number of products of one K-linear form in each
+    input, with fixed output matrices. The limit uses positive widths.
+    The minimum and the limit also make sense for zero dimensions. The
+    separation theorem chooses positive p and m before the competing field.
+    The two-sided excess bounds and the sharp uniform exponent require p,q
+    at least 2 and p+q at least 6. Over finite fields the baseline for these
+    bounds is (p+q)m even when the limiting rank per column is larger than p+q.
+    No coefficient for a second asymptotic term, exact value of the (2,3)
+    limit, independence across characteristics in that case, or separation
+    for square matrices is claimed. The other results of the library and
+    ReleaseCheck.lean are outside this Comparator selection.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      framework: "ChatGPT and Codex"
+      models: ["OpenAI GPT-6 (Codex)"]
+      tool_setup: >-
+        ChatGPT was used for mathematical exploration, writing Lean proofs
+        and drafting the English and Russian notes. Codex prepared the
+        Comparator interface and ran local checks with Lean, Lake, Mathlib,
+        Comparator, con-ron and NanoDa. The precise model variants in the
+        earlier ChatGPT sessions were not recorded for this release.
+      prompting_notes: >-
+        Andrey Ivanov posed the questions, directed the investigation,
+        requested stronger quantifiers and explicit bounds, and requested
+        formalization and an account of the proofs in both languages.
+  notes: >-
+    Andrey Ivanov is credited for the prompts and project direction.
+    AI generated the mathematical exposition, proofs and project Lean code.
+    There has been no human review of the generated text or proofs.
+
+fidelity:
+  divergences: >-
+    The two definitions in Challenge are explicit. Solution proves their
+    agreement with the library definitions. The statements use natural-number
+    dimensions, real limits and integer subtraction for the absolute gap.
+    The compared same-characteristic example asserts a strict rank inequality.
+    The stronger numerical estimates are in the library and ReleaseCheck.
+    The unformalized refinement in the footnote to Section 2 and the external
+    estimates cited in the notes are outside the claims. No equivalence with
+    border rank or a model of running time is asserted.
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    No human or independent mathematical review. Local automated checks cover
+    compilation, axiom dependencies, kernel replay and statement comparison.
+    The local Comparator run used exported files without its inner sandbox.
+    The logs describe this limitation. These checks do not certify the
+    informal interpretation or priority.
+
+alignment:
+  namespace: MMFieldClaims
+  statements:
+    - source: "MMField notes, Section 1"
+      lean: MMFieldClaims.attained
+      module: Solution
+      status: proved
+      note: "The set of exact formula lengths has a least element R, including at zero dimensions."
+    - source: "MMField notes, Section 1"
+      lean: MMFieldClaims.limit
+      module: Solution
+      status: proved
+      note: "For fixed p and q, the rank divided by m tends to its infimum over positive widths. The sequence at m = 0 does not affect the limit."
+    - source: "MMField notes, Section 3"
+      lean: MMFieldClaims.same_characteristic_example
+      module: Solution
+      status: proved
+      note: "For (6,2,binomial(60,11)) the exact rank over the field of order 64 is strictly smaller than over the field of order 2."
+    - source: "MMField notes, Section 5"
+      lean: MMFieldClaims.separates
+      module: Solution
+      status: proved
+      note: "Given finite K and a natural number C, the same p and m give an absolute rank difference greater than C against every nonisomorphic L."
+    - source: "MMField notes, Section 5"
+      lean: MMFieldClaims.signed_gap
+      module: Solution
+      status: proved
+      note: "For Q = |K| finite and L larger or infinite, p at least 4^(Q(Q+1)) and m at least 16^p imply that the rank over K exceeds the rank over L by at least 9m."
+    - source: "MMField notes, Section 5"
+      lean: MMFieldClaims.recover_order
+      module: Solution
+      status: proved
+      note: "For finite K, log(slope(K,p,2) - p) divided by log p tends to 1/|K| as p tends to infinity."
+    - source: "MMField notes, Section 5"
+      lean: MMFieldClaims.classification
+      module: Solution
+      status: proved
+      note: "The slopes at (p,2) agree for all sufficiently large p exactly when the fields are isomorphic or both infinite."
+    - source: "MMField notes, Section 8"
+      lean: MMFieldClaims.same_characteristic
+      module: Solution
+      status: proved
+      note: "Infinite fields of equal characteristic have the same limits for all pairs, including (2,3) and its transpose."
+    - source: "MMField notes, Section 7"
+      lean: MMFieldClaims.infinite_profile
+      module: Solution
+      status: proved
+      note: "For infinite fields of arbitrary characteristics the limits agree for every positive pair other than (2,3) and (3,2)."
+    - source: "MMField notes, Section 7"
+      lean: MMFieldClaims.infinite_slope
+      module: Solution
+      status: proved
+      note: "For p,q at least 2 and p+q at least 6 the limit over every infinite field is p+q."
+    - source: "MMField notes, Section 10"
+      lean: MMFieldClaims.finite_slope
+      module: Solution
+      status: proved
+      note: "In the same range over a field of order Q, the limit exceeds p+q by an amount between 2/(27Q) and q(pq-1)/Q."
+    - source: "MMField notes, Section 11"
+      lean: MMFieldClaims.infinite_bounds
+      module: Solution
+      status: proved
+      note: "Over infinite fields in that range and at every positive width m, dividing the excess over (p+q)m by m^(1-1/(pq-1)) gives a value between (40pq)^(-6) and min(p,q)(pq-1)."
+    - source: "MMField notes, Section 11"
+      lean: MMFieldClaims.finite_bounds
+      module: Solution
+      status: proved
+      note: "Over finite fields the same bounds hold when the divisor is m^(1-1/(pq-1)) + m/|K|."
+    - source: "MMField notes, Section 18"
+      lean: MMFieldClaims.uniform_exponent
+      module: Solution
+      status: proved
+      note: "For p,q at least 2 and p+q at least 6, a uniform positive lower bound c times m^a for the excess at every sufficiently large m exists exactly for a at most 6/7."
+
+acknowledgements: "This development uses Lean 4 and Mathlib. The comparison follows the Palomar template."

@@ -1,4 +1,8 @@
-import MMField.SquareChart
+module
+
+public import MMField.SquareChart
+
+@[expose] public section
 
 /-! Initial invariance on the large parameter subspace for (3,3).
 The two commuting directions control one another through ker sumF. -/

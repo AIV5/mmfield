@@ -1,5 +1,9 @@
-import MMField.Normalize
-import Mathlib.LinearAlgebra.Dimension.RankNullity
+module
+
+public import MMField.Normalize
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+
+@[expose] public section
 
 /-!
 The quotient by the last k input rows. The auxiliary maps F,G,B,A arise

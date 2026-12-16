@@ -1,6 +1,10 @@
-import MMField.FourPower
-import MMField.Power
-import MMField.Strict
+module
+
+public import MMField.FourPower
+public import MMField.Power
+public import MMField.Strict
+
+@[expose] public section
 
 /-! A common quantitative divergence theorem. The threshold may be
 chosen before the field and the two other dimensions are specified. -/

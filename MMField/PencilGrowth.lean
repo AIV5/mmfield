@@ -1,4 +1,8 @@
-import MMField.PencilTable
+module
+
+public import MMField.PencilTable
+
+@[expose] public section
 
 /-! Apply the abstract growth estimate to the full family of
 directions. The remaining hypothesis is a bound for one diagonal

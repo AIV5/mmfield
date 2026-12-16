@@ -1,4 +1,8 @@
-import MMField.JetTest
+module
+
+public import MMField.JetTest
+
+@[expose] public section
 
 /-! Expansion forced by a detector. Choosing pivot coordinates only
 uses injectivity of the first projection on the given subspace. -/

@@ -5,5 +5,6 @@ lean --version
 lake --version
 lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
-lake env leanchecker --fresh -v MMField
-echo 'PASS: project build, theorem interfaces, axiom audit and fresh kernel replay.'
+lake env lean -DwarningAsError=true ReleaseCheck.lean
+lake env leanchecker --fresh -v Solution
+echo 'PASS: proof build, axiom audit, release checks and fresh kernel replay.'

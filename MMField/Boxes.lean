@@ -1,5 +1,9 @@
-import MMField.Grid
-import MMField.Interpolation
+module
+
+public import MMField.Grid
+public import MMField.Interpolation
+
+@[expose] public section
 
 /-! Polynomial blocks with a bound on the exponent of each variable.
 Their exact dimension gives a simple cost ratio. -/

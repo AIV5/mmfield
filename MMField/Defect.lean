@@ -1,4 +1,8 @@
-import MMField.Quotient
+module
+
+public import MMField.Quotient
+
+@[expose] public section
 
 /-! The kernel of the sum of the F maps controls movement of the common
 kernel under an individual diagonal. Only linear algebra is used here. -/

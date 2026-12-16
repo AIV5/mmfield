@@ -1,7 +1,11 @@
-import MMField.Generic
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.Combinatorics.Nullstellensatz
-import Mathlib.Algebra.MvPolynomial.Monad
+module
+
+public import MMField.Generic
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.Combinatorics.Nullstellensatz
+public import Mathlib.Algebra.MvPolynomial.Monad
+
+@[expose] public section
 
 /-! A different interpolation grid may be used for each summand.
 The change of variables is over E, but all first-factor entries on that

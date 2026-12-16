@@ -1,9 +1,13 @@
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Union
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Union
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Nat.Choose.Basic
+
+@[expose] public section
 
 /-!
 The monomial count in Section 2 of ExplicitBounds.md.

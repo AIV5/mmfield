@@ -1,4 +1,8 @@
-import MMField.SquarePair
+module
+
+public import MMField.SquarePair
+
+@[expose] public section
 
 /-! Completing the missing slot on S. Read the two first-column
 errors against the zeroth row, then use a different row for every

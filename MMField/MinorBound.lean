@@ -1,4 +1,8 @@
-import MMField.MinorObservations
+module
+
+public import MMField.MinorObservations
+
+@[expose] public section
 
 /-! The 4 by 2 exceptional step. Twelve distinct translations are
 controlled by only three moments of the stationary space. -/

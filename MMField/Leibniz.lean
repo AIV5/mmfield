@@ -1,6 +1,10 @@
-import MMField.Interpolation
-import MMField.Coefficients
-import Mathlib.Algebra.MvPolynomial.PDeriv
+module
+
+public import MMField.Interpolation
+public import MMField.Coefficients
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+
+@[expose] public section
 
 /-! Interpolation and the product rule for ordinary multivariate polynomials.
 All operations after the two collections of scalar products are linear.

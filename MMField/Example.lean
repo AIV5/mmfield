@@ -1,6 +1,10 @@
-import MMField.Frobenius
-import MMField.Layers
-import Mathlib.FieldTheory.Finite.GaloisField
+module
+
+public import MMField.Frobenius
+public import MMField.Layers
+public import Mathlib.FieldTheory.Finite.GaloisField
+
+@[expose] public section
 
 /-!
 A concrete strict rank gap in characteristic two. The width is symbolic

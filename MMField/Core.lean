@@ -1,7 +1,11 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Dimension counts for the commuting diagonal argument.
 Only two or three distinguished rows are needed. -/

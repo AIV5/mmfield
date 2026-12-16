@@ -1,4 +1,8 @@
-import MMField.TwoRows
+module
+
+public import MMField.TwoRows
+
+@[expose] public section
 
 /-! On three output rows, there are few relations among the images
 of the F maps. There are also few relations on two slots of the total

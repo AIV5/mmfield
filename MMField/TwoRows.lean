@@ -1,4 +1,8 @@
-import MMField.LargeKernel
+module
+
+public import MMField.LargeKernel
+
+@[expose] public section
 
 /-! Dimension estimates for the 3 by 3 pair. A vector belongs to wide if
 it can be inserted in either slot of the range of the total B map. -/

@@ -1,5 +1,9 @@
-import MMField.FiniteRemainder
-import MMField.RemainderUpper
+module
+
+public import MMField.FiniteRemainder
+public import MMField.RemainderUpper
+
+@[expose] public section
 
 /-! A common width threshold for all sufficiently large comparison fields
 at a prescribed nonexceptional pair of short dimensions. -/

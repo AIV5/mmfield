@@ -1,5 +1,9 @@
-import MMField.BlockPower
-import MMField.Statements
+module
+
+public import MMField.BlockPower
+public import MMField.Statements
+
+@[expose] public section
 
 /-! Free block size in the lower bound. The upper bound uses the first
 degree where the ratio of successive truncated layers drops to x. The

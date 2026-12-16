@@ -1,4 +1,8 @@
-import MMField.FourCorrection
+module
+
+public import MMField.FourCorrection
+
+@[expose] public section
 
 /-! A second use of the small relation space. When the errors belong
 to the full image of X, their parameters are forced into the common

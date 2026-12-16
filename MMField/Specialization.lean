@@ -1,7 +1,11 @@
-import MMField.Slope
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Jacobson.Ring
-import Mathlib.RingTheory.FiniteType
+module
+
+public import MMField.Slope
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.Jacobson.Ring
+public import Mathlib.RingTheory.FiniteType
+
+@[expose] public section
 
 /-! Specialization of a formula to a finite extension and invariance of
 the exact rank under extensions of an algebraically closed base field. -/

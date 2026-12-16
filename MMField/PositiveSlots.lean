@@ -1,4 +1,8 @@
-import MMField.MakeChart
+module
+
+public import MMField.MakeChart
+
+@[expose] public section
 
 /-! Recovering the positive input slots by reading through a different
 output row. This avoids changing the basis of the inner coordinates. -/

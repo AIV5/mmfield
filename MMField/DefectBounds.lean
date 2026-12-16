@@ -1,4 +1,8 @@
-import MMField.Defect
+module
+
+public import MMField.Defect
+
+@[expose] public section
 
 /-! Quantitative versions of the two and three distinguished row arguments.
 The proof for two rows uses transposition on the full kernel of sumF. -/

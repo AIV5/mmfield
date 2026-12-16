@@ -1,5 +1,9 @@
-import MMField.SharpPower
-import Mathlib.Algebra.Field.ULift
+module
+
+public import MMField.SharpPower
+public import Mathlib.Algebra.Field.ULift
+
+@[expose] public section
 
 /-! The largest possible exponent of a field- and dimension-independent
 power lower bound. Only (4,2) and (3,3) are needed for uniformity. -/

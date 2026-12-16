@@ -1,4 +1,8 @@
-import MMField.Growth
+module
+
+public import MMField.Growth
+
+@[expose] public section
 
 /-! Petridis' dimension argument for a finite set of commuting linear
 operators. They need not be diagonalizable. In particular this covers

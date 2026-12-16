@@ -1,4 +1,8 @@
-import MMField.ThreeRelations
+module
+
+public import MMField.ThreeRelations
+
+@[expose] public section
 
 /-! Lift three compatible classes to a single parameter. The same
 linear section of F₀ is used for both pairs. -/

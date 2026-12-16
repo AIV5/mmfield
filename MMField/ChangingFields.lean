@@ -1,4 +1,8 @@
-import MMField.BestExponent
+module
+
+public import MMField.BestExponent
+
+@[expose] public section
 
 /-! The transition in the power of the additive excess when the
 coefficient field is allowed to change with the width. -/

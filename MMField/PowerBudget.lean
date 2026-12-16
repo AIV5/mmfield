@@ -1,5 +1,9 @@
-import MMField.ChartJets
-import MMField.Baseline
+module
+
+public import MMField.ChartJets
+public import MMField.Baseline
+
+@[expose] public section
 
 /-! Dimension bound before taking roots. The algorithm is only analyzed
 after extending scalars. Its length stays unchanged. -/

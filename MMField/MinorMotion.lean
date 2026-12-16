@@ -1,4 +1,8 @@
-import MMField.MinorSupport
+module
+
+public import MMField.MinorSupport
+
+@[expose] public section
 
 /-! Extract exact trajectories on a subspace from the earlier
 three-direction result. No derivative in the shift parameter is used. -/

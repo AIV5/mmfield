@@ -1,4 +1,8 @@
-import MMField.Basic
+module
+
+public import MMField.Basic
+
+@[expose] public section
 
 /-!
 Coordinate criterion for a formula. Testing the input matrix units gives

@@ -1,5 +1,9 @@
-import MMField.FourCenter
-import MMField.NarrowPower
+module
+
+public import MMField.FourCenter
+public import MMField.NarrowPower
+
+@[expose] public section
 
 /-! A lower bound with exponent 2/3 for (4,2) and divergence of the
 additive excess throughout the range p,q ≥ 2 and p+q ≥ 6. -/

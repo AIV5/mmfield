@@ -1,6 +1,10 @@
-import MMField.PairLift
-import MMField.Narrow
-import MMField.Orbit
+module
+
+public import MMField.PairLift
+public import MMField.Narrow
+public import MMField.Orbit
+
+@[expose] public section
 
 /-! The three directions of a 4 by 2 chart on the common kernel.
 This kernel has dimension at least (2m - 19δ)/3. A coordinate section

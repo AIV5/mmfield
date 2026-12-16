@@ -1,5 +1,9 @@
-import MMField.Frobenius
-import MMField.Deletion
+module
+
+public import MMField.Frobenius
+public import MMField.Deletion
+
+@[expose] public section
 
 /-! Block version of the Frobenius test. Packing p copies into k copies
 of the expanded space avoids any rounding of the expansion factor p/k. -/

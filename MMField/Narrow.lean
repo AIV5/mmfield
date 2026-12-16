@@ -1,5 +1,9 @@
-import MMField.SingleDirection
-import MMField.JetGrowth
+module
+
+public import MMField.SingleDirection
+public import MMField.JetGrowth
+
+@[expose] public section
 
 /-! A choice of pivot coordinates for a two-column input. Subtracting
 a multiple of X from the other input leaves every first-column readout

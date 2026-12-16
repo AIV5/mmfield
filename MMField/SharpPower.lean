@@ -1,5 +1,9 @@
-import MMField.MinorBound
-import MMField.Power
+module
+
+public import MMField.MinorBound
+public import MMField.Power
+
+@[expose] public section
 
 /-! Matching lower and upper powers for all fixed p,q ≥ 2 with
 p+q ≥ 6. The estimates, including the field-size term, hold at

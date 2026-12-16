@@ -1,5 +1,9 @@
-import MMField.FrobeniusReturn
-import Mathlib.LinearAlgebra.Lagrange
+module
+
+public import MMField.FrobeniusReturn
+public import Mathlib.LinearAlgebra.Lagrange
+
+@[expose] public section
 
 /-! Two directions with the same partition of the product coordinates.
 An invariant subspace for the first diagonal is invariant for the second

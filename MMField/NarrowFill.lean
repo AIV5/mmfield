@@ -1,4 +1,8 @@
-import MMField.Narrow
+module
+
+public import MMField.Narrow
+
+@[expose] public section
 
 /-! The two blocks X and Y - E X span almost the entire decoder
 kernel. The second coefficient is read off using an arbitrary row. -/

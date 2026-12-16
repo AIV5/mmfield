@@ -1,6 +1,6 @@
 name = "MMField"
 version = "0.1.0"
-defaultTargets = ["MMField", "GapArithmetic", "PartialBlock"]
+defaultTargets = ["MMField", "GapArithmetic", "PartialBlock", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,9 @@ name = "GapArithmetic"
 
 [[lean_lib]]
 name = "PartialBlock"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

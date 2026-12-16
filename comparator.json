@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MMFieldClaims.attained",
+    "MMFieldClaims.limit",
+    "MMFieldClaims.same_characteristic_example",
+    "MMFieldClaims.separates",
+    "MMFieldClaims.signed_gap",
+    "MMFieldClaims.recover_order",
+    "MMFieldClaims.classification",
+    "MMFieldClaims.same_characteristic",
+    "MMFieldClaims.infinite_profile",
+    "MMFieldClaims.infinite_slope",
+    "MMFieldClaims.finite_slope",
+    "MMFieldClaims.infinite_bounds",
+    "MMFieldClaims.finite_bounds",
+    "MMFieldClaims.uniform_exponent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

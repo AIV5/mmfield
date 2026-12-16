@@ -1,5 +1,9 @@
-import MMField.Baseline
-import MMField.Separation
+module
+
+public import MMField.Baseline
+public import MMField.Separation
+
+@[expose] public section
 
 /-! Classification by a single sequence of column slopes. -/
 namespace MMField

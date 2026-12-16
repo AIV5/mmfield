@@ -1,4 +1,8 @@
-import MMField.SquareStart
+module
+
+public import MMField.SquareStart
+
+@[expose] public section
 
 /-! Recover the positive columns simultaneously on the smaller space. -/
 

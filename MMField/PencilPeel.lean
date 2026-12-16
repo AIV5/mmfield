@@ -1,4 +1,8 @@
-import MMField.RankPencil
+module
+
+public import MMField.RankPencil
+
+@[expose] public section
 
 /-! Compare successive coefficients of a quadratic family. Subtract a
 constant lift and divide the remaining difference by the parameter.

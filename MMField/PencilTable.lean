@@ -1,4 +1,8 @@
-import MMField.PencilCancel
+module
+
+public import MMField.PencilCancel
+
+@[expose] public section
 
 /-! All 2p-1 directions, in the order Dᵢ, Cᵢ, E. The two middle
 components of the representation are X and H. -/

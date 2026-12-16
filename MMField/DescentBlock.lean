@@ -1,5 +1,9 @@
-import MMField.Resampling
-import MMField.Leibniz
+module
+
+public import MMField.Resampling
+public import MMField.Leibniz
+
+@[expose] public section
 
 /-! Exact finite-width descent of a coefficient formula. The encoding of
 columns is common to all terms. Only their interpolation maps differ. -/

@@ -16,6 +16,8 @@ remainder with explicit bounds at every positive width.
 
 [Russian notes](notes/MMField-ru.pdf) · [TeX source](notes/MMField-ru.tex) · [Proof index and verification](PROOFS.md)
 
+[Palomar statements](Challenge.lean) · [Proofs](Solution.lean) · [Comparator](comparator.json) · [Project metadata](formalization.yaml) · [Apache-2.0](LICENSE)
+
 Let $R_K(p,q,m)$ be the exact tensor rank of multiplying a $p\times q$
 matrix by a $q\times m$ matrix over $K$. It counts the minimum number of
 products of two linear forms, one from each input, needed to recover the
@@ -189,22 +191,28 @@ inequalities between ranks. The proofs do not use these drafts.
 
 ## Verification
 
-With Lean and Lake installed, run the following commands at the repository root.
+Run these commands at the repository root with the pinned Lean and Lake.
 
 ```sh
 sh cache.sh
 sh check.sh
 ```
 
-The second command builds the project, checks [the theorem statements and
-axiom dependencies](Audit.lean), then replays the imported declarations
-in a fresh Lean kernel environment.
+The second command builds the proofs, [audits their axioms](Audit.lean),
+runs [eight additional checks](ReleaseCheck.lean) and replays the imports
+of `Solution` and the module itself in a fresh Lean kernel environment.
 
-The optional [supplementary checks](ReleaseCheck.lean) cover the Brent
-equations, the quantifiers in the separation theorem, both remainder
-bounds and the smaller width in the footnote to Section 3.
-After the main checks, run
+### Palomar
 
-```sh
-lake env lean -DwarningAsError=true ReleaseCheck.lean
-```
+[Challenge.lean](Challenge.lean) defines the rank and the limit using only
+Mathlib. Its 14 theorem bodies are deliberate `sorry` placeholders for
+statement comparison. [Solution.lean](Solution.lean) proves all 14 without
+importing `Challenge`. The proof development contains no `sorry`.
+[formalization.yaml](formalization.yaml) maps each statement to the notes
+and records the sources, scope and use of AI. The whole snapshot is
+licensed under [Apache-2.0](LICENSE).
+
+On Linux with working bubblewrap, run `lake comparator` at the repository
+root. See [verification instructions](PROOFS.md) and [local check
+results](verification.log) for the scope of the checks and the local
+sandbox limitation.

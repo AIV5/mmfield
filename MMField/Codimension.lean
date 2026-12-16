@@ -1,5 +1,9 @@
-import MMField.Growth
-import Mathlib.LinearAlgebra.Dimension.RankNullity
+module
+
+public import MMField.Growth
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+
+@[expose] public section
 
 /-! Working with identities on large subspaces. A cost is an upper
 bound on the codimension discarded to make a statement exact. -/

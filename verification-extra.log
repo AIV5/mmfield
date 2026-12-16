@@ -1,3 +1,20 @@
+Lean #print axioms for the selected declarations in Solution
+'MMFieldClaims.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.same_characteristic_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.signed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.recover_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.same_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.infinite_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.infinite_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.finite_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.infinite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMFieldClaims.uniform_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean #print axioms for ReleaseCheck
 'MMFieldReview.brent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MMFieldReview.R_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MMFieldReview.limit_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -6,4 +23,3 @@
 'MMFieldReview.finite_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MMFieldReview.gap_at_degree_48' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MMFieldReview.numerical_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-replaying ReleaseCheck

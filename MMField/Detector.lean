@@ -1,6 +1,10 @@
-import MMField.Vanishing
-import MMField.SpecializeRank
-import Mathlib.Algebra.Module.Submodule.Union
+module
+
+public import MMField.Vanishing
+public import MMField.SpecializeRank
+public import Mathlib.Algebra.Module.Submodule.Union
+
+@[expose] public section
 
 /-! A one-parameter family of equations. At each point, the value vanishes
 to order more than twice that of its first nonzero partial derivative.

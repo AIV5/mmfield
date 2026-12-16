@@ -1,5 +1,9 @@
-import MMField.Uniform
-import MMField.Comparison
+module
+
+public import MMField.Uniform
+public import MMField.Comparison
+
+@[expose] public section
 
 /-!
 Field separation. The threshold is chosen using only the cardinality of

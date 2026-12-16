@@ -1,4 +1,8 @@
-import MMField
+module
+
+public import MMField
+
+@[expose] public section
 
 /-!
 Extra checks for the reading notes. Run from the extracted project root with
