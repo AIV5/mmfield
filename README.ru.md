@@ -152,7 +152,7 @@ R_K(p,q,m)-(p+q)m\ge
 \max\!\left(1,\frac{m^{2/3}}{2\,000\,000},\frac{m^{6/7}}{10^{15}}\right).
 $$
 
-[Показатель $6/7$ оптимален](MMField/BestExponent.lean), даже если
+Показатель $6/7$ [оптимален](MMField/BestExponent.lean), даже если
 требовать оценку лишь при достаточно больших ширинах. Действительно,
 для любого бесконечного поля $R_K(4,2,m)-6m\le14m^{6/7}$. В указанном
 диапазоне инфимум, определяющий $\lambda_K(p,q)$ над бесконечным полем,
@@ -201,7 +201,7 @@ $$
 В открытых черновиках проекта Justus Jeserigk уже предложены положительные
 поправки к линейному члену над конечными полями для
 [двух внутренних координат](https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/n2n/chatgpt-produktvariante.md)
-и [пары $(3,3)$](https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/chatgpt-dimension-drei-gesamtbericht.md).
+и [пары](https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/chatgpt-dimension-drei-gesamtbericht.md) $(3,3)$.
 Здесь получены совпадающие по порядку оценки сверху и снизу, а также
 строгое разделение рангов. Доказательства не используют эти черновики.
 

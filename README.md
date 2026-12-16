@@ -145,7 +145,7 @@ R_K(p,q,m)-(p+q)m\ge
 \max\!\left(1,\frac{m^{2/3}}{2\,000\,000},\frac{m^{6/7}}{10^{15}}\right).
 $$
 
-The [exponent $6/7$ is optimal](MMField/BestExponent.lean) even if the
+The exponent $6/7$ [is optimal](MMField/BestExponent.lean) even if the
 bound is only required for sufficiently large widths. Indeed, over any
 infinite field $R_K(4,2,m)-6m\le14m^{6/7}$. In the stated range the
 infimum defining $\lambda_K(p,q)$ over an infinite field is
@@ -194,7 +194,7 @@ $$
 Exploratory drafts in Justus Jeserigk’s repository already propose positive
 finite-field corrections to the linear term for
 [two inner coordinates](https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/n2n/chatgpt-produktvariante.md)
-and [the pair $(3,3)$](https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/chatgpt-dimension-drei-gesamtbericht.md).
+and [the pair](https://github.com/Justus42/matmul-rank-n2m/blob/b8176e056a7cb7b63ba7fe602979ab104ae924f0/erkundung/chatgpt-dimension-drei-gesamtbericht.md) $(3,3)$.
 Here the upper and lower bounds match in order, and we obtain strict
 inequalities between ranks. The proofs do not use these drafts.
 

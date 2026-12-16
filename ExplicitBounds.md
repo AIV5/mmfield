@@ -870,7 +870,7 @@ $$
 Together with the lower bound on $\dim N$ this implies
 $m\le10^6n\Delta$ for $n\ge1$. Since $r\le8m$, taking
 $n=\lfloor2m^{1/3}\rfloor$ proves
-[the exponent $2/3$](MMField/FourPower.lean).
+[the exponent](MMField/FourPower.lean) $2/3$.
 
 ### 6.4. One threshold for all fields and dimensions
 
@@ -952,7 +952,7 @@ $$
 
 We first show $3(m-\dim N)\le\rho+23\Delta$. Put $K_0=\ker W$,
 $J=K_0/XM$ and $\widetilde U=\sum_{j=1}^3 WD_j K_0$, keeping the
-zeroth output row. The [map from $J^3$](MMField/FullDecoder.lean)
+zeroth output row. The [map](MMField/FullDecoder.lean) from $J^3$
 onto $\widetilde U$ kills every pair relation from Section 4 since
 $D_jD_l=D_lD_j$. Its kernel has dimension at least
 $\ell=\dim\sum_j\operatorname{im}F_j$. Indeed, order two indices
@@ -1187,7 +1187,7 @@ D_jP_i\simeq_{164} P_iT_j,\qquad
 C_iP_j\simeq_{228} P_jU_i .
 $$
 
-We can now [cancel $U_i$ on the right](MMField/PencilCancel.lean).
+We can now [cancel](MMField/PencilCancel.lean) $U_i$ on the right.
 On a subspace of codimension at most $(3+228)b$, any $x$ in
 $\ker U_i$ satisfies $P_i x=C_i Xx$ and $C_iP_i x=0$. Since $C_i$
 is diagonal, $\operatorname{im} C_i\cap\ker C_i=0$. Therefore
