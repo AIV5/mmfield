@@ -33,12 +33,12 @@ $$
 To see the factor $k$, extend the scalars and take $t^Q\ne t$. Use inputs
 with two blocks of rows $-tZ,Z$ for $Z$ of size $k\times m$ and test
 matrices $e_{ij}(I_k\;\;tI_k)$. Their products vanish. Raising a diagonal
-of the algorithm to the $Q$th power fixes its original coefficients
+of the algorithm to the power $Q$ fixes its original coefficients
 and replaces $t$ by $t^Q$. After decoding, the product becomes
 $(t^Q-t)e_{ij}Z$. On any subspace of the encoded inputs, place one
 independent vector in each slot $i$. For each $j$ sum the transformed copies
 over $i$. Decoding these $k$ sums recovers all rows of all $p$ original
-vectors. Thus the expansion factor at the $Q$th step is at least $p/k$.
+vectors. Thus the expansion factor at step $Q$ is at least $p/k$.
 The first step lands in a kernel of dimension $a$. Minimal growth gives
 the stated power inequality.
 
@@ -50,7 +50,7 @@ R_K(p,q,m)\ge m\left(p+q-2k+k(p/k)^{1/Q}\right).
 $$
 
 For the complementary [upper estimate](MMField/BlockEstimates.lean), put
-$x=(p/q)^{1/Q}$. Let $a_d$ count the degree-$d$ monomials in $pq$ variables
+$x=(p/q)^{1/Q}$. Let $a_d$ count the monomials of degree $d$ in $pq$ variables
 with each exponent below $Q$, with $a_d=0$ at negative degrees.
 Take the first $d\ge0$ such that $a_{d+1}\le x a_d$. Such a degree
 exists since the support is finite and $a_0=1$. Then $a_d>0$ and
@@ -86,10 +86,10 @@ for $m\ge3$ if $|K|>2$.
 
 Write $M_D=\binom{D+h}{h}$ for $D\ge0$. Require $D<Q$ in the finite
 case. Let $u\le M_D$ be a positive block width. Choose the first $u$
-degree-$D$ monomials in order of increasing exponent of $x_h$, breaking
+monomials of degree $D$ in order of increasing exponent of $x_h$, breaking
 ties arbitrarily. Let $U$ be their span and $U^+=\sum_i x_i U$.
 
-If a degree-$D$ monomial $w$ was omitted, then $x_hw$ is missing from
+If a monomial $w$ of degree $D$ was omitted, then $x_hw$ is missing from
 $U^+$. Dividing $x_hw$ by $x_h$ gives $w$ again. Dividing by any other
 variable gives a monomial whose exponent of $x_h$ is strictly higher
 than that of $w$, so it too was omitted. The omitted monomials give
@@ -100,7 +100,7 @@ $$
 $$
 
 In Lean, the theorem `partial_block` constructs the subset, `full_layer`
-counts all degree-$D$ monomials by induction, and `monomial_count`
+counts all monomials of degree $D$ by induction, and `monomial_count`
 combines these results using Pascal’s identity. Its only numerical
 hypotheses are $h\ge1$ and $u\le M_D$.
 
@@ -130,16 +130,16 @@ Assume $p+q\ge6$, so $h\ge7$. Put $x=m^{1/h}$ and
 $H=m/x+\theta m$. We claim $\Delta\le qhH$.
 
 If $x<3$, the direct algorithm suffices since
-$3(pq-p-q)\le q(pq-1)$. Otherwise take $D_*=\lceil 2x\rceil-1$. Then
+$3(pq-p-q)\le q(pq-1)$. Otherwise take $D_{\ast}=\lceil 2x\rceil-1$. Then
 
 $$
-\frac{M_{D_*}}{m}\le
+\frac{M_{D_{\ast}}}{m}\le
 \prod_{j=1}^h\frac{2+j/3}{j}
 =\frac{\binom{h+6}{h}}{3^h}\le 1.
 $$
 
 The last expression starts at $1716/2187$ for $h=7$ and decreases.
-Take $D=D_*$ over an infinite field and $D=\min(D_*,Q-1)$ otherwise.
+Take $D=D_{\ast}$ over an infinite field and $D=\min(D_{\ast},Q-1)$ otherwise.
 Since $M_D/(D+1)$ is nondecreasing in $D$, Section 2 yields
 
 $$
@@ -205,13 +205,13 @@ This [return test](MMField/FrobeniusReturn.lean) uses no derivatives.
 
 ### Cost of the intermediate steps
 
-Use the quotient $J=\ker W/\operatorname{im} X$ and let $F_i x$ be the
+Use the quotient $J=\ker W/\mathrm{im}\, X$ and let $F_i x$ be the
 class of $D_i Xx$. Write
 
 $$
 N=\bigcap_i\ker F_i,\quad n=\dim N,\quad
 \Sigma(x_1,\ldots,x_d)=\sum_i F_i x_i,\quad
-\ell=\operatorname{rank}\Sigma,\quad
+\ell=\mathrm{rank}\,\Sigma,\quad
 u_*=\dim\ker\Sigma-dn.
 $$
 
@@ -229,10 +229,10 @@ and reducing the other entries modulo $N$, these relations span $d-1$
 independent copies of the image of $Q_1$ modulo $N$.
 
 There is a subspace $H\subseteq N$ of codimension at most $(Q-1)e$
-in $N$ such that $D^Q XH\subseteq\operatorname{im} X$. Indeed, impose
+in $N$ such that $D^Q XH\subseteq\mathrm{im}\, X$. Indeed, impose
 successively that each of the first $Q-1$ iterates of $Q_1$ stays in $N$.
 Each costs at most $e$ dimensions. The last multiplication only has to
-land in $\operatorname{im}X$, which it does automatically on $XN$.
+land in $\mathrm{im}\,X$, which it does automatically on $XN$.
 The [Lean proof](MMField/Orbit.lean) extends the iteration by a projection
 onto $N$ and takes the kernel of the combined constraints.
 
@@ -249,13 +249,13 @@ $$
 where $\iota_i$ inserts one row at position $i$. We recall the
 [dimension estimates](MMField/DefectBounds.lean) to track the constants.
 
-**For $(4,2)$**, put $t=m-n$, $a_i=\operatorname{rank}F_i$,
-$b_{ij}=\dim(\operatorname{im}F_i+\operatorname{im}F_j)$ and
-$c_{ij}=\operatorname{rank}(F_i,F_j)$ where the maps are stacked.
+**For $(4,2)$**, put $t=m-n$, $a_i=\mathrm{rank}\,F_i$,
+$b_{ij}=\dim(\mathrm{im}\,F_i+\mathrm{im}\,F_j)$ and
+$c_{ij}=\mathrm{rank}\,(F_i,F_j)$ where the maps are stacked.
 Project $\ker\mathcal B$ onto the third position outside $i,j$.
-The image includes $\operatorname{im}F_i+\operatorname{im}F_j$ and
+The image includes $\mathrm{im}\,F_i+\mathrm{im}\,F_j$ and
 the pair relations in positions $i,j$ give $c_{ij}$ dimensions in
-the kernel. Moreover $\operatorname{im}\mathcal B+A_1(\operatorname{im}\Sigma)$
+the kernel. Moreover $\mathrm{im}\,\mathcal B+A_1(\mathrm{im}\,\Sigma)$
 is the full target. Thus $b_{ij}+c_{ij}\le\ell+3\Delta$. For distinct
 $i,j,l$, the dimension formula on images and on kernels gives
 
@@ -268,11 +268,11 @@ Since $\ell\le m+\Delta$, we also have $3n\ge2m-19\Delta$.
 The return test gives $H=0$. Now $e\le9\Delta$ and
 $2m\le 19\Delta+3(Q-1)e\le(27Q-8)\Delta$.
 
-**For $(3,3)$**, put $b=\operatorname{rank}\mathcal B$.
+**For $(3,3)$**, put $b=\mathrm{rank}\,\mathcal B$.
 The pair relations contribute $2m-n$ dimensions to $\ker\mathcal B$,
 so $b\le n+2\Delta$. If $(x_1,x_2)\in\ker\Sigma$, the second core
 identity puts each transposed column $((x_1)_j,(x_2)_j)$ in
-$\operatorname{im}\mathcal B$. Transposition is injective, so
+$\mathrm{im}\,\mathcal B$. Transposition is injective, so
 
 $$
 3m-\Delta\le4m-\ell=\dim\ker\Sigma\le2b\le2n+4\Delta.
@@ -281,7 +281,7 @@ $$
 In particular $u_*\le4\Delta$ and $2n\ge3m-5\Delta$.
 The second row projection is injective on $H$ by the return test.
 Its image can be inserted independently in both output rows of
-$\operatorname{im}\mathcal B$ by the second core identity on $N$.
+$\mathrm{im}\,\mathcal B$ by the second core identity on $N$.
 Thus $2\dim H\le b\le n+2\Delta$. Combining these inequalities gives
 $3m\le9\Delta+4(Q-1)e\le(16Q-7)\Delta$.
 
@@ -294,7 +294,7 @@ $$
 (p-3)m\le(p-1)Q\Delta .
 $$
 
-Write $d=p-1$, $I_j=\operatorname{im} F_j$, and fix any $i$.
+Write $d=p-1$, $I_j=\mathrm{im}\, F_j$, and fix any $i$.
 The key point is that we can bound $\dim I_i$ without first
 estimating the codimension of $\bigcap_j\ker F_j$.
 
@@ -321,10 +321,10 @@ $$
 
 The upper bound follows from the covering identity of Section 4.
 This argument works over every field. It yields
-$(d-2)\operatorname{rank}F_i\le d\Delta$ for each individual $i$.
+$(d-2)\mathrm{rank}\,F_i\le d\Delta$ for each individual $i$.
 
 Now use a normalization satisfying the Frobenius return test for
-the first direction. Imposing $D_1^QXx\in\operatorname{im} X$ costs
+the first direction. Imposing $D_1^QXx\in\mathrm{im}\, X$ costs
 at most $Q\dim I_1$ dimensions. At each step impose $F_1 x=0$ on
 the current parameter and take the next parameter by a linear left
 inverse of $X$. Pull these conditions back to the original parameter
@@ -431,7 +431,7 @@ $$
 record values and first derivatives. Indeed the middle component of
 $P(M)(x,y,z)$ equals $P(d)y-\sum_i(\partial_i P)(d)z_i$.
 For arbitrary endomorphisms $T_i$ of the domain, set
-$b=\sum_i\operatorname{rank}(M_i F-F T_i)$. Then
+$b=\sum_i\mathrm{rank}\,(M_i F-F T_i)$. Then
 
 $$
 r<(n+1)^h\quad\Longrightarrow\quad a\le(h+2)hn b.
@@ -577,8 +577,8 @@ Use three positive rows in the quotient argument of Section 4.
 Let $k=q-1$ and write $t_0=km-\dim N$. As in that argument,
 $3t_0\le\ell+18\Delta$. The core identities put every row of
 each vector of $N$ independently into each of the three positions
-of $\operatorname{im}\mathcal B$. Consequently
-$3\dim N\le k\operatorname{rank}\mathcal B$. Together with
+of $\mathrm{im}\,\mathcal B$. Consequently
+$3\dim N\le k\mathrm{rank}\,\mathcal B$. Together with
 $\ell\le\dim\ker\mathcal B$ this gives
 $\ell\le3\Delta+3t_0/k$. Since $k\ge2$,
 $\ell\le24\Delta$ and $t_0\le14\Delta$.
@@ -616,12 +616,12 @@ Now Section 5.1 with $a=m$ and $(h+2)h\le s^2$ gives the integer implication.
 
 Use $N\subseteq M^2$ and $\mathcal B$ of Section 4. Let $S$ consist
 of those vectors of $M$ which can be inserted separately in both
-positions of $\operatorname{im}\mathcal B$. Let $X_+$ encode only
+positions of $\mathrm{im}\,\mathcal B$. Let $X_+$ encode only
 the two positive input slots. The [two-row inequalities](MMField/TwoRows.lean)
 give
 
 $$
-N\subseteq S^2\subseteq\operatorname{im}\mathcal B,\qquad
+N\subseteq S^2\subseteq\mathrm{im}\,\mathcal B,\qquad
 \dim S^2-\dim N\le2\Delta,\qquad
 4\dim S\ge3m-5\Delta,\qquad
 \dim\ker B_i\le6\Delta .
@@ -719,8 +719,8 @@ for every diagonal $A$, since a diagonal preserves the kernel of the
 coordinate projection. In particular $T_i=L D_i X_U$ commute exactly.
 Set $C_i=E_i-E D_i$.
 
-We will choose a map $Y'$ differing from $Y|_U$ by a map into
-$\operatorname{im}X$, with $LY'=0$. Define $P_i=D_iY'-Y'T_i$.
+We will choose a map $Y'$ differing from $Y\vert_{U}$ by a map into
+$\mathrm{im}\,X$, with $LY'=0$. Define $P_i=D_iY'-Y'T_i$.
 Then $W_+P_i$ inserts $U$ in row $i$, so $\sum_i P_i x_i=0$
 implies every $x_i=0$. The goal is to arrange two identities on a
 subspace of $U$ of small codimension,
@@ -732,7 +732,7 @@ $$
 
 Call the first condition for every $i$ the stability condition.
 For the second, it suffices to put $P_i x-C_iX_Ux$ in
-$\operatorname{im} X_U$, because $LP_i=0$.
+$\mathrm{im}\, X_U$, because $LP_i=0$.
 
 Once the two identities hold at $x$ and $T_i x$, also impose
 stability at $L C_j X_U x$ for each $j$. The diagonal identity for $L$
@@ -742,7 +742,7 @@ $i$ on this subspace in Section 5.1. We track the codimensions next.
 
 ### 6.2. At least five output rows
 
-By Section 4, $\operatorname{rank}F_i\le d\Delta/(d-2)\le2\Delta$.
+By Section 4, $\mathrm{rank}\,F_i\le d\Delta/(d-2)\le2\Delta$.
 Thus stability costs $b_0=2d\Delta$. Take
 $Y'=Y-XLY$ and set $G=Y'-EX$, $K_i=D_iY'-E_iX$.
 Here $K_i$ denotes a map, not a field. Both maps have image in $\ker W$.
@@ -765,7 +765,7 @@ W_+D_jK_i x-\iota_j T_i x=W_+D_iK_j x-\iota_i T_j x.
 $$
 
 The two sides are supported in different rows, so $u_i=T_i x$.
-This puts $P_i x-C_iXx$ in $\operatorname{im} X$, as required.
+This puts $P_i x-C_iXx$ in $\mathrm{im}\, X$, as required.
 The cost for a generator is at most $2b_1+db_0\le8d^2\Delta$.
 [The dimension inequality](MMField/NarrowJets.lean) with $d$ directions
 gives
@@ -800,10 +800,10 @@ since $L$ is a left inverse of $X_U$.
 Inside $\ker\mathcal B$ with slot $l$ zero, the map
 $z\mapsto(\iota_i F_j z-\iota_j F_i z)$ has image of codimension at most
 $21\Delta$. Indeed projection to slot $l$ recovers at least
-$\operatorname{im}F_i+\operatorname{im}F_j$, and
+$\mathrm{im}\,F_i+\mathrm{im}\,F_j$, and
 $\dim\ker\mathcal B\le\ell+3\Delta$. Thus the kernel of that projection
-has dimension at most $\operatorname{rank}F_l+3\Delta$.
-The pair map has rank at least $\operatorname{rank}F_i$. The preceding
+has dimension at most $\mathrm{rank}\,F_l+3\Delta$.
+The pair map has rank at least $\mathrm{rank}\,F_i$. The preceding
 argument with $v=0$ bounds $\dim\ker F_i-\dim N$ by $18\Delta$,
 which proves [the codimension claim](MMField/ThreeRelations.lean).
 
@@ -817,14 +817,14 @@ costs at most $18\Delta$. Intersecting the subspaces for both pairs
 gives $Z_i=F_i v$ for all $i$ at total cost $2(b+39\Delta)$.
 This is the [common lift](MMField/PairLift.lean).
 
-**Correcting $Y$.** Use $Y_U=Y|_U$ and set
+**Correcting $Y$.** Use $Y_U=Y\vert_{U}$ and set
 
 $$
 H_i=D_iY_U-E_iX_U-(Y_U-EX_U)T_i .
 $$
 
 These maps take values in $\ker W$. Impose stability at $x$ and the
-three $T_i x$, at cost $216\Delta$. Modulo $\operatorname{im}X$
+three $T_i x$, at cost $216\Delta$. Modulo $\mathrm{im}\,X$
 write $Z_i=[H_i]$. We have
 
 $$
@@ -841,7 +841,7 @@ $$
 A_i=P_i-C_iX_U
 $$
 
-take values in $\operatorname{im}X$ on this subspace. Indeed on a
+take values in $\mathrm{im}\,X$ on this subspace. Indeed on a
 stable vector $A_i x=H_i x-D_i X v x+Xv T_i x$.
 
 **Restricting the errors further.** Impose the same conditions at
@@ -855,7 +855,7 @@ Choose a linear left inverse $f$ of the full map $X$. Taking classes
 gives $F_i f A_j x=F_j f A_i x$. By the estimate on $\ker\Sigma$
 we can require $f A_j x\in N$ at additional cost $18\Delta$ for each
 $j$, choosing $i\ne j$. Thus all $A_j x$ belong to
-$\operatorname{im}X_U$ at total cost at most
+$\mathrm{im}\,X_U$ at total cost at most
 $3(4\cdot510+18)\Delta=6174\Delta$.
 
 This [completes the two identities](MMField/FourCenter.lean)
@@ -936,7 +936,7 @@ $(z-w)C_i/(L_z L_w)$. Thus each coordinate is constant where $C_i$
 vanishes and separates all regular parameters otherwise.
 
 For every regular $z$ and each $i$, we need $D_i(z)X_z$ to take values
-in $\operatorname{im} X_z$ on a subspace of codimension at most $b$.
+in $\mathrm{im}\, X_z$ on a subspace of codimension at most $b$.
 For $p\ge5$, Section 4 gives $b=2\Delta$ for every normalization. At
 $p=4$ the next two steps give $b=2\,401\,989\Delta$.
 
@@ -955,12 +955,12 @@ $J=K_0/XM$ and $\widetilde U=\sum_{j=1}^3 WD_j K_0$, keeping the
 zeroth output row. The [map](MMField/FullDecoder.lean) from $J^3$
 onto $\widetilde U$ kills every pair relation from Section 4 since
 $D_jD_l=D_lD_j$. Its kernel has dimension at least
-$\ell=\dim\sum_j\operatorname{im}F_j$. Indeed, order two indices
-$a,b$ so that $\operatorname{rank}F_a\le\operatorname{rank}F_b$
+$\ell=\dim\sum_j\mathrm{im}\,F_j$. Indeed, order two indices
+$a,b$ so that $\mathrm{rank}\,F_a\le\mathrm{rank}\,F_b$
 and let $c$ be the third. Projection of the relations to slot $a$
-covers $\operatorname{im}F_b+\operatorname{im}F_c$. The relations
+covers $\mathrm{im}\,F_b+\mathrm{im}\,F_c$. The relations
 between $b,c$ are in the kernel of this projection and contribute at
-least $\operatorname{rank}F_b$. By Section 4,
+least $\mathrm{rank}\,F_b$. By Section 4,
 
 $$
 \dim\widetilde U\le3(m+\Delta)-\ell\le3\dim N+21\Delta .
@@ -1089,13 +1089,13 @@ shift. This supplies the missing bound in Section 7.1.
 Return to arbitrary $p\ge4$. For the rest of the proof $b$ has the
 value specified in Section 7.1. Write $A\simeq_c B$ when $A=B$ on
 a subspace of codimension at most $cb$. This means
-$\operatorname{rank}(A-B)\le cb$. Intersecting subspaces adds costs,
+$\mathrm{rank}\,(A-B)\le cb$. Intersecting subspaces adds costs,
 and taking an inverse image under any linear map does not increase
 the cost. In particular these comparisons can be composed on either
 side by fixed linear maps.
 
 Let $A(z)$ be a quadratic polynomial of linear maps. Suppose that for
-all but finitely many $z$, $A(z)$ takes values in $\operatorname{im} X_z$
+all but finitely many $z$, $A(z)$ takes values in $\mathrm{im}\, X_z$
 on a subspace of codimension at most $cb$. The subspace may depend
 on $z$. The concatenated matrix $[X_z,A(z)]$ has rank at most $m+cb$.
 [Specialization by minors](MMField/RankPencil.lean) gives the same
@@ -1161,7 +1161,7 @@ $$
 \begin{aligned}
 D_jP_0 &\simeq_2 P_0T_j-XB_j,\\
 EP_i &\simeq_6 P_iV+GB_i+X[T_i,A],\\
-C_iP_0 &\simeq_{12} P_0U_i+GB_i+XB'_i .
+C_iP_0 &\simeq_{12} P_0U_i+GB_i+XB_i' .
 \end{aligned}
 $$
 
@@ -1175,7 +1175,7 @@ only $D_jGB_i$ contributes to that row, giving $B_i$. On the right
 the positive row of $C_iP_0$ is zero and $W_j C_i X$ vanishes on the
 chosen subspace. Thus $B_i\simeq_{32}0$. It follows that
 $D_jP_0\simeq_{34}P_0T_j$ and
-$C_iP_0\simeq_{44}P_0U_i+XB'_i$. Reading the same equality in row
+$C_iP_0\simeq_{44}P_0U_i+XB_i'$. Reading the same equality in row
 zero now gives $[T_j,U_i]\simeq_{156}0$ for every $j$ including $i$.
 
 Commute $D_j,C_i$ on $X$ and then on $Z$. In the second calculation
@@ -1190,7 +1190,7 @@ $$
 We can now [cancel](MMField/PencilCancel.lean) $U_i$ on the right.
 On a subspace of codimension at most $(3+228)b$, any $x$ in
 $\ker U_i$ satisfies $P_i x=C_i Xx$ and $C_iP_i x=0$. Since $C_i$
-is diagonal, $\operatorname{im} C_i\cap\ker C_i=0$. Therefore
+is diagonal, $\mathrm{im}\, C_i\cap\ker C_i=0$. Therefore
 $P_i x=0$, which implies $x=0$ by applying $W_i$. Intersecting
 this subspace with the one for $SU_i\simeq_c TU_i$ and taking its
 image under $U_i$ proves $S\simeq_{c+231}T$.

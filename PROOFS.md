@@ -146,13 +146,13 @@ one, two or three distinguished rows. [Baseline](MMField/Baseline.lean)
 combines them with the ordinary interpolation upper bound and verifies
 Strassen’s seven products directly.
 
-**Descent.** Take a width-$m$ formula of length $r$ over an extension
+**Descent.** Take a formula of width $m$ and length $r$ over an extension
 of $K$. [Specialization](MMField/Specialization.lean) realizes it over a
 finite extension $E/K$ of degree $e$. [Generic](MMField/Generic.lean)
 changes a coefficient triple to
 
 $$
-(PUS,\ \operatorname{adj}(S)V,\ \operatorname{adj}(P)^{\mathsf T}W).
+(PUS,\ \mathrm{adj}(S)V,\ \mathrm{adj}(P)^{\mathsf T}W).
 $$
 
 The resulting coefficient equations have a common multiplier
@@ -197,7 +197,7 @@ gives the argument and the improved constants.
 
 **A single diagonal.** [SingleDirection](MMField/SingleDirection.lean)
 uses two successive projections on the space of relations. When $p\ge5$
-it proves $(p-3)\operatorname{rank}F_i\le(p-1)\Delta$ for each $i$,
+it proves $(p-3)\mathrm{rank}\,F_i\le(p-1)\Delta$ for each $i$,
 where $\Delta=R_K(p,q,m)-(p+q)m$. For finite $K$,
 [LongSide](MMField/LongSide.lean) iterates a single direction $|K|$
 times, losing at most its rank at each step. The return test then
